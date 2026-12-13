@@ -40,6 +40,7 @@ const LAKES = {
   kedarkantha: [],
 };
 
+function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const $ = (s, el = document) => el.querySelector(s);
 const fmt = (n) => Math.round(n).toLocaleString("en-US");
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -74,7 +75,8 @@ scene.add(sun, sun.target);
 
 /* ---------------------------------------------------------------- terrain */
 class Trek {
-  constructor(info, meta, routes, heights) {
+  constructor(info, meta, routes, heights, ctx) {
+    this.ctx = ctx || { villages: [], sights: [], trails: [] };
     this.info = info; this.meta = meta; this.routes = routes; this.h = heights;
     this.W = meta.widthKm; this.H = meta.heightKm;
     this.group = new THREE.Group();
@@ -85,6 +87,7 @@ class Trek {
     this.buildRoutes();
     this.buildLabels();
     this.buildProfile();
+    this.buildContext();
   }
 
   // lon/lat -> world (km); y from metres
@@ -125,6 +128,9 @@ class Trek {
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
     g.setIndex(new THREE.BufferAttribute(idx, 1));
+    const uv = new Float32Array(w * h * 2);
+    for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) { const i = r * w + c; uv[i * 2] = c / (w - 1); uv[i * 2 + 1] = 1 - r / (h - 1); }
+    g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
     g.computeVertexNormals();
 
     // colour by altitude, slope and biome
@@ -182,6 +188,112 @@ class Trek {
     base.position.y = this.meta.minAlt / 1000 * EXAG - 0.2;
     this.group.add(base);
     this.baseMat = base.material;
+  }
+
+  // detailed surface (baked by tools/bake_textures.py), loaded when the trek is first shown
+  loadTextures() {
+    if (this.texLoading) return; this.texLoading = true;
+    const L = new THREE.TextureLoader(), id = this.info.id, aniso = renderer.capabilities.getMaxAnisotropy();
+    Promise.all([L.loadAsync(`data/tex/${id}_color.jpg`), L.loadAsync(`data/tex/${id}_normal.jpg`)]).then(([col, nrm]) => {
+      col.colorSpace = THREE.SRGBColorSpace; col.anisotropy = aniso; nrm.anisotropy = aniso;
+      Object.assign(this.material, { map: col, normalMap: nrm, normalMapType: THREE.ObjectSpaceNormalMap, vertexColors: false });
+      this.material.needsUpdate = true;
+    }).catch((e) => console.warn("texture", id, e));
+  }
+
+  buildContext() {
+    const { villages, sights, trails } = this.ctx;
+    const rnd = mulberry(this.info.id.length * 9973 + this.W * 1000);
+    const host = $("#labels");
+    const known = new Set(this.labels.map((l) => l.name));
+    this.ctxMats = [];
+
+    // villages: clusters of stone houses with coloured tin roofs
+    const houses = [];
+    villages.forEach(([name, lon, lat]) => {
+      const c = this.world(lon, lat);
+      const n = 8 + Math.floor(rnd() * 10);
+      for (let i = 0; i < n; i++) {
+        const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * 0.26;
+        const x = c.x + Math.cos(a) * d, z = c.z + Math.sin(a) * d;
+        houses.push([x, this.heightAt(x, z), z, rnd() * Math.PI, 1.15 + rnd() * 0.6]);
+      }
+      if (!known.has(name)) this.addLabel(host, name, "", c.clone().add(new THREE.Vector3(0, 0.12, 0)), "village");
+    });
+    if (houses.length) {
+      const wall = new THREE.BoxGeometry(0.05, 0.03, 0.036); wall.translate(0, 0.015, 0);
+      const roof = new THREE.ConeGeometry(0.042, 0.022, 4, 1); roof.rotateY(Math.PI / 4); roof.scale(1, 1, 0.75); roof.translate(0, 0.041, 0);
+      const wm = new THREE.MeshStandardMaterial({ color: 0xe9e2d4, roughness: 0.9, transparent: true });
+      const rm = new THREE.MeshStandardMaterial({ roughness: 0.6, transparent: true });
+      const W = new THREE.InstancedMesh(wall, wm, houses.length), R = new THREE.InstancedMesh(roof, rm, houses.length);
+      const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), P = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+      const roofs = [0x3d6fa8, 0x2f8a6a, 0xb8453a, 0x3d6fa8, 0x7a5a3a].map((h) => new THREE.Color(h));
+      houses.forEach(([x, y, z, rot, sc], i) => {
+        M.compose(P.set(x, y - 0.004, z), Q.setFromAxisAngle(up, rot), S.set(sc, sc, sc));
+        W.setMatrixAt(i, M); R.setMatrixAt(i, M); R.setColorAt(i, roofs[i % roofs.length]);
+      });
+      W.castShadow = R.castShadow = true;
+      this.group.add(W, R); this.ctxMats.push(wm, rm);
+    }
+
+    // sights: small markers coloured by kind
+    const KIND = { gompa: [0x9c2a2a, "Gompa"], temple: [0xe08a2a, "Temple"], pass: [0xf2d34a, "Pass"], viewpoint: [0xffffff, "Viewpoint"],
+      lake: [0x3aa7d8, "Lake"], camp: [0xf2a63a, "Camp"], landmark: [0xd9c7a1, ""], meadow: [0x9ccf6b, "Meadow"], glacier: [0xcfe3f0, "Glacier"] };
+    const pin = new THREE.CylinderGeometry(0.006, 0.006, 0.16, 6); pin.translate(0, 0.08, 0);
+    const head = new THREE.OctahedronGeometry(0.03); head.translate(0, 0.18, 0);
+    sights.forEach(([name, kind, lon, lat]) => {
+      const [color, word] = KIND[kind] || KIND.landmark;
+      const p = this.world(lon, lat);
+      if (kind !== "glacier") {
+        const mat = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.35, transparent: true });
+        const g1 = new THREE.Mesh(pin, mat), g2 = new THREE.Mesh(head, mat);
+        g1.position.copy(p); g2.position.copy(p); this.group.add(g1, g2); this.ctxMats.push(mat);
+      }
+      if (!known.has(name)) this.addLabel(host, name, word, p.clone().add(new THREE.Vector3(0, kind === "glacier" ? 0.1 : 0.24, 0)), "sight");
+    });
+
+    // other trails: thin dashed lines over the terrain
+    const res = new THREE.Vector2(innerWidth, innerHeight);
+    this.extraTrails = trails.map((t) => {
+      const pts = t.line.map(([lo, la]) => this.world(lo, la, 0.03));
+      const g = new LineGeometry(); g.setPositions(pts.flatMap((p) => [p.x, p.y, p.z]));
+      const mat = new LineMaterial({ color: 0xf1e6cc, linewidth: 2, transparent: true, opacity: 0.75, dashed: true, dashSize: 0.08, gapSize: 0.06, resolution: res });
+      const line = new Line2(g, mat); line.computeLineDistances(); this.group.add(line);
+      this.addLabel(host, t.name, "Other trail", pts[Math.floor(pts.length / 2)].clone().add(new THREE.Vector3(0, 0.1, 0)), "trail");
+      return mat;
+    });
+
+    // forests: instanced conifers below the treeline, on ground that isn't too steep
+    const tree = this.biome.snow - 2000, trees = [];
+    const area = this.W * this.H, target = Math.min(26000, area * 30);
+    for (let k = 0; k < target * 4 && trees.length < target; k++) {
+      const x = (rnd() - 0.5) * this.W, z = (rnd() - 0.5) * this.H;
+      const y = this.heightAt(x, z), alt = y / EXAG * 1000;
+      const line = tree + (rnd() - 0.5) * 300;
+      if (alt > line || alt < 900) continue;
+      const sl = Math.hypot(this.heightAt(x + 0.05, z) - this.heightAt(x - 0.05, z), this.heightAt(x, z + 0.05) - this.heightAt(x, z - 0.05)) / 0.1;
+      if (sl > 1.1 || rnd() < 0.25) continue;
+      trees.push([x, y, z, 0.7 + rnd() * 0.6]);
+    }
+    if (trees.length) {
+      const cone = new THREE.ConeGeometry(0.016, 0.06, 5); cone.translate(0, 0.03, 0);
+      const tm = new THREE.MeshStandardMaterial({ roughness: 1, transparent: true });
+      const T = new THREE.InstancedMesh(cone, tm, trees.length);
+      const M = new THREE.Matrix4(), C = new THREE.Color();
+      const greens = [0x1f3a22, 0x27462a, 0x2f4f2c, 0x1b331f];
+      trees.forEach(([x, y, z, s], i) => {
+        M.makeScale(s, s * (0.9 + rnd() * 0.4), s).setPosition(x, y - 0.003, z); T.setMatrixAt(i, M);
+        T.setColorAt(i, C.set(greens[i % 4]));
+      });
+      this.group.add(T); this.ctxMats.push(tm);
+    }
+  }
+
+  addLabel(host, name, sub, pos, kind) {
+    const el = document.createElement("div");
+    el.className = `label ${kind}`; el.innerHTML = sub ? `${esc(name)}<small>${esc(sub)}</small>` : esc(name);
+    el.style.opacity = 0; el.style.display = this.group.visible ? "" : "none"; host.appendChild(el);
+    this.labels.push({ el, name, pos, kind });
   }
 
   buildRoutes() {
@@ -293,6 +405,7 @@ class Trek {
         this.headSeg = si; this.headIndex = Math.round(fi);
       }
     });
+    (this.extraTrails || []).forEach((m) => { m.opacity = 0.75 * opacity; });
     if (head) this.beacon.position.copy(head);
     this.beacon.visible = !!head && opacity > 0.05;
     this.halo.material.opacity = 0.35 * opacity; this.beacon.material.opacity = opacity; this.beacon.material.transparent = true;
@@ -311,7 +424,7 @@ class Trek {
     const c = box.getCenter(new THREE.Vector3()); const s = box.getSize(new THREE.Vector3());
     const size = Math.max(s.x, s.z, 4);
     const az = THREE.MathUtils.degToRad(this.biome.sun - 180 + 20);
-    const d = size * 1.25 + 4;
+    const d = focusSeg == null ? size * 1.25 + 4 : size * 1.6 + 7;
     const cam = new THREE.Vector3(c.x + Math.sin(az) * d, c.y + d * 0.78, c.z + Math.cos(az) * d);
     return { cam, tgt: c };
   }
@@ -503,11 +616,11 @@ function collectSteps() {
 }
 
 async function init() {
-  const [data, manifest, routes] = await Promise.all([
-    loadJSON("data/treks.json"), loadJSON("data/terrain/manifest.json"), loadJSON("data/routes.json")]);
+  const [data, manifest, routes, context] = await Promise.all([
+    loadJSON("data/treks.json"), loadJSON("data/terrain/manifest.json"), loadJSON("data/routes.json"), loadJSON("data/context.json")]);
   DATA = data;
   const bins = await Promise.all(data.treks.map((t) => loadBin(`data/terrain/${t.id}.bin`)));
-  data.treks.forEach((t, i) => { treks[t.id] = new Trek(t, manifest[t.id], routes[t.id], bins[i]); });
+  data.treks.forEach((t, i) => { treks[t.id] = new Trek(t, manifest[t.id], routes[t.id], bins[i], context[t.id]); });
 
   // picker
   const countries = [...new Set(data.treks.map((t) => t.country))];
@@ -555,7 +668,7 @@ function setPreview(id) {
 function activate(T) {
   if (current === T) return;
   if (current) { current.group.visible = false; current.labels.forEach((l) => (l.el.style.display = "none")); }
-  current = T; T.group.visible = true; T.labels.forEach((l) => (l.el.style.display = ""));
+  current = T; T.group.visible = true; T.loadTextures(); T.labels.forEach((l) => (l.el.style.display = ""));
   const az = THREE.MathUtils.degToRad(T.biome.sun);
   const span = Math.max(T.W, T.H);
   sun.position.set(Math.sin(az) * span, span * 0.85, Math.cos(az) * span);
@@ -664,7 +777,10 @@ function frame() {
     const vis = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
     const dist = camera.position.distanceTo(L.pos);
     let o = vis ? clamp(1.4 - dist / (Math.max(current.W, current.H) * 1.6), 0.25, 1) : 0;
-    if (L.kind === "wp") {
+    if (L.kind === "village" || L.kind === "sight" || L.kind === "trail") {
+      const near = Math.max(current.W, current.H) * (L.kind === "trail" ? 0.65 : 0.55);
+      o = vis ? clamp((near - dist) / (near * 0.35), 0, 0.9) * curRoute : 0;
+    } else if (L.kind === "wp") {
       o *= curRoute;
       const S2 = current.segs[L.si];
       const reached = L.si < current.headSeg || (L.si === current.headSeg && S2.R.waypoints[L.wi].i <= (current.headIndex ?? 0) + 2);

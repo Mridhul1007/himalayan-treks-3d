@@ -145,6 +145,55 @@ def main():
         out[t["id"]] = segs
     json.dump(out, open(os.path.join(ROOT, "data", "routes.json"), "w"), separators=(",", ":"))
 
+    # context: villages, sights and other trails from data/details.json
+    det = json.load(open(os.path.join(ROOT, "data", "details.json")))
+    ctx = {}
+    for t in data["treks"]:
+        g = Grid(man[t["id"]]); d = det.get(t["id"], {}); m = g.m
+        inside = lambda la, lo: m["south"] < la < m["north"] and m["west"] < lo < m["east"]
+        def place(la, lo, flat):
+            r0, c0 = g.rc(la, lo)
+            if not flat:
+                return la, lo, g.sample(r0, c0)
+            # nudge to the gentlest ground within ~400 m (villages sit on terraces)
+            best, bv = (r0, c0), 1e18
+            rr, rc_ = int(400 / g.cy) + 1, int(400 / g.cx) + 1
+            for r in range(int(r0) - rr, int(r0) + rr + 1):
+                for c in range(int(c0) - rc_, int(c0) + rc_ + 1):
+                    if not (1 <= r < g.a.shape[0] - 1 and 1 <= c < g.a.shape[1] - 1):
+                        continue
+                    sl = abs(g.a[r + 1, c] - g.a[r - 1, c]) / (2 * g.cy) + abs(g.a[r, c + 1] - g.a[r, c - 1]) / (2 * g.cx)
+                    v = sl + math.hypot((r - r0) * g.cy, (c - c0) * g.cx) / 2000
+                    if v < bv:
+                        bv, best = v, (r, c)
+            la2, lo2 = g.ll(*best)
+            return la2, lo2, g.sample(*best)
+        vil = []
+        for name, la, lo in d.get("villages", []):
+            if inside(la, lo):
+                la2, lo2, z = place(la, lo, True); vil.append([name, round(lo2, 5), round(la2, 5), round(z)])
+        sig = []
+        for name, kind, la, lo in d.get("sights", []):
+            if inside(la, lo):
+                sig.append([name, kind, round(lo, 5), round(la, 5), round(g.sample(*g.rc(la, lo)))])
+        trl = []
+        for tr in d.get("trails", []):
+            pts = [p for p in tr["points"] if inside(*p)]
+            if len(pts) < 2:
+                continue
+            cells = [tuple(int(round(v)) for v in g.rc(la, lo)) for la, lo in pts]
+            line = []
+            for i in range(len(cells) - 1):
+                part = smooth(trace(g, cells[i], cells[i + 1]))
+                if line:
+                    part = part[1:]
+                line.extend(part.tolist())
+            poly = [[round(g.ll(r, c)[1], 5), round(g.ll(r, c)[0], 5), round(g.sample(r, c))] for r, c in line]
+            trl.append({"name": tr["name"], "line": poly})
+        ctx[t["id"]] = {"villages": vil, "sights": sig, "trails": trl}
+        print(f"{t['id']:12s} context: {len(vil)} villages, {len(sig)} sights, {len(trl)} trails")
+    json.dump(ctx, open(os.path.join(ROOT, "data", "context.json"), "w"), separators=(",", ":"))
+
 
 if __name__ == "__main__":
     main()

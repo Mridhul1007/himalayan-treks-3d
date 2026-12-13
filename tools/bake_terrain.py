@@ -14,7 +14,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TILE_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 CACHE = os.path.join(ROOT, ".tilecache")
-MAX_GRID = 384     # longest side of the baked grid, in samples
+MAX_GRID = 512     # longest side of the baked grid, in samples
 PAD_KM = 5.0       # margin around the route
 
 
@@ -35,7 +35,8 @@ def tile(z, x, y):
     return a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768
 
 
-def bake(trek):
+def bake(trek, max_grid=None, out_path=None, maxz=14):
+    MAX_GRID_ = max_grid or MAX_GRID
     pts = [p for s in trek["segments"] for p in s["points"]]
     lats = [p["lat"] for p in pts]; lons = [p["lon"] for p in pts]
     lat0 = (min(lats) + max(lats)) / 2
@@ -52,9 +53,9 @@ def bake(trek):
 
     # zoom: aim for ~ 2x oversampling of the final grid
     z = 8
-    while z < 14:
+    while z < maxz:
         x0, y0 = lonlat_to_tile(w, n, z); x1, y1 = lonlat_to_tile(e, s, z)
-        if max(x1 - x0, y1 - y0) * 256 >= MAX_GRID * 2:
+        if max(x1 - x0, y1 - y0) * 256 >= MAX_GRID_ * 1.5:
             break
         z += 1
     x0, y0 = lonlat_to_tile(w, n, z); x1, y1 = lonlat_to_tile(e, s, z)
@@ -65,9 +66,9 @@ def bake(trek):
             mosaic[(ty - ty0) * 256:(ty - ty0 + 1) * 256, (tx - tx0) * 256:(tx - tx0 + 1) * 256] = tile(z, tx, ty)
 
     if wkm >= hkm:
-        gw = MAX_GRID; gh = max(2, round(MAX_GRID * hkm / wkm))
+        gw = MAX_GRID_; gh = max(2, round(MAX_GRID_ * hkm / wkm))
     else:
-        gh = MAX_GRID; gw = max(2, round(MAX_GRID * wkm / hkm))
+        gh = MAX_GRID_; gw = max(2, round(MAX_GRID_ * wkm / hkm))
     out = np.zeros((gh, gw))
     lat_rows = np.linspace(n, s, gh); lon_cols = np.linspace(w, e, gw)
     px = (np.array([lonlat_to_tile(lo, lat0, z)[0] for lo in lon_cols]) - tx0) * 256
@@ -78,8 +79,21 @@ def bake(trek):
     fx = X - xi; fy = Y - yi
     out = (mosaic[yi, xi] * (1 - fx) * (1 - fy) + mosaic[yi, xi + 1] * fx * (1 - fy)
            + mosaic[yi + 1, xi] * (1 - fx) * fy + mosaic[yi + 1, xi + 1] * fx * fy)
+    if out.min() < 300:  # fill DEM voids from neighbours
+        bad = out < 300
+        for _ in range(60):
+            if not bad.any(): break
+            p = np.pad(np.where(bad, np.nan, out), 1, mode="edge")
+            nb = np.stack([p[:-2, 1:-1], p[2:, 1:-1], p[1:-1, :-2], p[1:-1, 2:]])
+            with np.errstate(all="ignore"):
+                mval = np.nanmean(nb, axis=0)
+            fix = bad & ~np.isnan(mval)
+            out[fix] = mval[fix]; bad &= ~fix
+    if out_path is not None:
+        np.save(out_path, out.astype(np.float32))
     out = np.clip(out, 0, 65535).astype("<u2")
-    out.tofile(os.path.join(ROOT, "data", "terrain", f"{trek['id']}.bin"))
+    if out_path is None:
+        out.tofile(os.path.join(ROOT, "data", "terrain", f"{trek['id']}.bin"))
     return {"id": trek["id"], "w": gw, "h": gh, "north": n, "south": s, "west": w, "east": e,
             "widthKm": round(wkm, 3), "heightKm": round(hkm, 3), "zoom": z,
             "minAlt": int(out.min()), "maxAlt": int(out.max())}

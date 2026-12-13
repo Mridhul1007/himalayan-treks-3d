@@ -261,3 +261,13 @@ a { color: inherit; }
 #glow { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
   background: radial-gradient(120% 70% at 62% 78%, rgba(255, 170, 110, .55), rgba(214, 120, 90, .25) 35%, transparent 70%); }
 #scene { z-index: 0; }
+
+/* context labels */
+.label.village { font: 500 11px var(--sans); color: #f3ead9; padding-bottom: 8px; }
+.label.village::after { height: 5px; background: rgba(243,234,217,.5); }
+.label.sight { font: 500 11px var(--sans); color: #fff; padding-bottom: 6px; }
+.label.sight::after { display: none; }
+.label.sight small { font-size: 9.5px; text-transform: uppercase; letter-spacing: .08em; }
+.label.trail { font: italic 400 12px var(--serif); color: #f1e6cc; padding-bottom: 0; }
+.label.trail::after { display: none; }
+.label.trail small { font: 500 9px var(--sans); text-transform: uppercase; letter-spacing: .1em; }

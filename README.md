@@ -47,6 +47,8 @@ One-time setup: in the repo go to **Settings → Pages** and set **Source** to *
 - `data/treks.json`: all the content. Trek stats, intros, and waypoints (name, lat/lon, altitude, description). Edit this to add or change treks.
 - `data/terrain/*.bin`: baked heightmaps (uint16 metres, row-major, north to south), described by `data/terrain/manifest.json`.
 - `data/routes.json`: trail polylines traced over the terrain.
+- `data/tex/<id>_color.jpg` and `_normal.jpg`: the surface texture (vegetation by altitude, snow, rock, glaciers, rivers from a flow-accumulation model, lakes) and a high-resolution normal map, baked from a 2048 px DEM.
+- `data/details.json`: hand-placed villages, sights (gompas, passes, viewpoints, camps…), lakes and other trails around each trek. `data/context.json` is the baked version, snapped to the terrain. Villages are drawn as house clusters, forests as instanced trees below the treeline.
 
 ### Adding or changing a trek
 
@@ -54,7 +56,8 @@ One-time setup: in the repo go to **Settings → Pages** and set **Source** to *
 2. Re-bake terrain and trails (needs Python 3 with `numpy` and `Pillow`, and internet access to download tiles):
    ```sh
    python3 tools/bake_terrain.py   # downloads AWS Terrain Tiles, writes data/terrain/
-   python3 tools/build_routes.py   # snaps waypoints and traces trails, writes data/routes.json
+   python3 tools/build_routes.py   # snaps waypoints, traces trails, writes data/routes.json and data/context.json
+   python3 tools/bake_textures.py  # bakes data/tex/ (surface texture and normal map)
    ```
 3. Optionally add a biome (snowline, aridity), named peaks and lakes for it at the top of `js/main.js`.
 

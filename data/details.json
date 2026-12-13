@@ -1,0 +1,96 @@
+{
+  "_note": "Hand-placed context around each trek: villages (drawn as house clusters), sights (markers), lakes (flood-filled on the DEM) and other trails (traced over the DEM). Coordinates are approximate and get snapped to the terrain by tools/build_routes.py.",
+  "everest": {
+    "villages": [
+      ["Lukla", 27.6870, 86.7314], ["Phakding", 27.7397, 86.7131], ["Monjo", 27.7745, 86.7230], ["Jorsale", 27.7600, 86.7230],
+      ["Namche Bazaar", 27.8057, 86.7144], ["Khumjung", 27.8170, 86.7210], ["Khunde", 27.8200, 86.7080], ["Thame", 27.8320, 86.6510],
+      ["Phortse", 27.8460, 86.7470], ["Tengboche", 27.8361, 86.7643], ["Deboche", 27.8320, 86.7740], ["Pangboche", 27.8573, 86.7940],
+      ["Dingboche", 27.8925, 86.8312], ["Pheriche", 27.8950, 86.8190], ["Chukhung", 27.9040, 86.8710], ["Lobuche", 27.9483, 86.8106],
+      ["Gorak Shep", 27.9806, 86.8292], ["Dole", 27.8710, 86.7300], ["Machhermo", 27.9010, 86.7100], ["Gokyo", 27.9530, 86.6940], ["Dzongla", 27.9460, 86.7800]
+    ],
+    "sights": [
+      ["Everest View Hotel", "viewpoint", 27.8135, 86.7225], ["Hillary School", "landmark", 27.8180, 86.7230],
+      ["Tengboche Monastery", "gompa", 27.8361, 86.7643], ["Pangboche Gompa", "gompa", 27.8590, 86.7930],
+      ["Thame Gompa", "gompa", 27.8380, 86.6480], ["Gokyo Ri", "viewpoint", 27.9615, 86.6830],
+      ["Cho La", "pass", 27.9600, 86.7550], ["Kongma La", "pass", 27.9310, 86.8380], ["Renjo La", "pass", 27.9620, 86.6410],
+      ["Thukla memorials", "landmark", 27.9330, 86.8090], ["Island Peak Base Camp", "camp", 27.9140, 86.9200],
+      ["Khumbu Glacier", "glacier", 27.9700, 86.8300], ["Ngozumpa Glacier", "glacier", 27.9500, 86.7050]
+    ],
+    "lakes": [["Imja Tsho", 27.8980, 86.9250], ["Gokyo Lake", 27.9530, 86.6970], ["Taboche Tsho", 27.9320, 86.6960], ["Longpongo", 27.9190, 86.7020]],
+    "trails": [
+      { "name": "Gokyo Lakes trail", "points": [[27.8057, 86.7144], [27.8200, 86.7380], [27.8370, 86.7310], [27.8710, 86.7300], [27.9010, 86.7100], [27.9530, 86.6940]] },
+      { "name": "Cho La crossing", "points": [[27.9530, 86.6940], [27.9560, 86.7050], [27.9600, 86.7550], [27.9460, 86.7800], [27.9483, 86.8106]] },
+      { "name": "Thame trail", "points": [[27.8057, 86.7144], [27.8150, 86.6900], [27.8320, 86.6510]] },
+      { "name": "Khumjung loop", "points": [[27.8057, 86.7144], [27.8135, 86.7225], [27.8170, 86.7210], [27.8200, 86.7380]] },
+      { "name": "Chukhung trail", "points": [[27.8925, 86.8312], [27.9040, 86.8710], [27.9140, 86.9200]] },
+      { "name": "Pheriche route", "points": [[27.8573, 86.7940], [27.8950, 86.8190], [27.9280, 86.8130]] }
+    ]
+  },
+  "annapurna": {
+    "villages": [
+      ["Ghandruk", 28.3746, 83.8059], ["Landruk", 28.3860, 83.8270], ["Jhinu Danda", 28.4040, 83.8250], ["Chhomrong", 28.4167, 83.8167],
+      ["Sinuwa", 28.4375, 83.8330], ["Bamboo", 28.4593, 83.8475], ["Dovan", 28.4700, 83.8530], ["Himalaya", 28.4833, 83.8667], ["Deurali", 28.4939, 83.8794],
+      ["Tadapani", 28.4000, 83.7800], ["Kimrong", 28.4180, 83.7930], ["Taulung", 28.4210, 83.8080], ["Kyumnu", 28.3900, 83.8150]
+    ],
+    "sights": [
+      ["Gurung Museum", "landmark", 28.3760, 83.8070], ["Jhinu hot springs", "landmark", 28.4060, 83.8290],
+      ["Hinku Cave", "landmark", 28.5000, 83.8810], ["Machhapuchhre Base Camp", "camp", 28.5197, 83.8839],
+      ["Annapurna Base Camp", "camp", 28.5310, 83.8780], ["South Annapurna Glacier", "glacier", 28.5380, 83.8630],
+      ["Mardi Himal High Camp", "viewpoint", 28.4330, 83.9030], ["Mardi Himal Base Camp", "camp", 28.4800, 83.9300],
+      ["Annapurna North Base Camp", "camp", 28.6500, 83.8090]
+    ],
+    "lakes": [],
+    "trails": [
+      { "name": "Tadapani link (Poon Hill side)", "points": [[28.3746, 83.8059], [28.4000, 83.7800], [28.4180, 83.7930], [28.4210, 83.8080], [28.4167, 83.8167]] },
+      { "name": "Jhinu and Landruk trail", "points": [[28.4167, 83.8167], [28.4040, 83.8250], [28.3860, 83.8270], [28.3900, 83.8150], [28.3746, 83.8059]] },
+      { "name": "Mardi Himal trail", "points": [[28.3860, 83.8270], [28.4000, 83.8750], [28.4120, 83.8880], [28.4330, 83.9030], [28.4800, 83.9300]] }
+    ]
+  },
+  "dolpo": {
+    "villages": [
+      ["Juphal", 28.9667, 82.8167], ["Dunai", 28.9333, 82.9000], ["Chhepka", 29.0450, 82.9150], ["Rechi", 29.0800, 82.9250], ["Ringmo", 29.1717, 82.9447],
+      ["Shey", 29.3350, 83.0600], ["Namgung", 29.4100, 83.1600], ["Saldang", 29.4200, 83.2100], ["Sibu", 29.3600, 83.2400],
+      ["Tokyu", 29.0700, 83.1900], ["Dho Tarap", 28.9950, 83.1650], ["Kageni", 28.9400, 82.9350]
+    ],
+    "sights": [
+      ["Phoksundo waterfall", "landmark", 29.1600, 82.9440], ["Tshowa Gompa", "gompa", 29.1770, 82.9500], ["Shey Gompa", "gompa", 29.3350, 83.0600],
+      ["Crystal Mountain", "viewpoint", 29.3550, 83.0400], ["Kang La", "pass", 29.2950, 83.0150], ["Saldang La", "pass", 29.3800, 83.1200],
+      ["Jeng La", "pass", 29.1800, 83.2200], ["Numa La", "pass", 29.0400, 83.0300], ["Baga La", "pass", 29.1000, 82.9800],
+      ["Namgung Gompa", "gompa", 29.4120, 83.1580], ["Ribo Bhumpa Gompa", "gompa", 28.9980, 83.1700]
+    ],
+    "lakes": [["Phoksundo Lake", 29.1980, 82.9480]],
+    "trails": [
+      { "name": "Tarap valley route", "points": [[28.9333, 82.9000], [28.9050, 82.9700], [28.9400, 83.0700], [28.9700, 83.1300], [28.9950, 83.1650]] }
+    ]
+  },
+  "kedarkantha": {
+    "villages": [["Sankri", 31.0773, 78.1832], ["Saur", 31.0820, 78.1650], ["Kotgaon", 31.0640, 78.2050]],
+    "sights": [["Juda ka Talab", "lake", 31.0610, 78.1720], ["Kedarkantha summit shrine", "temple", 31.0215, 78.1784], ["Kedarkantha Base", "camp", 31.0400, 78.1700], ["Hargaon camp", "camp", 31.0350, 78.1950]],
+    "lakes": [],
+    "trails": [{ "name": "Kotgaon trail", "points": [[31.0773, 78.1832], [31.0640, 78.2050], [31.0350, 78.1950]] }]
+  },
+  "hampta": {
+    "villages": [["Prini", 32.2490, 77.1950], ["Hamta village", 32.2700, 77.2200], ["Sethan", 32.2710, 77.2540], ["Chatru", 32.3300, 77.4400]],
+    "sights": [["Jobra", "camp", 32.2980, 77.2390], ["Balu ka Ghera", "camp", 32.2750, 77.3300], ["Hampta Pass", "pass", 32.2678, 77.3700], ["Shea Goru", "camp", 32.2800, 77.4100]],
+    "lakes": [],
+    "trails": [{ "name": "Sethan trail", "points": [[32.2490, 77.1950], [32.2710, 77.2540], [32.2870, 77.2700]] }]
+  },
+  "roopkund": {
+    "villages": [["Lohajung", 30.1100, 79.6280], ["Wan", 30.1520, 79.6230], ["Didna", 30.1480, 79.6600], ["Kulling", 30.1350, 79.6450]],
+    "sights": [["Ali Bugyal", "meadow", 30.1780, 79.6850], ["Bedni Bugyal", "meadow", 30.2050, 79.7050], ["Kalu Vinayak", "temple", 30.2380, 79.7270], ["Junargali", "viewpoint", 30.2660, 79.7330], ["Latu temple, Wan", "temple", 30.1530, 79.6260]],
+    "lakes": [["Roopkund", 30.2622, 79.7314], ["Bedni Kund", 30.2050, 79.7050]],
+    "trails": [{ "name": "Wan route to Bedni", "points": [[30.1520, 79.6230], [30.1700, 79.6500], [30.1900, 79.6800], [30.2050, 79.7050]] }]
+  },
+  "vof": {
+    "villages": [["Govindghat", 30.6203, 79.5603], ["Pulna", 30.6370, 79.5690], ["Bhyundar", 30.6610, 79.5800], ["Ghangaria", 30.6845, 79.5926]],
+    "sights": [["Hemkund Sahib", "temple", 30.6979, 79.6198], ["Lakshman temple", "temple", 30.6985, 79.6210], ["Joan Margaret Legge memorial", "landmark", 30.7350, 79.6150], ["Pushpawati river", "landmark", 30.7150, 79.6000]],
+    "lakes": [["Hemkund", 30.6985, 79.6205]],
+    "trails": []
+  },
+  "kgl": {
+    "villages": [["Sonamarg", 34.3030, 75.2930], ["Naranag", 34.3530, 74.9800], ["Shitkadi", 34.3000, 75.2800]],
+    "sights": [["Nichnai Pass", "pass", 34.3400, 75.1800], ["Gadsar Pass", "pass", 34.3650, 75.1050], ["Zajibal Pass", "pass", 34.3850, 74.9800], ["Satsar army camp", "camp", 34.3990, 75.0200], ["Naranag temples", "temple", 34.3520, 74.9790]],
+    "lakes": [["Vishansar", 34.3450, 75.1300], ["Kishansar", 34.3520, 75.1180], ["Gadsar", 34.3900, 75.0820], ["Gangabal", 34.4300, 74.9400], ["Nundkol", 34.4250, 74.9200]],
+    "trails": []
+  }
+}
