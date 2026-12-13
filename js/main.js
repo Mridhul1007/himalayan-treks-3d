@@ -1,7 +1,8 @@
-import * as THREE from "three";
-import { Line2 } from "three/addons/lines/Line2.js";
-import { LineGeometry } from "three/addons/lines/LineGeometry.js";
-import { LineMaterial } from "three/addons/lines/LineMaterial.js";
+// relative paths rather than an import map, so older iOS Safari (before 16.4) can load the page too
+import * as THREE from "../vendor/three/three.module.min.js";
+import { Line2 } from "../vendor/three/lines/Line2.js";
+import { LineGeometry } from "../vendor/three/lines/LineGeometry.js";
+import { LineMaterial } from "../vendor/three/lines/LineMaterial.js";
 
 const EXAG = 1.3;                 // vertical exaggeration
 const SUMMIT_COLOR = "#ff6b5a";
@@ -52,9 +53,15 @@ async function loadBin(url) { const r = await fetch(url); if (!r.ok) throw new E
 
 /* --------------------------------------------------------------- renderer */
 const canvas = $("#scene");
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setSize(innerWidth, innerHeight);
+// Phones and small tablets: fewer pixels, smaller shadows and fewer trees, so the GPU, battery and memory hold up
+const TOUCH = matchMedia("(pointer: coarse)").matches;
+const LITE = TOUCH && Math.min(screen.width, screen.height) < 900;
+// The canvas is sized by CSS to the largest viewport (100lvh), so the mobile address bar showing
+// and hiding doesn't resize it. VW/VH are its size in CSS pixels.
+let VW = canvas.clientWidth || innerWidth, VH = canvas.clientHeight || innerHeight;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, LITE ? 1.5 : 2));
+renderer.setSize(VW, VH, false);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.shadowMap.enabled = true;
@@ -62,13 +69,13 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0x8193ad, 30, 120);
-const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.05, 400);
+const camera = new THREE.PerspectiveCamera(42, VW / VH, 0.05, 400);
 
 const hemi = new THREE.HemisphereLight(0xc4d8ff, 0x4a3f30, 1.35);
 scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffe2c0, 2.6);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.mapSize.set(LITE ? 1024 : 2048, LITE ? 1024 : 2048);
 sun.shadow.bias = -0.0008;
 sun.shadow.normalBias = 0.04;
 scene.add(sun, sun.target);
@@ -278,7 +285,7 @@ class Trek {
     });
 
     // other trails: thin dashed lines over the terrain
-    const res = new THREE.Vector2(innerWidth, innerHeight);
+    const res = new THREE.Vector2(VW, VH);
     // (real footpaths from OpenStreetMap; named ones are drawn a little stronger and labelled)
     const named = new LineMaterial({ color: 0xf1e6cc, linewidth: 2, transparent: true, opacity: 0.75, dashed: true, dashSize: 0.08, gapSize: 0.06, resolution: res });
     const minor = new LineMaterial({ color: 0xf1e6cc, linewidth: 1.3, transparent: true, opacity: 0.5, dashed: true, dashSize: 0.06, gapSize: 0.06, resolution: res });
@@ -297,7 +304,7 @@ class Trek {
 
     // forests: instanced conifers below the treeline, on ground that isn't too steep
     const tree = this.biome.tree, trees = [];
-    const area = this.W * this.H, target = Math.min(26000, area * 30);
+    const area = this.W * this.H, target = Math.min(LITE ? 10000 : 26000, area * (LITE ? 12 : 30));
     for (let k = 0; k < target * 4 && trees.length < target; k++) {
       const x = (rnd() - 0.5) * this.W, z = (rnd() - 0.5) * this.H;
       const y = this.heightAt(x, z), alt = y / EXAG * 1000;
@@ -340,7 +347,7 @@ class Trek {
 
   buildRoutes() {
     this.segs = [];
-    const res = new THREE.Vector2(innerWidth, innerHeight);
+    const res = new THREE.Vector2(VW, VH);
     this.info.segments.forEach((seg, si) => {
       const R = this.routes[si];
       const pts = R.line.map(([lo, la]) => this.world(lo, la, 0.045));
@@ -598,7 +605,7 @@ class Globe {
   view(focus) {
     const [lat, lon] = focus || [24, 74];
     const d = this.pos(lat, lon, 1).normalize();
-    const cam = d.clone().multiplyScalar(this.R * 4.1).add(new THREE.Vector3(0, this.R * 0.3, 0));
+    const cam = d.clone().multiplyScalar(this.R * (portrait() ? 5.6 : 4.1)).add(new THREE.Vector3(0, this.R * 0.3, 0));   // further back on a phone, so the whole sphere fits above the card
     return { cam, tgt: d.multiplyScalar(this.R * 0.25) };
   }
   heightAt() { return -1e9; }
@@ -741,6 +748,12 @@ const camPos = new THREE.Vector3(), camTgt = new THREE.Vector3();
 const want = { cam: new THREE.Vector3(), tgt: new THREE.Vector3() };
 let wantP = 0, curP = 0, fadeWant = 0, fadeCur = 1;
 let wantSil = 0, curSil = 0, wantRoute = 0, curRoute = 0;
+let wantLift = 0, curLift = 0, lastLift = NaN;
+
+// On a portrait phone the text covers part of the screen, so move the scene to the part left clear:
+// up above the sphere's card, down below the journey cards. (fraction of the screen height)
+const LIFT = { globe: 0.22, overview: -0.2, segment: -0.18, wp: -0.18, end: -0.15 };
+const portrait = () => VW <= 820 && VW / VH < 0.8;
 
 // fetch a trek's heightmap, route and map detail, and build it (once)
 function loadTrek(id) {
@@ -864,9 +877,10 @@ async function init() {
   applyViewOffset(); camera.updateProjectionMatrix();
   activate(treks[BRAND]);
   onScroll();
-  camPos.copy(want.cam); camTgt.copy(want.tgt); curP = wantP; curSil = wantSil; curRoute = wantRoute; fadeCur = 1;
+  camPos.copy(want.cam); camTgt.copy(want.tgt); curP = wantP; curSil = wantSil; curRoute = wantRoute; curLift = wantLift; fadeCur = 1;
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onResize);
+  addEventListener("orientationchange", () => setTimeout(onResize, 300));
   document.body.classList.add("ready");
   renderer.setAnimationLoop(frame);
 }
@@ -910,11 +924,13 @@ function onScroll() {
   if (a.T === b.T) {
     want.cam.lerpVectors(a.cam, b.cam, t); want.tgt.lerpVectors(a.tgt, b.tgt, t);
     wantP = a.P + (b.P - a.P) * t; wantSil = a.sil + (b.sil - a.sil) * t; wantRoute = a.route + (b.route - a.route) * t;
+    wantLift = (LIFT[A.kind] || 0) + ((LIFT[B.kind] || 0) - (LIFT[A.kind] || 0)) * t;
     fadeWant = 0; pending = a.T;
   } else {
     // crossing between treks: fade out, swap terrain, fade in
     const S = t < 0.5 ? a : b;
     want.cam.copy(S.cam); want.tgt.copy(S.tgt); wantP = S.P; wantSil = S.sil; wantRoute = S.route;
+    wantLift = LIFT[(t < 0.5 ? A : B).kind] || 0;
     fadeWant = 1 - Math.abs(t - 0.5) * 2; pending = S.T;
   }
   const doc = document.documentElement;
@@ -929,19 +945,31 @@ function onScroll() {
 }
 
 function applyViewOffset() {
-  camera.fov = innerWidth / innerHeight < 0.8 ? 62 : 42;
-  if (innerWidth > 820) camera.setViewOffset(innerWidth, innerHeight, -innerWidth * 0.14, 0, innerWidth, innerHeight);
+  camera.fov = VW / VH < 0.8 ? 62 : 42;
+  if (VW > 820) camera.setViewOffset(VW, VH, -VW * 0.14, 0, VW, VH);
+  else if (portrait()) camera.setViewOffset(VW, VH, 0, curLift * VH, VW, VH);
   else camera.clearViewOffset();
+  lastLift = curLift;
 }
 function onResize() {
-  camera.aspect = innerWidth / innerHeight; applyViewOffset(); camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
-  [...Object.values(treks), GLOBE].filter(Boolean).forEach((T) => {
-    T.segs.forEach((S) => S.mats.forEach((m) => m.resolution.set(innerWidth, innerHeight)));
-    (T.extraTrails || []).forEach((m) => m.resolution.set(innerWidth, innerHeight));
-  });
+  const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
+  if (w !== VW || h !== VH) {   // a real size change (rotation, window resize), not the address bar sliding
+    VW = w; VH = h;
+    camera.aspect = VW / VH; applyViewOffset(); camera.updateProjectionMatrix();
+    renderer.setSize(VW, VH, false);
+    [...Object.values(treks), GLOBE].filter(Boolean).forEach((T) => {
+      T.segs.forEach((S) => S.mats.forEach((m) => m.resolution.set(VW, VH)));
+      (T.extraTrails || []).forEach((m) => m.resolution.set(VW, VH));
+    });
+  }
   onScroll();
 }
+// don't draw while the tab is in the background: saves battery, and mobile browsers are less likely to drop the page
+document.addEventListener("visibilitychange", () => {
+  if (!document.body.classList.contains("ready")) return;
+  if (document.hidden) renderer.setAnimationLoop(null);
+  else { clock.getDelta(); renderer.setAnimationLoop(frame); }
+});
 
 const v = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3();
 const clock = new THREE.Clock();
@@ -951,7 +979,7 @@ function frame() {
 
   // when the screen is dark, swap terrain and snap the camera
   if (pending && pending !== current && fadeCur > 0.85) {
-    activate(pending); camPos.copy(want.cam); camTgt.copy(want.tgt); curP = wantP; curSil = wantSil; curRoute = wantRoute;
+    activate(pending); camPos.copy(want.cam); camTgt.copy(want.tgt); curP = wantP; curSil = wantSil; curRoute = wantRoute; curLift = wantLift;
   }
   const crossing = pending && pending !== current;
   fadeCur += ((crossing ? 1 : fadeWant) - fadeCur) * (crossing ? 1 - Math.exp(-dt * 10) : k);
@@ -959,6 +987,8 @@ function frame() {
 
   camPos.lerp(want.cam, k); camTgt.lerp(want.tgt, k);
   curP += (wantP - curP) * k; curSil += (wantSil - curSil) * k; curRoute += (wantRoute - curRoute) * k;
+  curLift += (wantLift - curLift) * k;
+  if (portrait() && Math.abs(curLift - lastLift) > 1e-4) { applyViewOffset(); camera.updateProjectionMatrix(); }
   const sway = new THREE.Vector3(Math.sin(time * 0.15) * 0.35, Math.sin(time * 0.11) * 0.12, Math.cos(time * 0.13) * 0.35);
   camera.position.copy(camPos).add(sway);
   if (current === GLOBE) {   // light the sphere from over the viewer's shoulder, whichever side it is turned to
@@ -1002,7 +1032,7 @@ function frame() {
     if (L.kind === "region") {
       const facing = v2.copy(L.pos).normalize().dot(v3.copy(camera.position).normalize());
       o = vis ? clamp((facing - 0.25) / 0.3, 0, 1) * (L.area ? (L.hi ? 1 : 0) : 1) : 0;
-      L.sx = (v.x + 1) / 2 * innerWidth; L.sy = (1 - v.y) / 2 * innerHeight;
+      L.sx = (v.x + 1) / 2 * VW; L.sy = (1 - v.y) / 2 * VH;
     } else if (L.kind === "village" || L.kind === "sight" || L.kind === "trail") {
       const near = Math.max(current.W, current.H) * (L.kind === "trail" ? 0.65 : 0.55) * (L.minor ? 0.45 : 1);
       o = vis ? clamp((near - dist) / (near * 0.35), 0, 0.9) * curRoute : 0;
@@ -1017,7 +1047,7 @@ function frame() {
     if (isCur) o = vis ? curRoute : 0;
     o *= 1 - fadeCur;
     L.el.style.opacity = o.toFixed(2);
-    L.el.style.transform = `translate(${((v.x + 1) / 2 * innerWidth).toFixed(1)}px, ${((1 - v.y) / 2 * innerHeight).toFixed(1)}px) translate(-50%, -100%)`;
+    L.el.style.transform = `translate(${((v.x + 1) / 2 * VW).toFixed(1)}px, ${((1 - v.y) / 2 * VH).toFixed(1)}px) translate(-50%, -100%)`;
     L.el.style.zIndex = isCur || L.hi ? 2 : 1;
     L.o = o;
   }

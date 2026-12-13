@@ -56,6 +56,8 @@ One-time setup: in the repo go to **Settings → Pages** and set **Source** to *
 
 ## How it's built
 
+- Phones and tablets: the page works in iOS Safari 15+ and Android Chrome. On touch devices with small screens it renders at a lower pixel ratio, with smaller shadows and fewer trees. The 3D canvas is sized to the largest viewport so the address bar sliding in and out doesn't resize it, and on a portrait phone the scene shifts to the part of the screen the text leaves clear. Notches and home indicators are respected through `env(safe-area-inset-*)`.
+
 - `index.html`, `css/style.css`, `js/main.js`: the page. three.js (vendored in `vendor/three`, MIT) renders one terrain model per trek on a fixed `<canvas>`. Each story card is a camera keyframe; scroll position interpolates between them.
 - `data/treks.json`: all the content. Trek stats, intros, and waypoints (name, lat/lon, altitude, description). Edit this to add or change treks.
 - `data/terrain/*.bin`: baked heightmaps (uint16 metres, row-major, north to south), described by `data/terrain/manifest.json`.
