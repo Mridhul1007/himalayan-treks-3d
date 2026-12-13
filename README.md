@@ -27,7 +27,12 @@ python3 -m http.server 8000
 
 (Opening `index.html` straight from disk won't work, because the page fetches its data files.)
 
-To publish it, any static host works (GitHub Pages, Netlify, Vercel, Cloudflare Pages).
+## Live site (GitHub Pages)
+
+`.github/workflows/pages.yml` publishes the site on every push to `main`, at
+https://mridhul1007.github.io/himalayan-treks-3d/
+
+One-time setup: in the repo go to **Settings → Pages** and set **Source** to **GitHub Actions**. (GitHub Pages on a private repo needs a paid plan; on a free account, make the repo public first.)
 
 ## How it's built
 
