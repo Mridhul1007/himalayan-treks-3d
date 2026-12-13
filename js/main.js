@@ -516,8 +516,13 @@ class Globe {
     this.segs = []; this.labels = []; this.list = list; this.areas = areas;
     this.group = new THREE.Group(); this.group.visible = false; scene.add(this.group);
 
-    this.material = new THREE.MeshStandardMaterial({ color: 0x1c2a44, emissive: 0x0b1324, roughness: 0.8, metalness: 0.05, transparent: true });
-    this.baseColor = new THREE.Color(0x1c2a44);
+    // country outlines only (data/sphere.jpg, baked by tools/bake_sphere.py from Natural Earth)
+    this.material = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x070c18, roughness: 0.85, metalness: 0.0, transparent: true });
+    this.baseColor = new THREE.Color(0xffffff);
+    new THREE.TextureLoader().loadAsync("data/sphere.jpg").then((tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      this.material.map = tex; this.material.needsUpdate = true;
+    }).catch((e) => console.warn("sphere", e));
     this.group.add(new THREE.Mesh(new THREE.SphereGeometry(this.R, 96, 64), this.material));
     // soft rim, so the sphere reads against the night sky
     const rim = new THREE.Mesh(new THREE.SphereGeometry(this.R * 1.025, 64, 48), new THREE.ShaderMaterial({
@@ -533,11 +538,11 @@ class Globe {
     for (let lat = -60; lat <= 60; lat += 30) for (let lon = -180; lon < 180; lon += 4) push(this.pos(lat, lon, 1.002), this.pos(lat, lon + 4, 1.002));
     for (let lon = -180; lon < 180; lon += 30) for (let lat = -84; lat < 84; lat += 4) push(this.pos(lat, lon, 1.002), this.pos(lat + 4, lon, 1.002));
     const gg = new THREE.BufferGeometry(); gg.setAttribute("position", new THREE.Float32BufferAttribute(g, 3));
-    this.grid = new THREE.LineBasicMaterial({ color: 0x9fb2d4, transparent: true, opacity: 0.12 });
+    this.grid = new THREE.LineBasicMaterial({ color: 0x9fb2d4, transparent: true, opacity: 0.05 });
     this.group.add(new THREE.LineSegments(gg, this.grid));
 
     // one glowing pin per trail
-    const dot = new THREE.SphereGeometry(0.045, 12, 8);
+    const dot = new THREE.SphereGeometry(0.055, 12, 8);
     this.pinMat = new THREE.MeshBasicMaterial({ transparent: true });
     this.pins = new THREE.InstancedMesh(dot, this.pinMat, list.length);
     this.pinPos = list.map((t) => { const p = t.segments[0].points[0]; return this.pos(p.lat, p.lon, 1.004); });
@@ -591,7 +596,7 @@ class Globe {
     this.labels.forEach((L) => { L.hi = L.area ? L.name === area : false; });
   }
   view(focus) {
-    const [lat, lon] = focus || [22, 62];
+    const [lat, lon] = focus || [24, 74];
     const d = this.pos(lat, lon, 1).normalize();
     const cam = d.clone().multiplyScalar(this.R * 4.1).add(new THREE.Vector3(0, this.R * 0.3, 0));
     return { cam, tgt: d.multiplyScalar(this.R * 0.25) };
@@ -996,7 +1001,7 @@ function frame() {
     let o = vis ? clamp(1.4 - dist / (Math.max(current.W, current.H) * 1.6), 0.25, 1) : 0;
     if (L.kind === "region") {
       const facing = v2.copy(L.pos).normalize().dot(v3.copy(camera.position).normalize());
-      o = vis ? clamp((facing - 0.25) / 0.3, 0, 1) * (L.area ? (L.hi ? 1 : 0) : (current.hiArea ? 0.7 : 1)) : 0;
+      o = vis ? clamp((facing - 0.25) / 0.3, 0, 1) * (L.area ? (L.hi ? 1 : 0) : 1) : 0;
       L.sx = (v.x + 1) / 2 * innerWidth; L.sy = (1 - v.y) / 2 * innerHeight;
     } else if (L.kind === "village" || L.kind === "sight" || L.kind === "trail") {
       const near = Math.max(current.W, current.H) * (L.kind === "trail" ? 0.65 : 0.55) * (L.minor ? 0.45 : 1);
