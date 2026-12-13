@@ -210,15 +210,21 @@ class Trek {
 
     // villages: clusters of stone houses with coloured tin roofs
     const houses = [];
-    villages.forEach(([name, lon, lat]) => {
+    villages.forEach(([name, lon, lat, , cls]) => {
       const c = this.world(lon, lat);
-      const n = 8 + Math.floor(rnd() * 10);
+      const hamlet = cls === "hamlet" || cls === "isolated_dwelling", town = cls === "town";
+      const n = hamlet ? 3 + Math.floor(rnd() * 4) : town ? 20 + Math.floor(rnd() * 12) : 8 + Math.floor(rnd() * 10);
+      const spread = hamlet ? 0.12 : town ? 0.36 : 0.26;
       for (let i = 0; i < n; i++) {
-        const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * 0.26;
+        const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * spread;
         const x = c.x + Math.cos(a) * d, z = c.z + Math.sin(a) * d;
         houses.push([x, this.heightAt(x, z), z, rnd() * Math.PI, 1.15 + rnd() * 0.6]);
       }
-      if (!known.has(name)) this.addLabel(host, name, "", c.clone().add(new THREE.Vector3(0, 0.12, 0)), "village");
+      if (name && !known.has(name)) {
+        this.addLabel(host, name, "", c.clone().add(new THREE.Vector3(0, 0.12, 0)), "village");
+        if (hamlet) this.labels[this.labels.length - 1].minor = true;
+        known.add(name);
+      }
     });
     if (houses.length) {
       const wall = new THREE.BoxGeometry(0.05, 0.03, 0.036); wall.translate(0, 0.015, 0);
@@ -238,30 +244,53 @@ class Trek {
 
     // sights: small markers coloured by kind
     const KIND = { gompa: [0x9c2a2a, "Gompa"], temple: [0xe08a2a, "Temple"], pass: [0xf2d34a, "Pass"], viewpoint: [0xffffff, "Viewpoint"],
-      lake: [0x3aa7d8, "Lake"], camp: [0xf2a63a, "Camp"], landmark: [0xd9c7a1, ""], meadow: [0x9ccf6b, "Meadow"], glacier: [0xcfe3f0, "Glacier"] };
+      lake: [0x3aa7d8, "Lake"], camp: [0xf2a63a, "Camp"], landmark: [0xd9c7a1, ""], meadow: [0x9ccf6b, "Meadow"], glacier: [0xcfe3f0, "Glacier"], peak: [0xffffff, ""] };
+    const NOPIN = new Set(["glacier", "lake", "peak"]);
+    const bigPeaks = (PEAKS[this.info.id] || []).map(([, la, lo]) => this.xz(lo, la));
+    const MINOR = new Set(["viewpoint", "camp", "lake"]);
+    const placed = this.labels.map((l) => l.pos).concat(villages.filter((v) => v[0]).map(([, lo, la]) => this.world(lo, la)));
+    const crowded = (p) => placed.some((q) => Math.hypot(q.x - p.x, q.z - p.z) < 0.35);
     const pin = new THREE.CylinderGeometry(0.006, 0.006, 0.16, 6); pin.translate(0, 0.08, 0);
     const head = new THREE.OctahedronGeometry(0.03); head.translate(0, 0.18, 0);
-    sights.forEach(([name, kind, lon, lat]) => {
+    sights.forEach(([name, kind, lon, lat, , ele]) => {
       const [color, word] = KIND[kind] || KIND.landmark;
       const p = this.world(lon, lat);
-      if (kind !== "glacier") {
+      if (kind === "peak") {   // OSM summits: a label like the named peaks, unless one is already there
+        if (known.has(name) || bigPeaks.some(([x, z]) => Math.hypot(x - p.x, z - p.z) < 1.5)) return;
+        this.addLabel(host, name, ele ? `${fmt(ele)} m` : "", p.clone().add(new THREE.Vector3(0, 0.05, 0)), "peak");
+        Object.assign(this.labels[this.labels.length - 1], { kind: "sight", minor: true }); known.add(name);
+        return;
+      }
+      if (!NOPIN.has(kind)) {
         const mat = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.35, transparent: true });
         const g1 = new THREE.Mesh(pin, mat), g2 = new THREE.Mesh(head, mat);
         g1.position.copy(p); g2.position.copy(p); this.group.add(g1, g2); this.ctxMats.push(mat);
       }
-      if (!known.has(name)) this.addLabel(host, name, word, p.clone().add(new THREE.Vector3(0, kind === "glacier" ? 0.1 : 0.24, 0)), "sight");
+      if (!known.has(name) && !(MINOR.has(kind) && crowded(p))) {
+        this.addLabel(host, name, word, p.clone().add(new THREE.Vector3(0, NOPIN.has(kind) ? 0.1 : 0.24, 0)), "sight");
+        if (MINOR.has(kind)) this.labels[this.labels.length - 1].minor = true;
+        placed.push(p);
+      }
+      known.add(name);
     });
 
     // other trails: thin dashed lines over the terrain
     const res = new THREE.Vector2(innerWidth, innerHeight);
-    this.extraTrails = trails.map((t) => {
+    // (real footpaths from OpenStreetMap; named ones are drawn a little stronger and labelled)
+    const named = new LineMaterial({ color: 0xf1e6cc, linewidth: 2, transparent: true, opacity: 0.75, dashed: true, dashSize: 0.08, gapSize: 0.06, resolution: res });
+    const minor = new LineMaterial({ color: 0xf1e6cc, linewidth: 1.3, transparent: true, opacity: 0.5, dashed: true, dashSize: 0.06, gapSize: 0.06, resolution: res });
+    named.userData.base = 0.75; minor.userData.base = 0.5;
+    const labelled = new Set();
+    trails.forEach((t) => {
       const pts = t.line.map(([lo, la]) => this.world(lo, la, 0.03));
       const g = new LineGeometry(); g.setPositions(pts.flatMap((p) => [p.x, p.y, p.z]));
-      const mat = new LineMaterial({ color: 0xf1e6cc, linewidth: 2, transparent: true, opacity: 0.75, dashed: true, dashSize: 0.08, gapSize: 0.06, resolution: res });
-      const line = new Line2(g, mat); line.computeLineDistances(); this.group.add(line);
-      this.addLabel(host, t.name, "Other trail", pts[Math.floor(pts.length / 2)].clone().add(new THREE.Vector3(0, 0.1, 0)), "trail");
-      return mat;
+      const line = new Line2(g, t.name ? named : minor); line.computeLineDistances(); this.group.add(line);
+      if (t.name && !labelled.has(t.name)) {
+        labelled.add(t.name);
+        this.addLabel(host, t.name, "Other trail", pts[Math.floor(pts.length / 2)].clone().add(new THREE.Vector3(0, 0.1, 0)), "trail");
+      }
     });
+    this.extraTrails = [named, minor];
 
     // forests: instanced conifers below the treeline, on ground that isn't too steep
     const tree = this.biome.snow - 2000, trees = [];
@@ -405,7 +434,7 @@ class Trek {
         this.headSeg = si; this.headIndex = Math.round(fi);
       }
     });
-    (this.extraTrails || []).forEach((m) => { m.opacity = 0.75 * opacity; });
+    (this.extraTrails || []).forEach((m) => { m.opacity = m.userData.base * opacity; });
     if (head) this.beacon.position.copy(head);
     this.beacon.visible = !!head && opacity > 0.05;
     this.halo.material.opacity = 0.35 * opacity; this.beacon.material.opacity = opacity; this.beacon.material.transparent = true;
@@ -720,7 +749,10 @@ function applyViewOffset() {
 function onResize() {
   camera.aspect = innerWidth / innerHeight; applyViewOffset(); camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
-  Object.values(treks).forEach((T) => T.segs.forEach((S) => S.mats.forEach((m) => m.resolution.set(innerWidth, innerHeight))));
+  Object.values(treks).forEach((T) => {
+    T.segs.forEach((S) => S.mats.forEach((m) => m.resolution.set(innerWidth, innerHeight)));
+    (T.extraTrails || []).forEach((m) => m.resolution.set(innerWidth, innerHeight));
+  });
   onScroll();
 }
 
@@ -778,7 +810,7 @@ function frame() {
     const dist = camera.position.distanceTo(L.pos);
     let o = vis ? clamp(1.4 - dist / (Math.max(current.W, current.H) * 1.6), 0.25, 1) : 0;
     if (L.kind === "village" || L.kind === "sight" || L.kind === "trail") {
-      const near = Math.max(current.W, current.H) * (L.kind === "trail" ? 0.65 : 0.55);
+      const near = Math.max(current.W, current.H) * (L.kind === "trail" ? 0.65 : 0.55) * (L.minor ? 0.45 : 1);
       o = vis ? clamp((near - dist) / (near * 0.35), 0, 0.9) * curRoute : 0;
     } else if (L.kind === "wp") {
       o *= curRoute;

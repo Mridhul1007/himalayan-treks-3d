@@ -138,6 +138,8 @@ a { color: inherit; }
 
 #credits { position: relative; z-index: 5; padding: 18vh max(5vw,24px) 12vh; background: linear-gradient(transparent, var(--night) 30%); }
 .credits-inner { max-width: 640px; color: var(--muted); font-size: 14px; }
+#credits .fineprint { margin-top: 2.2em; font-size: 9px; letter-spacing: 0.04em; opacity: 0.45; }
+#credits .fineprint a { color: inherit; text-decoration: none; }
 #credits h2 { font: 500 26px var(--serif); color: var(--ink); }
 
 .noscript { position: fixed; inset: auto 0 0 0; padding: 20px; background: #000; text-align: center; z-index: 20; }

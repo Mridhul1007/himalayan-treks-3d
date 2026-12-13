@@ -63,8 +63,24 @@ def snap(g, p, is_summit):
     return best
 
 
-def trace(g, a, b):
-    """Dijkstra over an 8-connected window around a->b."""
+PATH_COST = 0.45   # walking on a mapped OSM path costs this much of open ground
+
+
+def path_mask(g, paths):
+    """Cells crossed by an OpenStreetMap path (data/details.json), for route snapping."""
+    from PIL import Image, ImageDraw
+    h, w = g.a.shape
+    im = Image.new("L", (w, h), 0); dr = ImageDraw.Draw(im)
+    for p in paths:
+        pts = [tuple(reversed(g.rc(la, lo))) for la, lo in p["points"]]
+        if len(pts) > 1:
+            dr.line(pts, fill=1, width=1)
+    return np.array(im, bool)
+
+
+def trace(g, a, b, onpath=None):
+    """Dijkstra over an 8-connected window around a->b. Mapped paths are cheaper, so
+    trails follow the real OSM footpaths wherever one exists."""
     (r0, c0), (r1, c1) = a, b
     pad = 25
     R0, R1 = max(0, min(r0, r1) - pad), min(g.a.shape[0] - 1, max(r0, r1) + pad)
@@ -86,6 +102,8 @@ def trace(g, a, b):
             run = math.hypot(dr * g.cy, dc * g.cx)
             slope = abs(H[nr, nc] - H[r, c]) / run
             cost = run * (1 + 6 * slope * slope + (2.5 if slope > 0.7 else 0))
+            if onpath is not None and onpath[nr, nc]:
+                cost *= PATH_COST
             nd = d + cost
             if nd < dist.get((nr, nc), 1e18):
                 dist[(nr, nc)] = nd; prev[(nr, nc)] = (r, c)
@@ -108,9 +126,11 @@ def smooth(path, it=3):
 def main():
     data = json.load(open(os.path.join(ROOT, "data", "treks.json")))
     man = json.load(open(os.path.join(ROOT, "data", "terrain", "manifest.json")))
+    det = json.load(open(os.path.join(ROOT, "data", "details.json")))
     out = {}
     for t in data["treks"]:
         g = Grid(man[t["id"]])
+        onpath = path_mask(g, det.get(t["id"], {}).get("paths", []))
         segs = []
         for s in t["segments"]:
             cells = []
@@ -120,7 +140,7 @@ def main():
             line = []
             for i in range(len(cells) - 1):
                 if s["type"] == "trek":
-                    part = smooth(trace(g, cells[i], cells[i + 1]))
+                    part = smooth(trace(g, cells[i], cells[i + 1], onpath))
                 else:
                     n = 40
                     part = np.array([[cells[i][0] + (cells[i + 1][0] - cells[i][0]) * k / n,
@@ -145,53 +165,74 @@ def main():
         out[t["id"]] = segs
     json.dump(out, open(os.path.join(ROOT, "data", "routes.json"), "w"), separators=(",", ":"))
 
-    # context: villages, sights and other trails from data/details.json
-    det = json.load(open(os.path.join(ROOT, "data", "details.json")))
+    # context: villages, sights and other trails from OpenStreetMap (data/details.json, see tools/fetch_osm.py)
     ctx = {}
     for t in data["treks"]:
         g = Grid(man[t["id"]]); d = det.get(t["id"], {}); m = g.m
         inside = lambda la, lo: m["south"] < la < m["north"] and m["west"] < lo < m["east"]
-        def place(la, lo, flat):
+        def place(la, lo):
+            # nudge to the gentlest ground within ~300 m (villages sit on terraces)
             r0, c0 = g.rc(la, lo)
-            if not flat:
-                return la, lo, g.sample(r0, c0)
-            # nudge to the gentlest ground within ~400 m (villages sit on terraces)
             best, bv = (r0, c0), 1e18
-            rr, rc_ = int(400 / g.cy) + 1, int(400 / g.cx) + 1
+            rr, rc_ = int(300 / g.cy) + 1, int(300 / g.cx) + 1
             for r in range(int(r0) - rr, int(r0) + rr + 1):
                 for c in range(int(c0) - rc_, int(c0) + rc_ + 1):
                     if not (1 <= r < g.a.shape[0] - 1 and 1 <= c < g.a.shape[1] - 1):
                         continue
                     sl = abs(g.a[r + 1, c] - g.a[r - 1, c]) / (2 * g.cy) + abs(g.a[r, c + 1] - g.a[r, c - 1]) / (2 * g.cx)
-                    v = sl + math.hypot((r - r0) * g.cy, (c - c0) * g.cx) / 2000
+                    v = sl + math.hypot((r - r0) * g.cy, (c - c0) * g.cx) / 1200
                     if v < bv:
                         bv, best = v, (r, c)
             la2, lo2 = g.ll(*best)
             return la2, lo2, g.sample(*best)
         vil = []
-        for name, la, lo in d.get("villages", []):
+        for name, la, lo, cls in d.get("villages", []):
             if inside(la, lo):
-                la2, lo2, z = place(la, lo, True); vil.append([name, round(lo2, 5), round(la2, 5), round(z)])
+                la2, lo2, z = place(la, lo); vil.append([name, round(lo2, 5), round(la2, 5), round(z), cls])
         sig = []
-        for name, kind, la, lo in d.get("sights", []):
+        for s_ in d.get("sights", []):
+            name, kind, la, lo = s_[:4]
             if inside(la, lo):
-                sig.append([name, kind, round(lo, 5), round(la, 5), round(g.sample(*g.rc(la, lo)))])
+                sig.append([name, kind, round(lo, 5), round(la, 5), round(g.sample(*g.rc(la, lo)))] + list(s_[4:5]))
+
+        # other trails: real OSM path geometry draped on the DEM, minus the parts the main route already follows
+        main_mask = np.zeros(g.a.shape, bool)
+        for S in out[t["id"]]:
+            for lo, la, _ in S["line"]:
+                r, c = (int(round(v)) for v in g.rc(la, lo))
+                main_mask[max(0, r - 1):r + 2, max(0, c - 1):c + 2] = True
+        step = min(g.cx, g.cy) * 0.8
         trl = []
-        for tr in d.get("trails", []):
-            pts = [p for p in tr["points"] if inside(*p)]
-            if len(pts) < 2:
+        for p in d.get("paths", []):
+            if p["km"] < 0.6:
                 continue
-            cells = [tuple(int(round(v)) for v in g.rc(la, lo)) for la, lo in pts]
-            line = []
-            for i in range(len(cells) - 1):
-                part = smooth(trace(g, cells[i], cells[i + 1]))
-                if line:
-                    part = part[1:]
-                line.extend(part.tolist())
-            poly = [[round(g.ll(r, c)[1], 5), round(g.ll(r, c)[0], 5), round(g.sample(r, c))] for r, c in line]
-            trl.append({"name": tr["name"], "line": poly})
-        ctx[t["id"]] = {"villages": vil, "sights": sig, "trails": trl}
-        print(f"{t['id']:12s} context: {len(vil)} villages, {len(sig)} sights, {len(trl)} trails")
+            pts = []
+            for (la0, lo0), (la1, lo1) in zip(p["points"], p["points"][1:]):
+                dm = math.hypot((la1 - la0) * 110570, (lo1 - lo0) * 111320 * math.cos(math.radians(la0)))
+                n = max(1, int(dm / step))
+                for k in range(n):
+                    pts.append((la0 + (la1 - la0) * k / n, lo0 + (lo1 - lo0) * k / n))
+            pts.append(tuple(p["points"][-1]))
+            cells = [g.rc(la, lo) for la, lo in pts]
+            on_main = np.mean([main_mask[min(int(round(r)), g.a.shape[0] - 1), min(int(round(c)), g.a.shape[1] - 1)] for r, c in cells])
+            if on_main > 0.5:
+                continue
+            trl.append({"name": p["name"], "km": p["km"], "line": [[round(lo, 4), round(la, 4), round(g.sample(*g.rc(la, lo)))] for la, lo in pts]})
+            if len(trl) >= 110:
+                break
+        # give the well-known side trails their names (one label each, on the nearest OSM path)
+        for name, la, lo in d.get("trail_names", []):
+            best, bd = None, 1.0
+            for tr in trl:
+                for q in tr["line"][::3]:
+                    dd = math.hypot((q[1] - la) * 110.57, (q[0] - lo) * 111.32 * math.cos(math.radians(la)))
+                    if dd < bd:
+                        bd, best = dd, tr
+            if best is not None and not best["name"]:
+                best["name"] = name
+        ctx[t["id"]] = {"villages": vil, "sights": sig, "trails": [{"name": x["name"], "line": x["line"]} for x in trl]}
+        print(f"{t['id']:12s} context: {len(vil)} villages, {len(sig)} sights, {len(trl)} trails "
+              f"({sum(1 for x in trl if x['name'])} named)")
     json.dump(ctx, open(os.path.join(ROOT, "data", "context.json"), "w"), separators=(",", ":"))
 
 
