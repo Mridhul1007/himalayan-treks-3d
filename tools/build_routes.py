@@ -8,13 +8,15 @@ script, run after bake_terrain.py:
      on cols (summits snap to the local high point);
   2. traces a least-cost path over the DEM between consecutive waypoints of
      trekking segments (penalising steep ground, like a real trail does);
-  3. writes data/routes.json: per trek, per segment, a polyline of
+  3. writes data/trek/<id>.json: per segment, a polyline of
      [lon, lat, terrain_alt] plus the snapped waypoint positions.
 
 Usage: python3 tools/build_routes.py
 """
-import heapq, json, math, os
+import heapq, json, math, os, sys
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fetch_osm import load_details  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SNAP_KM = 1.2
@@ -67,7 +69,7 @@ PATH_COST = 0.45   # walking on a mapped OSM path costs this much of open ground
 
 
 def path_mask(g, paths):
-    """Cells crossed by an OpenStreetMap path (data/details.json), for route snapping."""
+    """Cells crossed by an OpenStreetMap path (data/osm/<id>.json), for route snapping."""
     from PIL import Image, ImageDraw
     h, w = g.a.shape
     im = Image.new("L", (w, h), 0); dr = ImageDraw.Draw(im)
@@ -123,10 +125,11 @@ def smooth(path, it=3):
     return p
 
 
-def main():
+def main(ids):
     data = json.load(open(os.path.join(ROOT, "data", "treks.json")))
+    data["treks"] = [t for t in data["treks"] if not ids or t["id"] in ids]
     man = json.load(open(os.path.join(ROOT, "data", "terrain", "manifest.json")))
-    det = json.load(open(os.path.join(ROOT, "data", "details.json")))
+    det = {t["id"]: load_details(t["id"]) for t in data["treks"]}
     out = {}
     for t in data["treks"]:
         g = Grid(man[t["id"]])
@@ -163,9 +166,8 @@ def main():
                                 (poly[k + 1][1] - poly[k][1]) * 110570) for k in range(len(poly) - 1)) / 1000
             print(f"{t['id']:12s} {s['name'][:30]:30s} {len(poly):5d} pts  {km:6.1f} km (planar)")
         out[t["id"]] = segs
-    json.dump(out, open(os.path.join(ROOT, "data", "routes.json"), "w"), separators=(",", ":"))
 
-    # context: villages, sights and other trails from OpenStreetMap (data/details.json, see tools/fetch_osm.py)
+    # context: villages, sights and other trails from OpenStreetMap (data/osm/<id>.json, see tools/fetch_osm.py)
     ctx = {}
     for t in data["treks"]:
         g = Grid(man[t["id"]]); d = det.get(t["id"], {}); m = g.m
@@ -194,6 +196,9 @@ def main():
             name, kind, la, lo = s_[:4]
             if inside(la, lo):
                 sig.append([name, kind, round(lo, 5), round(la, 5), round(g.sample(*g.rc(la, lo)))] + list(s_[4:5]))
+        # busy areas (the Alps) map hundreds of viewpoints and camps: keep the most telling ones
+        order = {"gompa": 0, "temple": 0, "landmark": 0, "meadow": 0, "pass": 1, "peak": 1, "glacier": 2, "lake": 2, "camp": 3, "viewpoint": 4}
+        sig = sorted(sig, key=lambda x: order.get(x[1], 3))[:90]
 
         # other trails: real OSM path geometry draped on the DEM, minus the parts the main route already follows
         main_mask = np.zeros(g.a.shape, bool)
@@ -233,8 +238,11 @@ def main():
         ctx[t["id"]] = {"villages": vil, "sights": sig, "trails": [{"name": x["name"], "line": x["line"]} for x in trl]}
         print(f"{t['id']:12s} context: {len(vil)} villages, {len(sig)} sights, {len(trl)} trails "
               f"({sum(1 for x in trl if x['name'])} named)")
-    json.dump(ctx, open(os.path.join(ROOT, "data", "context.json"), "w"), separators=(",", ":"))
+    os.makedirs(os.path.join(ROOT, "data", "trek"), exist_ok=True)
+    for t in data["treks"]:   # one file per trek, fetched by the page when the trek is opened
+        json.dump({"routes": out[t["id"]], "context": ctx[t["id"]]}, open(os.path.join(ROOT, "data", "trek", t["id"] + ".json"), "w"), separators=(",", ":"))
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(sys.argv[1:])

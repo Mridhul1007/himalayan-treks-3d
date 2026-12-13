@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Social Himalayan Stoics · Unshaken, together</title>
-  <meta name="claude:search" content="The website of Social Himalayan Stoics, a community joining Stoic philosophy with Himalayan mountain life. Visitors read the core idea and six pillars, then pick a trek by country to walk its route on 3D terrain while scrolling. Dark alpine dusk look with mountain silhouettes, like an interactive mountain atlas." />
-  <meta name="description" content="Social Himalayan Stoics: inner strength, built together. Stoic philosophy, Himalayan steadiness, and the great treks of Nepal and India in 3D." />
+  <meta name="claude:search" content="The website of Social Himalayan Stoics, a community joining Stoic philosophy with Himalayan mountain life. Visitors read the core idea and six pillars, see every trail pinned on a sphere, then pick a trek by region to walk its route on 3D terrain while scrolling. Dark alpine dusk look with mountain silhouettes, like an interactive mountain atlas." />
+  <meta name="description" content="Social Himalayan Stoics: inner strength, built together. Stoic philosophy, Himalayan steadiness, and fifty great treks of India, Nepal and beyond in 3D." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -28,7 +28,7 @@
     <a class="brand" href="#top">Social Himalayan Stoics</a>
     <nav aria-label="Sections">
       <a href="#idea" data-s="idea">Philosophy</a>
-      <a href="#trails" data-s="trails">Trails</a>
+      <a href="#world" data-s="world">Trails</a>
       <a href="#journey-start" data-s="journey">Journey</a>
     </nav>
   </header>
@@ -80,15 +80,25 @@
       </div>
     </section>
 
-    <!-- 4. Trail picker -->
+    <!-- 4. Where the trails are: a sphere with a pin for every trail -->
+    <section class="step world" id="world" data-kind="globe">
+      <div class="card world-card">
+        <p class="kicker">The trails</p>
+        <h2><span id="world-count">50</span> trails, one practice</h2>
+        <p>From the shola grasslands of the Western Ghats to the Khumbu, and a few further afield. Point at a region to find it on the sphere, or choose one to see its trails.</p>
+        <div id="world-regions"></div>
+      </div>
+    </section>
+
+    <!-- 5. Trail picker -->
     <section class="step picker" id="trails" data-kind="picker">
       <div class="picker-inner">
         <p class="kicker">Walk a trail</p>
         <h2>Where will you practise steadiness?</h2>
-        <p class="picker-lede">Pick a country, then a trail. Move through the list and the mountains behind you change.</p>
+        <p class="picker-lede">Pick a region, then a trail. Move through the list and the mountains behind you change.</p>
         <div class="picker-row">
           <div class="dd" id="dd-country">
-            <span class="dd-label" id="dd-country-l">Country</span>
+            <span class="dd-label" id="dd-country-l">Region</span>
             <button type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="dd-country-l dd-country-v"><span class="dd-value" id="dd-country-v"></span><i aria-hidden="true"></i></button>
             <ul role="listbox" tabindex="-1" aria-labelledby="dd-country-l"></ul>
           </div>
@@ -103,7 +113,7 @@
       </div>
     </section>
 
-    <!-- 5. Journey: the chosen trek, generated from data/treks.json -->
+    <!-- 6. Journey: the chosen trek, generated from data/treks.json -->
     <div id="journey"></div>
   </main>
 

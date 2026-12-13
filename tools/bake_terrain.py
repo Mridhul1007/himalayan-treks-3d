@@ -5,7 +5,7 @@ Downloads AWS Terrain Tiles (Terrarium encoding, open data from Mapzen/AWS),
 stitches the tiles covering each trek's bounding box, resamples to a grid and
 writes data/terrain/<id>.bin (little-endian uint16 metres) plus a manifest.
 
-Usage: python3 tools/bake_terrain.py
+Usage: python3 tools/bake_terrain.py [trek ids...]   (no ids: all treks)
 """
 import io, json, math, os, struct, urllib.request
 import numpy as np
@@ -79,8 +79,9 @@ def bake(trek, max_grid=None, out_path=None, maxz=14):
     fx = X - xi; fy = Y - yi
     out = (mosaic[yi, xi] * (1 - fx) * (1 - fy) + mosaic[yi, xi + 1] * fx * (1 - fy)
            + mosaic[yi + 1, xi] * (1 - fx) * fy + mosaic[yi + 1, xi + 1] * fx * fy)
-    if out.min() < 300:  # fill DEM voids from neighbours
-        bad = out < 300
+    thr = 300 if min(p["alt"] for p in pts) > 1800 else -50   # low hills can legitimately reach sea level
+    if out.min() < thr:  # fill DEM voids from neighbours
+        bad = out < thr
         for _ in range(60):
             if not bad.any(): break
             p = np.pad(np.where(bad, np.nan, out), 1, mode="edge")
@@ -89,6 +90,11 @@ def bake(trek, max_grid=None, out_path=None, maxz=14):
                 mval = np.nanmean(nb, axis=0)
             fix = bad & ~np.isnan(mval)
             out[fix] = mval[fix]; bad &= ~fix
+    # remove small spikes and pits (DEM artefacts): far from the 5x5 median
+    pd = np.pad(out, 2, mode="edge")
+    med = np.median(np.stack([pd[2 + dy:pd.shape[0] - 2 + dy, 2 + dx:pd.shape[1] - 2 + dx] for dy in range(-2, 3) for dx in range(-2, 3)]), axis=0)
+    spike = np.abs(out - med) > 1200
+    out[spike] = med[spike]
     if out_path is not None:
         np.save(out_path, out.astype(np.float32))
     out = np.clip(out, 0, 65535).astype("<u2")
@@ -99,14 +105,19 @@ def bake(trek, max_grid=None, out_path=None, maxz=14):
             "minAlt": int(out.min()), "maxAlt": int(out.max())}
 
 
-def main():
+def main(ids):
     treks = json.load(open(os.path.join(ROOT, "data", "treks.json")))["treks"]
-    manifest = {}
+    mp = os.path.join(ROOT, "data", "terrain", "manifest.json")
+    manifest = json.load(open(mp)) if os.path.exists(mp) else {}
     for t in treks:
+        if ids and t["id"] not in ids:
+            continue
         m = bake(t); manifest[t["id"]] = m
         print(f"{t['id']:12s} z{m['zoom']} {m['w']}x{m['h']}  {m['widthKm']:.1f}x{m['heightKm']:.1f} km  {m['minAlt']}-{m['maxAlt']} m")
-    json.dump(manifest, open(os.path.join(ROOT, "data", "terrain", "manifest.json"), "w"), indent=1)
+    manifest = {t["id"]: manifest[t["id"]] for t in treks if t["id"] in manifest}
+    json.dump(manifest, open(mp, "w"), indent=1)
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(sys.argv[1:])
