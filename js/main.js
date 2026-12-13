@@ -478,6 +478,13 @@ class Trek {
     const cam = new THREE.Vector3(c.x + Math.sin(az) * d, c.y + d * 0.78, c.z + Math.cos(az) * d);
     return { cam, tgt: c };
   }
+  // the whole route from high above, nearly straight down, for the trail's end
+  routeView() {
+    const o = this.overview(), v = o.cam.clone().sub(o.tgt);
+    const flat = v.clone().setY(0).normalize(), d = v.length();
+    const cam = o.tgt.clone().addScaledVector(flat, d * 0.38).add(new THREE.Vector3(0, d * 0.95, 0));
+    return { cam, tgt: o.tgt.clone().addScaledVector(flat, -d * 0.04) };
+  }
   at(si, wi) {
     const S = this.segs[si];
     const i = S.R.waypoints[wi].i;
@@ -634,6 +641,47 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function card(html, cls = "") { return `<div class="card ${cls}">${html}</div>`; }
 
+// every landmark along the trail in walking order, each place once
+function landmarks(t) {
+  const out = [];
+  t.segments.forEach((s, si) => s.points.forEach((p, wi) => {
+    if (!p.landmark || out.some((o) => o.name === p.name)) return;
+    out.push({ name: p.name, alt: p.alt, lon: p.lon, lat: p.lat, si, wi, summit: s.type === "summit" });
+  }));
+  return out;
+}
+
+// a static, north-up map of the whole route: every stage, numbered stops and a scale bar
+function routeMap(t, T, stops) {
+  const lines = T.routes.map((R, si) => ({ line: R.line, summit: t.segments[si].type === "summit" }));
+  const all = lines.flatMap((l) => l.line);
+  const lat0 = all.reduce((s, p) => s + p[1], 0) / all.length, kx = Math.cos(lat0 * Math.PI / 180);
+  const xs = all.map((p) => p[0] * kx), ys = all.map((p) => -p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const W = 340, pad = 22, span = Math.max(x1 - x0, (y1 - y0) * 0.5, 1e-4);
+  const sc = (W - pad * 2) / span;
+  const H = Math.round(clamp((y1 - y0) * sc + pad * 2, 140, 200));
+  const s = Math.min(sc, (H - pad * 2) / Math.max(y1 - y0, 1e-4));
+  const ox = (W - (x1 - x0) * s) / 2, oy = (H - (y1 - y0) * s) / 2;
+  const X = (lon) => ox + (lon * kx - x0) * s, Y = (lat) => oy + (-lat - y0) * s;
+  const path = (line) => line.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
+  // scale bar: a round number of km close to a quarter of the width
+  const kmPerPx = 111.32 / s, want = kmPerPx * W * 0.22;
+  const km = [0.5, 1, 2, 5, 10, 20, 50, 100].reduce((a, b) => (Math.abs(b - want) < Math.abs(a - want) ? b : a));
+  const bar = km / kmPerPx;
+  let g = "";
+  lines.forEach((l) => { g += `<path class="rm-glow" d="${path(l.line)}"/>`; });
+  lines.forEach((l) => { g += `<path class="rm-line${l.summit ? " summit" : ""}" d="${path(l.line)}"/>`; });
+  stops.forEach((p, i) => {
+    const R = T.routes[p.si], q = R.line[R.waypoints[p.wi].i];   // the stop as it sits on the traced line
+    const cx = X(q[0]).toFixed(1), cy = Y(q[1]).toFixed(1);
+    g += `<g class="rm-stop${p.summit ? " summit" : ""}${i === 0 ? " first" : ""}${i === stops.length - 1 ? " last" : ""}"><circle cx="${cx}" cy="${cy}" r="7"/><text x="${cx}" y="${cy}" dy="3.2">${i + 1}</text></g>`;
+  });
+  g += `<g class="rm-north" transform="translate(${W - 16},18)"><path d="M0,-9L4,3L0,0L-4,3Z"/><text y="14">N</text></g>`;
+  g += `<g class="rm-scale" transform="translate(12,${H - 12})"><path d="M0,-4V0H${bar.toFixed(1)}V-4"/><text x="${(bar + 6).toFixed(1)}" y="0">${km} km</text></g>`;
+  return `<svg class="route-map" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of the whole ${esc(t.name)} route, from ${esc(stops[0].name)} to ${esc(stops.at(-1).name)}">${g}</svg>`;
+}
+
 function buildJourney(t) {
   const st = t.stats;
   const [lt, lx] = t.lesson || LESSON[t.id] || ["", ""];
@@ -670,11 +718,17 @@ function buildJourney(t) {
         <p>${esc(p.text)}</p>`, summit ? "summit-card" : "")}</section>`;
     });
   });
-  html += `<section class="step tight" data-kind="end" style="--c:${t.accent}">${card(`
-    <p class="kicker">Trail's end</p>
+  const T = treks[t.id];
+  const stops = landmarks(t);
+  const walk = stops.filter((p) => !p.summit).length ? stops.filter((p) => !p.summit) : stops;   // summit pushes are extra
+  const hi = walk.reduce((a, b) => (b.alt > a.alt ? b : a), walk[0]);
+  html += `<section class="step tight route-step" data-kind="end" style="--c:${t.accent}">${card(`
+    <p class="kicker">Trail's end · The whole route</p>
     <h3>You walked ${esc(t.name)}</h3>
-    <p>Every trail here is a practice in steadiness: one step you control, taken after another.</p>
-    <p><a class="btn" href="#trails">Choose another trail</a></p>`)}</section>`;
+    <p class="route-sum">${esc(walk[0].name)} to ${esc(walk.at(-1).name)} · ${stops.length} stops${T ? ` · ${T.totalKm.toFixed(0)} km traced` : ""} · highest ${esc(hi.name)}, ${fmt(hi.alt)} m</p>
+    ${T ? routeMap(t, T, stops) : ""}
+    <ol class="route-stops">${stops.map((p) => `<li class="${p.summit ? "summit" : ""}"><span>${esc(p.name)}</span><small>${fmt(p.alt)} m</small></li>`).join("")}</ol>
+    <div class="route-actions"><button type="button" class="btn ghost" data-replay>Replay the trek</button><a class="btn" href="#trails">Choose another trail</a></div>`, "route-card")}</section>`;
   $("#journey").innerHTML = html;
 }
 
@@ -787,7 +841,7 @@ function stateOf(el) {
   const T = treks[journeyId];
   if (k === "overview") return { T, ...T.overview(), P: 0, sil: 0, route: 1 };
   if (k === "segment") return { T, ...T.overview(+el.dataset.seg), P: +el.dataset.seg, sil: 0, route: 1 };
-  if (k === "end") return { T, ...T.overview(), P: T.segs.length, sil: 0, route: 1 };
+  if (k === "end") return { T, ...T.routeView(), P: T.segs.length, sil: 0, route: 1 };
   const si = +el.dataset.seg, wi = +el.dataset.wp, S = T.segs[si];
   return { T, ...T.at(si, wi), P: si + S.R.waypoints[wi].i / (S.pts.length - 1), sil: 0, route: 1 };
 }
@@ -867,6 +921,7 @@ async function init() {
     $("#journey-start").scrollIntoView({ behavior: "smooth", block: "center" });
   });
   document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-replay]")) { startReplay(); return; }
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
     const el = $(a.getAttribute("href")); if (!el) return;
     e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: a.getAttribute("href") === "#trails" ? "center" : "start" });
@@ -883,6 +938,33 @@ async function init() {
   addEventListener("orientationchange", () => setTimeout(onResize, 300));
   document.body.classList.add("ready");
   renderer.setAnimationLoop(frame);
+}
+
+// replay: redraw the whole route from the start, at walking pace along the trail, seen from the end view
+const REPLAY_S = 9;
+let replayAt = -1;
+function startReplay() {
+  replayAt = clock.elapsedTime;
+  $$("[data-replay]").forEach((b) => { b.textContent = "Replaying…"; b.disabled = true; });
+}
+function stopReplay() {
+  if (replayAt < 0) return;
+  replayAt = -1;
+  $$("[data-replay]").forEach((b) => { b.textContent = "Replay the trek"; b.disabled = false; });
+}
+// progress P (segment + fraction) at a share of the total distance
+function progressAt(T, f) {
+  const d = f * T.totalKm;
+  for (let si = 0; si < T.segs.length; si++) {
+    const S = T.segs[si], len = S.cum.at(-1);
+    if (d <= S.offset + len || si === T.segs.length - 1) {
+      const x = clamp(d - S.offset, 0, len);
+      let i = 1; while (i < S.cum.length - 1 && S.cum[i] < x) i++;
+      const a = S.cum[i - 1], b = S.cum[i];
+      return si + (i - 1 + (b > a ? (x - a) / (b - a) : 0)) / (S.pts.length - 1);
+    }
+  }
+  return T.segs.length;
 }
 
 let previewTimer = 0;
@@ -988,6 +1070,11 @@ function frame() {
   camPos.lerp(want.cam, k); camTgt.lerp(want.tgt, k);
   curP += (wantP - curP) * k; curSil += (wantSil - curSil) * k; curRoute += (wantRoute - curRoute) * k;
   curLift += (wantLift - curLift) * k;
+  if (replayAt >= 0) {
+    const e = (time - replayAt) / REPLAY_S;
+    if (!hudStep || hudStep.kind !== "end" || current.info.id !== journeyId || e >= 1) stopReplay();
+    else curP = progressAt(current, e < 0.05 ? 0 : (e - 0.05) / 0.95);   // a short beat on the empty map first
+  }
   if (portrait() && Math.abs(curLift - lastLift) > 1e-4) { applyViewOffset(); camera.updateProjectionMatrix(); }
   const sway = new THREE.Vector3(Math.sin(time * 0.15) * 0.35, Math.sin(time * 0.11) * 0.12, Math.cos(time * 0.13) * 0.35);
   camera.position.copy(camPos).add(sway);
@@ -1024,8 +1111,10 @@ function frame() {
   // labels: waypoints only on the journey, peaks fade out in silhouette
   const curName = hudStep && hudStep.kind === "wp" && current.info.id === journeyId
     ? current.info.segments[+hudStep.el.dataset.seg].points[+hudStep.el.dataset.wp].name : null;
+  const atEnd = hudStep && hudStep.kind === "end" && current.info.id === journeyId;
   for (const L of current.labels) {
     v.copy(L.pos).project(camera);
+    L.sx = (v.x + 1) / 2 * VW; L.sy = (1 - v.y) / 2 * VH;
     const vis = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
     const dist = camera.position.distanceTo(L.pos);
     let o = vis ? clamp(1.4 - dist / (Math.max(current.W, current.H) * 1.6), 0.25, 1) : 0;
@@ -1037,6 +1126,7 @@ function frame() {
       const near = Math.max(current.W, current.H) * (L.kind === "trail" ? 0.65 : 0.55) * (L.minor ? 0.45 : 1);
       o = vis ? clamp((near - dist) / (near * 0.35), 0, 0.9) * curRoute : 0;
     } else if (L.kind === "wp") {
+      if (atEnd) o = vis ? 0.9 : 0;
       o *= curRoute;
       const S2 = current.segs[L.si];
       const reached = L.si < current.headSeg || (L.si === current.headSeg && S2.R.waypoints[L.wi].i <= (current.headIndex ?? 0) + 2);
@@ -1050,6 +1140,13 @@ function frame() {
     L.el.style.transform = `translate(${((v.x + 1) / 2 * VW).toFixed(1)}px, ${((1 - v.y) / 2 * VH).toFixed(1)}px) translate(-50%, -100%)`;
     L.el.style.zIndex = isCur || L.hi ? 2 : 1;
     L.o = o;
+  }
+  if (atEnd) {   // from high above, stops crowd together: keep the first of any that overlap
+    const shownL = [];
+    current.labels.filter((L) => L.kind === "wp" && L.o > 0.05).forEach((L) => {
+      if (shownL.some((S) => Math.abs(S.sx - L.sx) < 110 && Math.abs(S.sy - L.sy) < 30)) L.el.style.opacity = 0;
+      else shownL.push(L);
+    });
   }
   if (current === GLOBE) {   // hide sphere labels that would sit on top of a more important one
     const shownL = [];
