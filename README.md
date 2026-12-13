@@ -1,6 +1,13 @@
-# High Trails: the Himalaya in 3D
+# Social Himalayan Stoics
 
-A scroll-driven website that shows Himalayan trek routes on 3D terrain built from real elevation data. As you scroll, the camera flies along each trail, the route draws itself camp by camp, and cards cascade in with information about each landmark.
+*Unshaken, together.* The website of Social Himalayan Stoics, a community that brings Stoic philosophy and the steadiness of Himalayan life together.
+
+The page scrolls through:
+1. **The brand**, over a 3D model of the Everest region.
+2. **The core idea**: who we are.
+3. **Six pillars**: what the mountain teaches.
+4. **Trail picker**: choose a country, then a trail. Moving through either dropdown swaps the background to a silhouette of that trail's start, seen at dusk.
+5. **The journey**: the chosen trek on 3D terrain from real elevation data. The camera flies camp to camp, the route draws itself in, and cards cascade in with each landmark and what the trail teaches.
 
 ## Treks
 

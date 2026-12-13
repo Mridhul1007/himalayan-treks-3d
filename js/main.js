@@ -5,6 +5,7 @@ import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 
 const EXAG = 1.3;                 // vertical exaggeration
 const SUMMIT_COLOR = "#ff6b5a";
+const SIL_DARK = new THREE.Color(0x0d121c);
 
 // Look and feel per trek: snowline (m), arid tint (0..1), sun azimuth (deg)
 const BIOME = {
@@ -280,9 +281,11 @@ class Trek {
       const count = Math.round(f * (n - 1));
       S.live.geometry.instanceCount = count;
       S.mats[0].opacity = 0.32 * opacity; S.mats[1].opacity = opacity;
+      S.ghost.visible = S.live.visible = opacity > 0.02;
       S.dots.forEach((d, wi) => {
         const reached = S.R.waypoints[wi].i <= count + 1 && P > si - 0.001;
         d.material.opacity = (reached ? 1 : 0.35) * opacity;
+        d.visible = opacity > 0.02;
       });
       if (P >= si && (P < si + 1 || si === this.segs.length - 1)) {
         const fi = f * (n - 1), i0 = Math.min(n - 2, Math.floor(fi));
@@ -292,8 +295,13 @@ class Trek {
     });
     if (head) this.beacon.position.copy(head);
     this.beacon.visible = !!head && opacity > 0.05;
-    this.material.opacity = opacity; this.baseMat.opacity = opacity;
-    this.material.transparent = opacity < 1; this.baseMat.transparent = opacity < 1;
+    this.halo.material.opacity = 0.35 * opacity; this.beacon.material.opacity = opacity; this.beacon.material.transparent = true;
+  }
+
+  // 0 = full colour, 1 = dark silhouette against the sky
+  setSilhouette(k) {
+    this.material.color.setRGB(1, 1, 1).lerp(SIL_DARK, k);
+    this.baseMat.color.set(0x1a2233).lerp(SIL_DARK, k);
   }
 
   // camera states
@@ -323,6 +331,19 @@ class Trek {
     cam.y = Math.max(cam.y, this.heightAt(cam.x, cam.z) + 1.5, tgt.y + 2.5);
     return { cam, tgt };
   }
+  // low view from the trailhead, looking up-valley at the high ground
+  silhouette() {
+    const pts = this.segs[0].pts;
+    let hi = 0;
+    pts.forEach((p, i) => { if (p.y > pts[hi].y) hi = i; });
+    const start = pts[0], goal = pts[hi];
+    const dir = new THREE.Vector3().subVectors(goal, start).setY(0).normalize();
+    const cam = start.clone().addScaledVector(dir, -2.2);
+    cam.x = clamp(cam.x, -this.W / 2 + 0.5, this.W / 2 - 0.5); cam.z = clamp(cam.z, -this.H / 2 + 0.5, this.H / 2 - 0.5);
+    cam.y = this.heightAt(cam.x, cam.z) + 1.5;
+    const tgt = goal.clone().add(new THREE.Vector3(0, 2.2, 0));
+    return { cam, tgt };
+  }
   hero() {
     const o = this.overview(); const v = o.cam.clone().sub(o.tgt);
     v.applyAxisAngle(new THREE.Vector3(0, 1, 0), -0.7).multiplyScalar(0.8).setY(v.y * 0.42);
@@ -330,60 +351,101 @@ class Trek {
   }
 }
 
-/* ------------------------------------------------------------------ story */
+/* --------------------------------------------------------------- content */
+// one pillar per trail: what this walk teaches
+const LESSON = {
+  annapurna: ["Slowly, slowly", "The Sanctuary only opens to those who climb thousands of stone steps at the pace their lungs allow. Hurry here and the altitude sends you back down."],
+  everest: ["The rope team", "No one reaches the top of Everest alone. Sherpa guides, cooks, Icefall Doctors and climbing partners carry each other up, one rope length at a time."],
+  dolpo: ["Carry only what matters", "Weeks from the nearest road, everything you have is on your back or a yak's. Upper Dolpo shows you how little a good life actually needs."],
+  kedarkantha: ["Choose the cold morning", "The summit push starts in the dark, in the snow, at minus ten. Nobody enjoys leaving the sleeping bag. Everybody is glad they did."],
+  hampta: ["Weather and footsteps", "The pass decides whether you cross today. You decide your gear, your pace and whether you turn back in time."],
+  roopkund: ["Prayer flags fade", "A lake of bones beneath Trishul. Travellers from different centuries who never came home. Not a gloomy place: a clarifying one."],
+  vof: ["Prayer flags fade", "The valley blooms for a few weeks of monsoon and then it's gone. You came at the right time, and that is the whole point."],
+  kgl: ["The rope team", "Seven lakes, four passes and long days in shared tents. Most people who walk this trail remember the company as much as the views."],
+};
+
+const $$ = (s) => [...document.querySelectorAll(s)];
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function card(html, cls = "") { return `<div class="card ${cls}">${html}</div>`; }
 
-function buildStory(data) {
-  const main = $("#story");
-  const nav = $("#chapters");
-  const groups = { Nepal: "Nepal: the great three", India: "India: trails Indian trekkers love" };
-  let lastCountry = null, html = "", navHtml = "";
-  data.treks.forEach((t, ti) => {
-    if (t.country !== lastCountry) {
-      lastCountry = t.country;
-      navHtml += `<div class="group">${t.country}</div>`;
-      if (ti > 0) html += `<section class="step divider" data-trek="${t.id}" data-kind="overview">${card(
-        `<p class="kicker" style="--c:${t.accent}">Part two</p><h2>${groups[t.country]}</h2>
-         <p>Five treks that fill Indian trekking calendars every year, from snowy winter summits in Uttarakhand to the alpine lakes of Kashmir.</p>`)}</section>`;
-      else html += `<section class="step divider" data-trek="${t.id}" data-kind="overview">${card(
-        `<p class="kicker">Part one</p><h2>${groups[t.country]}</h2><p>Annapurna and Everest, each followed all the way to the summit, and the remote circuit of Shey Phoksundo and Upper Dolpo.</p>`)}</section>`;
+function buildJourney(t) {
+  const st = t.stats;
+  const [lt, lx] = LESSON[t.id] || ["", ""];
+  let html = `<section class="step" id="journey-start" data-kind="overview" style="--c:${t.accent}">${card(`
+    <p class="kicker">${esc(t.region)}</p>
+    <h2>${esc(t.name)}</h2>
+    <p class="sub">${esc(t.subtitle)}</p>
+    <p>${esc(t.intro)}</p>
+    <dl class="stats">
+      <div><dt>Duration</dt><dd>${esc(st.duration)}</dd></div>
+      <div><dt>Difficulty</dt><dd>${esc(st.difficulty)}</dd></div>
+      <div class="wide"><dt>Highest point</dt><dd>${esc(st.maxAlt)}</dd></div>
+      <div><dt>Distance</dt><dd>${esc(st.distance)}</dd></div>
+      <div><dt>Best season</dt><dd>${esc(st.season)}</dd></div>
+    </dl>
+    ${lt ? `<div class="lesson"><span>What this trail teaches</span><strong>${esc(lt)}</strong><p>${esc(lx)}</p></div>` : ""}`)}</section>`;
+  t.segments.forEach((s, si) => {
+    const summit = s.type === "summit";
+    if (si > 0 || s.note) {
+      html += `<section class="step tight" data-kind="segment" data-seg="${si}" style="--c:${t.accent}">${card(`
+        <p class="kicker">${summit ? "Beyond the trek" : "Next stage"}</p>
+        <h3>${esc(s.name)}</h3>
+        ${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}`, summit ? "summit-card" : "")}</section>`;
     }
-    navHtml += `<a href="#trek-${t.id}" data-trek="${t.id}" style="--c:${t.accent}"><span>${t.name}</span><i></i></a>`;
-    const st = t.stats;
-    html += `<section class="step" id="trek-${t.id}" data-trek="${t.id}" data-kind="overview" style="--c:${t.accent}">${card(`
-      <p class="kicker">${t.region}</p>
-      <h2>${t.name}</h2>
-      <p class="sub">${t.subtitle}</p>
-      <p>${t.intro}</p>
-      <dl class="stats">
-        <div><dt>Duration</dt><dd>${st.duration}</dd></div>
-        <div><dt>Difficulty</dt><dd>${st.difficulty}</dd></div>
-        <div class="wide"><dt>Highest point</dt><dd>${st.maxAlt}</dd></div>
-        <div><dt>Distance</dt><dd>${st.distance}</dd></div>
-        <div><dt>Best season</dt><dd>${st.season}</dd></div>
-      </dl>`)}</section>`;
-    t.segments.forEach((s, si) => {
-      if (si > 0 || s.note) {
-        const summit = s.type === "summit";
-        html += `<section class="step tight" data-trek="${t.id}" data-kind="segment" data-seg="${si}" style="--c:${t.accent}">${card(`
-          <p class="kicker">${summit ? "Beyond the trek" : "Next stage"}</p>
-          <h3>${s.name}</h3>
-          ${s.note ? `<p class="note">${s.note}</p>` : ""}`, summit ? "summit-card" : "")}</section>`;
-      }
-      s.points.forEach((p, wi) => {
-        if (!p.landmark) return;
-        if (si > 0 && wi === 0 && t.segments[si - 1].points.at(-1).name === p.name) return;
-        const day = `${si === 0 ? "" : s.type === "summit" ? "Summit route · " : ""}Stop ${s.points.filter((q, k) => q.landmark && k <= wi).length}`;
-        html += `<section class="step tight" data-trek="${t.id}" data-kind="wp" data-seg="${si}" data-wp="${wi}" style="--c:${s.type === "summit" ? SUMMIT_COLOR : t.accent}">${card(`
-          <p class="kicker">${day}</p>
-          <h3>${p.name}</h3>
-          <p class="alt">${fmt(p.alt)} m <span>above sea level</span></p>
-          <p>${p.text}</p>`, s.type === "summit" ? "summit-card" : "")}</section>`;
-      });
+    let n = 0;
+    s.points.forEach((p, wi) => {
+      if (!p.landmark) return;
+      if (si > 0 && wi === 0 && t.segments[si - 1].points.at(-1).name === p.name) return;
+      n++;
+      html += `<section class="step tight" data-kind="wp" data-seg="${si}" data-wp="${wi}" style="--c:${summit ? SUMMIT_COLOR : t.accent}">${card(`
+        <p class="kicker">${summit ? "Summit route · " : ""}Stop ${n}</p>
+        <h3>${esc(p.name)}</h3>
+        <p class="alt">${fmt(p.alt)} m <span>above sea level</span></p>
+        <p>${esc(p.text)}</p>`, summit ? "summit-card" : "")}</section>`;
     });
   });
-  main.insertAdjacentHTML("beforeend", html);
-  nav.innerHTML = navHtml;
+  html += `<section class="step tight" data-kind="end" style="--c:${t.accent}">${card(`
+    <p class="kicker">Trail's end</p>
+    <h3>You walked ${esc(t.name)}</h3>
+    <p>Every trail here is a practice in steadiness: one step you control, taken after another.</p>
+    <p><a class="btn" href="#trails">Choose another trail</a></p>`)}</section>`;
+  $("#journey").innerHTML = html;
+}
+
+/* ------------------------------------------------------------- the picker */
+function dropdown(root, onPreview, onPick) {
+  const btn = root.querySelector("button"), list = root.querySelector("ul");
+  let items = [], value = null, active = -1;
+  const label = root.querySelector(".dd-value");
+  function render(opts, val) {
+    items = opts; value = val;
+    list.innerHTML = opts.map((o, i) => `<li role="option" id="${root.id}-o${i}" data-i="${i}" aria-selected="${o.value === val}">
+      <span>${esc(o.label)}</span>${o.meta ? `<small>${esc(o.meta)}</small>` : ""}</li>`).join("");
+    const cur = opts.find((o) => o.value === val);
+    label.textContent = cur ? cur.label : "";
+  }
+  function open() { root.classList.add("open"); btn.setAttribute("aria-expanded", "true"); setActive(Math.max(0, items.findIndex((o) => o.value === value))); list.focus(); }
+  function close(revert = true) { root.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); if (revert) onPreview(value, true); btn.focus({ preventScroll: true }); }
+  function setActive(i) {
+    active = clamp(i, 0, items.length - 1);
+    [...list.children].forEach((li, k) => li.classList.toggle("active", k === active));
+    const li = list.children[active]; if (!li) return;
+    list.setAttribute("aria-activedescendant", li.id);
+    li.scrollIntoView({ block: "nearest" });
+    onPreview(items[active].value, false);
+  }
+  function pick(i) { value = items[i].value; label.textContent = items[i].label; [...list.children].forEach((li, k) => li.setAttribute("aria-selected", k === i)); close(false); onPick(value); }
+  btn.addEventListener("click", () => (root.classList.contains("open") ? close() : open()));
+  list.addEventListener("mousemove", (e) => { const li = e.target.closest("li"); if (li && +li.dataset.i !== active) setActive(+li.dataset.i); });
+  list.addEventListener("click", (e) => { const li = e.target.closest("li"); if (li) pick(+li.dataset.i); });
+  list.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); setActive(active + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(active); }
+    else if (e.key === "Escape" || e.key === "Tab") close();
+  });
+  document.addEventListener("click", (e) => { if (root.classList.contains("open") && !root.contains(e.target)) close(); });
+  return { render, get value() { return value; } };
 }
 
 /* ------------------------------------------------------------------- HUD */
@@ -405,50 +467,89 @@ function drawProfile(trek) {
   svg.innerHTML = body;
 }
 
-/* ------------------------------------------------------------------ main */
+/* ------------------------------------------------------------------ state */
 const treks = {};
-let steps = [], current = null;
+let DATA = null;
+const BRAND = "everest";      // trek behind the brand sections
+let chosen = "annapurna";     // trek whose journey is loaded below the picker
+let preview = chosen;         // trek shown as a silhouette behind the picker
+let steps = [], current = null, pending = null, hudStep = null;
 const camPos = new THREE.Vector3(), camTgt = new THREE.Vector3();
 const want = { cam: new THREE.Vector3(), tgt: new THREE.Vector3() };
 let wantP = 0, curP = 0, fadeWant = 0, fadeCur = 1;
+let wantSil = 0, curSil = 0, wantRoute = 0, curRoute = 0;
+
+// camera keyframe for a step, computed on demand (the brand sections follow `preview`)
+function stateOf(el) {
+  const k = el.dataset.kind;
+  if (k === "hero") { const T = treks[BRAND]; return { T, ...T.hero(), P: 0, sil: 0.15, route: 0 }; }
+  if (k === "idea") { const T = treks[BRAND]; const o = T.overview(); return { T, ...o, P: 0, sil: 0.45, route: 0 }; }
+  if (k === "pillars") { const T = treks[BRAND]; const o = T.hero(); return { T, cam: o.cam.clone().lerp(T.silhouette().cam, 0.5), tgt: o.tgt, P: 0, sil: 0.75, route: 0 }; }
+  if (k === "picker") { const T = treks[preview]; return { T, ...T.silhouette(), P: 0, sil: 1, route: 0 }; }
+  const T = treks[chosen];
+  if (k === "overview") return { T, ...T.overview(), P: 0, sil: 0, route: 1 };
+  if (k === "segment") return { T, ...T.overview(+el.dataset.seg), P: +el.dataset.seg, sil: 0, route: 1 };
+  if (k === "end") return { T, ...T.overview(), P: T.segs.length, sil: 0, route: 1 };
+  const si = +el.dataset.seg, wi = +el.dataset.wp, S = T.segs[si];
+  return { T, ...T.at(si, wi), P: si + S.R.waypoints[wi].i / (S.pts.length - 1), sil: 0, route: 1 };
+}
+
+let io;
+function collectSteps() {
+  steps = $$(".step").map((el) => ({ el, kind: el.dataset.kind }));
+  io && io.disconnect();
+  io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { threshold: 0.2 });
+  steps.forEach((s) => io.observe(s.el));
+}
 
 async function init() {
   const [data, manifest, routes] = await Promise.all([
     loadJSON("data/treks.json"), loadJSON("data/terrain/manifest.json"), loadJSON("data/routes.json")]);
-  buildStory(data);
+  DATA = data;
   const bins = await Promise.all(data.treks.map((t) => loadBin(`data/terrain/${t.id}.bin`)));
   data.treks.forEach((t, i) => { treks[t.id] = new Trek(t, manifest[t.id], routes[t.id], bins[i]); });
 
-  // camera keyframe for every step
-  steps = [...document.querySelectorAll(".step")].map((el) => {
-    const T = treks[el.dataset.trek], k = el.dataset.kind;
-    let s, P;
-    if (k === "hero") { s = T.hero(); P = 0; }
-    else if (k === "overview") { s = T.overview(); P = el.classList.contains("divider") ? 0 : 0.0; }
-    else if (k === "segment") { s = T.overview(+el.dataset.seg); P = +el.dataset.seg; }
-    else {
-      const si = +el.dataset.seg, wi = +el.dataset.wp; s = T.at(si, wi);
-      const S = T.segs[si]; P = si + S.R.waypoints[wi].i / (S.pts.length - 1);
-    }
-    return { el, trek: T, cam: s.cam, tgt: s.tgt, P, kind: k };
+  // picker
+  const countries = [...new Set(data.treks.map((t) => t.country))];
+  const byCountry = (c) => data.treks.filter((t) => t.country === c);
+  let country = treks[chosen].info.country;
+  const trekDD = dropdown($("#dd-trek"), (id, done) => setPreview(id ?? chosen), (id) => { chosen = id; setPreview(id); updateGo(); });
+  const countryDD = dropdown($("#dd-country"),
+    (c, done) => { if (!done) setPreview(byCountry(c)[0].id); else setPreview(trekDD.value || chosen); },
+    (c) => { country = c; const first = byCountry(c)[0].id; chosen = first; renderTreks(); setPreview(first); updateGo(); });
+  const renderCountries = () => countryDD.render(countries.map((c) => ({ value: c, label: c, meta: `${byCountry(c).length} trails` })), country);
+  const renderTreks = () => trekDD.render(byCountry(country).map((t) => ({ value: t.id, label: t.name, meta: t.stats.maxAlt.split(" (")[0].split(" /")[0] })), chosen);
+  function updateGo() {
+    const t = treks[chosen].info;
+    $("#pick-meta").innerHTML = `${esc(t.subtitle)} · ${esc(t.stats.duration)} · ${esc(t.stats.difficulty)}`;
+    $("#trails").style.setProperty("--c", t.accent);
+  }
+  renderCountries(); renderTreks(); updateGo();
+  $("#go").addEventListener("click", () => {
+    buildJourney(treks[chosen].info); collectSteps(); onScroll();
+    $("#journey-start").scrollIntoView({ behavior: "smooth", block: "center" });
   });
-  // a trek chapter's overview shows the full route once you've been through it? keep the
-  // first overview empty and let the route draw as you scroll.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const el = $(a.getAttribute("href")); if (!el) return;
+    e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: a.getAttribute("href") === "#trails" ? "center" : "start" });
+  });
 
-  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { threshold: 0.25 });
-  steps.forEach((s) => io.observe(s.el));
-
-  document.querySelectorAll("#chapters a").forEach((a) => a.addEventListener("click", (e) => {
-    e.preventDefault(); $(a.getAttribute("href")).scrollIntoView({ behavior: "smooth", block: "center" });
-  }));
-
+  buildJourney(treks[chosen].info);
+  collectSteps();
   applyViewOffset(); camera.updateProjectionMatrix();
-  activate(steps[0].trek);
+  activate(treks[BRAND]);
   onScroll();
-  camPos.copy(want.cam); camTgt.copy(want.tgt); curP = wantP; fadeCur = 1;
+  camPos.copy(want.cam); camTgt.copy(want.tgt); curP = wantP; curSil = wantSil; curRoute = wantRoute; fadeCur = 1;
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onResize);
+  document.body.classList.add("ready");
   renderer.setAnimationLoop(frame);
+}
+
+function setPreview(id) {
+  if (!id || id === preview) return;
+  preview = id; onScroll();
 }
 
 function activate(T) {
@@ -463,10 +564,8 @@ function activate(T) {
   Object.assign(cam, { left: -half, right: half, top: half, bottom: -half, near: 0.1, far: span * 3 });
   cam.updateProjectionMatrix();
   scene.fog.near = span * 0.9; scene.fog.far = span * 3.2;
-  document.documentElement.style.setProperty("--accent", T.info.accent);
   $("#hud-trek").textContent = T.info.name;
   drawProfile(T);
-  document.querySelectorAll("#chapters a").forEach((a) => a.classList.toggle("active", a.dataset.trek === T.info.id));
 }
 
 function onScroll() {
@@ -474,29 +573,31 @@ function onScroll() {
   const centers = steps.map((s) => { const r = s.el.getBoundingClientRect(); return r.top + r.height / 2; });
   let i = 0;
   while (i < steps.length - 1 && centers[i + 1] <= y) i++;
-  const a = steps[i], b = steps[Math.min(i + 1, steps.length - 1)];
-  let t = a === b ? 0 : clamp((y - centers[i]) / (centers[i + 1] - centers[i]), 0, 1);
+  const A = steps[i], B = steps[Math.min(i + 1, steps.length - 1)];
+  let t = A === B ? 0 : clamp((y - centers[i]) / (centers[i + 1] - centers[i]), 0, 1);
   if (centers[0] > y) t = 0;
   t = smooth(t);
-  if (a.trek === b.trek) {
+  const a = stateOf(A.el), b = stateOf(B.el);
+  if (a.T === b.T) {
     want.cam.lerpVectors(a.cam, b.cam, t); want.tgt.lerpVectors(a.tgt, b.tgt, t);
-    wantP = a.P + (b.P - a.P) * t; fadeWant = 0;
-    pending = a.trek;
+    wantP = a.P + (b.P - a.P) * t; wantSil = a.sil + (b.sil - a.sil) * t; wantRoute = a.route + (b.route - a.route) * t;
+    fadeWant = 0; pending = a.T;
   } else {
     // crossing between treks: fade out, swap terrain, fade in
-    const T = t < 0.5 ? a : b;
-    const out = T === a ? T.trek.overview() : b;
-    want.cam.copy(T === a ? a.cam.clone().lerp(out.cam, t * 2) : b.cam);
-    want.tgt.copy(T === a ? a.tgt.clone().lerp(out.tgt, t * 2) : b.tgt);
-    wantP = T.P; fadeWant = 1 - Math.abs(t - 0.5) * 2;
-    pending = T.trek;
+    const S = t < 0.5 ? a : b;
+    want.cam.copy(S.cam); want.tgt.copy(S.tgt); wantP = S.P; wantSil = S.sil; wantRoute = S.route;
+    fadeWant = 1 - Math.abs(t - 0.5) * 2; pending = S.T;
   }
   const doc = document.documentElement;
   $("#progress-bar").style.width = `${(scrollY / (doc.scrollHeight - innerHeight)) * 100}%`;
-  $("#hud").classList.toggle("hidden", i === 0 && t < 0.3);
-  hudStep = t < 0.5 ? a : b;
+  hudStep = t < 0.5 ? A : B;
+  const inJourney = ["overview", "segment", "wp", "end"].includes(hudStep.kind);
+  $("#hud").classList.toggle("hidden", !inJourney);
+  $("#topbar").classList.toggle("solid", scrollY > innerHeight * 0.6);
+  $$("#topbar nav a").forEach((n) => n.classList.toggle("active",
+    (n.dataset.s === "idea" && ["idea", "pillars"].includes(hudStep.kind)) || (n.dataset.s === "trails" && hudStep.kind === "picker") || (n.dataset.s === "journey" && inJourney)));
+  document.documentElement.style.setProperty("--accent", treks[inJourney || hudStep.kind === "picker" ? (inJourney ? chosen : preview) : BRAND].info.accent);
 }
-let pending = null, hudStep = null;
 
 function applyViewOffset() {
   camera.fov = innerWidth / innerHeight < 0.8 ? 62 : 42;
@@ -507,6 +608,7 @@ function onResize() {
   camera.aspect = innerWidth / innerHeight; applyViewOffset(); camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
   Object.values(treks).forEach((T) => T.segs.forEach((S) => S.mats.forEach((m) => m.resolution.set(innerWidth, innerHeight))));
+  onScroll();
 }
 
 const v = new THREE.Vector3();
@@ -517,21 +619,24 @@ function frame() {
 
   // when the screen is dark, swap terrain and snap the camera
   if (pending && pending !== current && fadeCur > 0.85) {
-    activate(pending); camPos.copy(want.cam); camTgt.copy(want.tgt); curP = wantP;
+    activate(pending); camPos.copy(want.cam); camTgt.copy(want.tgt); curP = wantP; curSil = wantSil; curRoute = wantRoute;
   }
   const crossing = pending && pending !== current;
-  fadeCur += ((crossing ? 1 : fadeWant) - fadeCur) * (crossing ? 1 - Math.exp(-dt * 9) : k);
+  fadeCur += ((crossing ? 1 : fadeWant) - fadeCur) * (crossing ? 1 - Math.exp(-dt * 10) : k);
   $("#fade").style.opacity = fadeCur.toFixed(3);
 
-  camPos.lerp(want.cam, k); camTgt.lerp(want.tgt, k); curP += (wantP - curP) * k;
-  // gentle drift so the scene breathes
+  camPos.lerp(want.cam, k); camTgt.lerp(want.tgt, k);
+  curP += (wantP - curP) * k; curSil += (wantSil - curSil) * k; curRoute += (wantRoute - curRoute) * k;
   const sway = new THREE.Vector3(Math.sin(time * 0.15) * 0.35, Math.sin(time * 0.11) * 0.12, Math.cos(time * 0.13) * 0.35);
   camera.position.copy(camPos).add(sway);
   const floor = current.heightAt(camera.position.x, camera.position.z) + 0.6;
   if (camera.position.y < floor) camera.position.y = floor;
   camera.lookAt(camTgt);
 
-  current.setProgress(curP, 1);
+  current.setProgress(curP, curRoute);
+  current.setSilhouette(curSil * 0.92);
+  $("#glow").style.opacity = (curSil * (1 - fadeCur)).toFixed(3);
+  hemi.intensity = 1.35 * (1 - curSil * 0.7); sun.intensity = 2.6 * (1 - curSil * 0.85);
   const bs = clamp(camera.position.distanceTo(current.beacon.position) * 0.018, 0.4, 3);
   current.beacon.scale.setScalar(bs);
   current.halo.scale.setScalar(1 + Math.sin(time * 3) * 0.25);
@@ -544,31 +649,30 @@ function frame() {
     $("#hud-alt").textContent = `${fmt(alt)} m`;
     const dot = $("#hud-profile .dot");
     if (dot) { dot.setAttribute("cx", current.px(S.offset + S.cum[i]).toFixed(1)); dot.setAttribute("cy", current.py(alt).toFixed(1)); dot.setAttribute("fill", S.color); }
-    const hs = hudStep && hudStep.trek === current ? hudStep : null;
-    let place = "";
+    const hs = hudStep;
+    let place = current.info.region;
     if (hs && hs.kind === "wp") place = current.info.segments[+hs.el.dataset.seg].points[+hs.el.dataset.wp].name;
     else if (hs && hs.kind === "segment") place = current.info.segments[+hs.el.dataset.seg].name;
-    else place = current.info.region;
     $("#hud-place").textContent = place;
   }
 
-  // labels
-  const curName = hudStep && hudStep.kind === "wp" && hudStep.trek === current
+  // labels: waypoints only on the journey, peaks fade out in silhouette
+  const curName = hudStep && hudStep.kind === "wp" && current.info.id === chosen
     ? current.info.segments[+hudStep.el.dataset.seg].points[+hudStep.el.dataset.wp].name : null;
   for (const L of current.labels) {
     v.copy(L.pos).project(camera);
     const vis = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
     const dist = camera.position.distanceTo(L.pos);
     let o = vis ? clamp(1.4 - dist / (Math.max(current.W, current.H) * 1.6), 0.25, 1) : 0;
-    if (L.kind === "wp" && hudStep && hudStep.kind === "hero") o = 0;
     if (L.kind === "wp") {
+      o *= curRoute;
       const S2 = current.segs[L.si];
       const reached = L.si < current.headSeg || (L.si === current.headSeg && S2.R.waypoints[L.wi].i <= (current.headIndex ?? 0) + 2);
       if (!reached) o *= 0.35;
-    }
+    } else o *= 1 - curSil;
     const isCur = L.name === curName;
     L.el.classList.toggle("current", isCur);
-    if (isCur) o = vis ? 1 : 0;
+    if (isCur) o = vis ? curRoute : 0;
     o *= 1 - fadeCur;
     L.el.style.opacity = o.toFixed(2);
     L.el.style.transform = `translate(${((v.x + 1) / 2 * innerWidth).toFixed(1)}px, ${((1 - v.y) / 2 * innerHeight).toFixed(1)}px) translate(-50%, -100%)`;
@@ -580,5 +684,5 @@ function frame() {
 
 init().catch((err) => {
   console.error(err);
-  document.body.insertAdjacentHTML("beforeend", `<div id="error"><div><h2>Could not load the terrain</h2><p>${err.message}. If you opened index.html directly from disk, serve the folder instead, for example: <code>python3 -m http.server</code></p></div></div>`);
+  document.body.insertAdjacentHTML("beforeend", `<div id="error"><div><h2>Could not load the terrain</h2><p>${esc(err.message)}. If you opened index.html directly from disk, serve the folder instead, for example: <code>python3 -m http.server</code></p></div></div>`);
 });
