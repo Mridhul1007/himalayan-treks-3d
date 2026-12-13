@@ -48,7 +48,7 @@ One-time setup: in the repo go to **Settings → Pages** and set **Source** to *
 - `data/terrain/*.bin`: baked heightmaps (uint16 metres, row-major, north to south), described by `data/terrain/manifest.json`.
 - `data/routes.json`: trail polylines traced over the terrain.
 - `data/tex/<id>_color.jpg` and `_normal.jpg`: the surface texture (vegetation by altitude, snow, rock, glaciers, rivers from a flow-accumulation model, lakes) and a high-resolution normal map, baked from a 2048 px DEM.
-- `data/details.json`: hand-placed villages, sights (gompas, passes, viewpoints, camps…), lakes and other trails around each trek. `data/context.json` is the baked version, snapped to the terrain. Villages are drawn as house clusters, forests as instanced trees below the treeline.
+- `data/details.json`: real map detail around each trek from [OpenStreetMap](https://www.openstreetmap.org/copyright): villages and hamlets, passes, viewpoints, camps, peaks, lake and glacier outlines, terraced fields and every mapped footpath, plus a short hand-curated list of gompas, temples and landmarks. `tools/fetch_osm.py` writes it. `data/context.json` is the baked version, snapped to the terrain. Villages are drawn as house clusters, forests as instanced trees below the treeline, other footpaths as faint dashed lines; lakes, glaciers, fields and paths are also painted into the surface texture. Main routes follow the mapped OSM footpaths wherever they exist.
 
 ### Adding or changing a trek
 
@@ -56,6 +56,8 @@ One-time setup: in the repo go to **Settings → Pages** and set **Source** to *
 2. Re-bake terrain and trails (needs Python 3 with `numpy` and `Pillow`, and internet access to download tiles):
    ```sh
    python3 tools/bake_terrain.py   # downloads AWS Terrain Tiles, writes data/terrain/
+   python3 tools/fetch_osm.py      # OpenStreetMap detail for each bbox, writes data/details.json
+                                   # (needs: pip install duckdb==2.0.0 duckdb-extension-httpfs shapely)
    python3 tools/build_routes.py   # snaps waypoints, traces trails, writes data/routes.json and data/context.json
    python3 tools/bake_textures.py  # bakes data/tex/ (surface texture and normal map)
    ```
@@ -63,4 +65,4 @@ One-time setup: in the repo go to **Settings → Pages** and set **Source** to *
 
 ## Data and accuracy
 
-Elevation comes from the [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) open dataset on AWS (SRTM, ASTER and other sources). Waypoints are hand-placed and then snapped to terrain, and trails are traced as a least-cost path over the DEM, so routes are approximate and **not for navigation**. Summit routes are schematic.
+Map detail (villages, paths, lakes, glaciers, passes and peaks) is © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL; it is read from the OSM-sourced layers of the [Overture Maps](https://overturemaps.org) open release on AWS. Elevation comes from the [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) open dataset on AWS (SRTM, ASTER and other sources). Waypoints are hand-placed and then snapped to terrain, and trails are traced as a least-cost path over the DEM, so routes are approximate and **not for navigation**. Summit routes are schematic.

@@ -6,8 +6,9 @@ paints the land the way it is on the ground:
   * vegetation by altitude: subtropical forest, temperate forest, alpine meadow,
     tundra, scree and rock, snow above the snowline (holding on gentle slopes)
   * rivers from a D8 flow-accumulation model of the real drainage
-  * glaciers: gentle, high ground where ice collects
-  * lakes: flood-filled from a seed point in data/details.json
+  * glaciers, lakes, terraced fields and footpaths from OpenStreetMap
+    (data/details.json, written by tools/fetch_osm.py); where OSM maps no ice,
+    glaciers fall back to a model of gentle, high ground where ice collects
   * cavity shading in gullies, and fine noise so slopes don't look plastic
 It writes data/tex/<id>_color.jpg and data/tex/<id>_normal.jpg (an object-space
 normal map at texture resolution, so ridges stay crisp on a coarser mesh).
@@ -16,7 +17,7 @@ Usage: python3 tools/bake_textures.py [trek_id ...]
 """
 import json, math, os, sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bake_terrain import bake, ROOT  # noqa: E402
@@ -97,20 +98,20 @@ def flow_accumulation(h, cell_m2):
     return acc.reshape(H, W)
 
 
-def flood_lake(h, r0, c0, tol=8.0, max_cells=400000):
-    H, W = h.shape
-    # seed at the lowest cell near the point
-    win = h[max(0, r0 - 6):r0 + 7, max(0, c0 - 6):c0 + 7]
-    k = np.unravel_index(np.argmin(win), win.shape); r0 = max(0, r0 - 6) + k[0]; c0 = max(0, c0 - 6) + k[1]
-    surf = h[r0, c0]
-    mask = np.zeros(h.shape, bool); stack = [(r0, c0)]; n = 0
-    while stack and n < max_cells:
-        r, c = stack.pop()
-        if r < 0 or c < 0 or r >= H or c >= W or mask[r, c] or h[r, c] > surf + tol:
-            continue
-        mask[r, c] = True; n += 1
-        stack += [(r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)]
-    return mask if n < max_cells else np.zeros(h.shape, bool)
+def raster(m, shape, polys=(), lines=(), width=1.0, ss=2):
+    """Anti-aliased coverage (0..1) of OSM polygons ([outer, *holes] rings of [lat, lon])
+    or polylines on the texture grid."""
+    Hh, Ww = shape
+    im = Image.new("L", (Ww * ss, Hh * ss), 0); dr = ImageDraw.Draw(im)
+    px = lambda la, lo: ((lo - m["west"]) / (m["east"] - m["west"]) * (Ww - 1) * ss, (m["north"] - la) / (m["north"] - m["south"]) * (Hh - 1) * ss)
+    for rings in polys:
+        for k, ring in enumerate(rings):
+            if len(ring) > 2:
+                dr.polygon([px(*q) for q in ring], fill=0 if k else 255)
+    for pts in lines:
+        if len(pts) > 1:
+            dr.line([px(*q) for q in pts], fill=255, width=max(1, int(round(width * ss))), joint="curve")
+    return np.asarray(im.resize((Ww, Hh), Image.BILINEAR), np.float64) / 255
 
 
 def main(ids):
@@ -167,11 +168,22 @@ def main(ids):
         col = col + (rk - col) * steep * 0.9
         # glaciers: high, gentle, where ice collects
         gl = smooth((a - (snow - 900)) / 300) * smooth((22 - slope[..., None]) / 8) * smooth((np.log10(acc[..., None] + 1e-6) + 0.3) / 0.6)
+        osm = details.get(t["id"], {})
+        if osm.get("glaciers"):
+            # mapped ice from OpenStreetMap, softened at the edges; the model only fills in faintly
+            gm = blur(raster(m, (Hh, Ww), polys=[p for g in osm["glaciers"] for p in g["polys"]]), 1.2)[..., None]
+            gl = np.maximum(gm * (1 - smooth((slope[..., None] - 40) / 12) * 0.6), gl * 0.3)
         glc = debris + (ice - debris) * smooth((a - snow + 300) / 600)
         col = col + (glc - col) * gl
         # snow holds on gentler slopes, with wind-scoured noise
         sn = smooth((a - snow - (noise[..., None] - 0.5) * 400) / 380) * (1 - smooth((slope[..., None] - 38) / 14) * 0.85)
         col = col + (snowc - col) * sn
+        # terraced fields around villages (OSM landuse=farmland/meadow), with faint contour terraces
+        if osm.get("farmland"):
+            fmk = blur(raster(m, (Hh, Ww), polys=[p for f in osm["farmland"] for p in f["polys"]]), 0.8)[..., None]
+            terr = 0.5 + 0.5 * np.sin(h[..., None] / 5.0)
+            field = C("#6f7440") + (C("#9a8a55") - C("#6f7440")) * terr * (0.6 + 0.4 * fine[..., None])
+            col = col + (field - col) * fmk * 0.55 * (1 - steep * 0.7)
         # rivers below the ice
         rv = smooth((np.log10(blur(acc, 0.8) + 1e-6) - 0.35) / 0.45)
         rv = np.clip(blur(rv, 0.9) * 1.6, 0, 1)[..., None] * (1 - smooth((a - (snow - 600)) / 300)) * (1 - gl)
@@ -180,15 +192,16 @@ def main(ids):
         cav = np.clip((blur(hs, 10) - hs) / 120, -1, 1)[..., None]
         col = col * (1 - np.clip(cav, 0, 1) * 0.25) * (1 + np.clip(-cav, 0, 1) * 0.06)
         col = col * (0.92 + 0.16 * fine[..., None])
-        # lakes
-        for name, lat, lon in details.get(t["id"], {}).get("lakes", []):
-            r0 = int(round((m["north"] - lat) / (m["north"] - m["south"]) * (Hh - 1)))
-            c0 = int(round((lon - m["west"]) / (m["east"] - m["west"]) * (Ww - 1)))
-            if 0 <= r0 < Hh and 0 <= c0 < Ww:
-                mk = flood_lake(h, r0, c0)
-                print(f"   lake {name}: {mk.sum()} px")
-                deep = water * (0.85 + 0.15 * fine[..., None])
-                col = np.where(mk[..., None], deep, col)
+        # footpaths: faint worn tracks (OSM highway=path/footway/track)
+        if osm.get("paths"):
+            pm = raster(m, (Hh, Ww), lines=[p["points"] for p in osm["paths"]], width=max(1.0, 14 / cx))[..., None]
+            col = col + (C("#cbb894") - col) * pm * 0.42 * (1 - sn * 0.8)
+        # lakes: OSM water polygons
+        if osm.get("lakes"):
+            lm = raster(m, (Hh, Ww), polys=[p for l in osm["lakes"] for p in l["polys"]])[..., None]
+            deep = water * (0.85 + 0.15 * fine[..., None])
+            col = col + (deep - col) * lm
+            print(f"   {len(osm['lakes'])} lakes, {int((lm > 0.5).sum())} px")
 
         img = (np.clip(col, 0, 1) * 255).astype(np.uint8)
         Image.fromarray(img).save(os.path.join(ROOT, "data", "tex", f"{t['id']}_color.jpg"), quality=86, optimize=True, progressive=True)
