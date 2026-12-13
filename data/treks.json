@@ -1,0 +1,264 @@
+{
+  "treks": [
+    {
+      "id": "annapurna",
+      "name": "Annapurna Base Camp",
+      "subtitle": "Into the Sanctuary, and on to Annapurna I",
+      "region": "Gandaki, Nepal",
+      "country": "Nepal",
+      "accent": "#e8a35c",
+      "stats": { "duration": "7 to 11 days (trek)", "maxAlt": "4,130 m (ABC) / 8,091 m (summit)", "distance": "about 110 km round trip from Nayapul", "difficulty": "Moderate (trek) / Extreme (summit)", "season": "Mar to May, Oct to Nov" },
+      "intro": "A trail that climbs from terraced Gurung villages through rhododendron and bamboo forest into the Modi Khola gorge, then opens into the Annapurna Sanctuary: a high glacial amphitheatre ringed by ten peaks over 7,000 m. Annapurna I, the first 8,000er ever climbed (1950), towers over the basin.",
+      "segments": [
+        {
+          "name": "Base Camp trek",
+          "type": "trek",
+          "points": [
+            { "name": "Ghandruk", "lat": 28.3746, "lon": 83.8059, "alt": 2012, "landmark": true, "text": "A large Gurung village of slate-roofed stone houses facing Annapurna South and Machhapuchhre. The Gurung Museum tells the story of the region's famous Gurkha soldiers." },
+            { "name": "Komrong Danda", "lat": 28.3920, "lon": 83.8110, "alt": 2550 },
+            { "name": "Chhomrong", "lat": 28.4167, "lon": 83.8167, "alt": 2170, "landmark": true, "text": "Gateway to the Sanctuary, perched on a ridge above the Chhomrong Khola. Past here, the ACAP checkpoint keeps the upper valley meat-free and low-impact. Thousands of stone steps lead down, and back up." },
+            { "name": "Sinuwa", "lat": 28.4375, "lon": 83.8330, "alt": 2340 },
+            { "name": "Bamboo", "lat": 28.4593, "lon": 83.8475, "alt": 2310, "landmark": true, "text": "Deep inside the Modi Khola gorge, wrapped in bamboo and rhododendron. Langurs are common in the canopy. Sunlight reaches the valley floor for only a few hours a day." },
+            { "name": "Dovan", "lat": 28.4700, "lon": 83.8530, "alt": 2600 },
+            { "name": "Himalaya", "lat": 28.4833, "lon": 83.8667, "alt": 2920 },
+            { "name": "Deurali", "lat": 28.4939, "lon": 83.8794, "alt": 3230, "landmark": true, "text": "The forest ends and the gorge narrows. This stretch is the avalanche zone of the route: in late winter and spring, trekkers cross early in the morning before the slopes warm up." },
+            { "name": "Machhapuchhre Base Camp", "lat": 28.5197, "lon": 83.8839, "alt": 3700, "landmark": true, "text": "MBC sits beneath the fishtail summit of Machhapuchhre (6,993 m), a sacred mountain to Shiva that has never been officially climbed. Climbing it has been banned since 1964." },
+            { "name": "Annapurna Base Camp", "lat": 28.5310, "lon": 83.8780, "alt": 4130, "landmark": true, "text": "The heart of the Sanctuary. At sunrise the 3,000 m south face of Annapurna I glows gold, with Annapurna South, Hiunchuli, Gangapurna and Machhapuchhre forming a full circle of ice." }
+          ]
+        },
+        {
+          "name": "Summit: Annapurna I (8,091 m)",
+          "type": "summit",
+          "note": "Expeditions climb from the North Base Camp above the Miristi Khola, the route of Herzog and Lachenal in 1950. It has the highest fatality rate of any 8,000 m peak. The camp positions shown are approximate.",
+          "points": [
+            { "name": "Annapurna North Base Camp", "lat": 28.6500, "lon": 83.8090, "alt": 4190, "landmark": true, "text": "Reached by helicopter or a long approach from the Kali Gandaki. Expeditions spend weeks here acclimatising and fixing ropes up the north face." },
+            { "name": "Camp 1", "lat": 28.6360, "lon": 83.8140, "alt": 5100 },
+            { "name": "Camp 2", "lat": 28.6230, "lon": 83.8170, "alt": 5600, "landmark": true, "text": "The 'Dutch Rib' and the seracs above Camp 2 are the most dangerous ground on the route. Avalanches off the sickle-shaped ice cliffs sweep the face." },
+            { "name": "Camp 3", "lat": 28.6100, "lon": 83.8190, "alt": 6400 },
+            { "name": "Camp 4", "lat": 28.6020, "lon": 83.8200, "alt": 7100 },
+            { "name": "Annapurna I summit", "lat": 28.5961, "lon": 83.8203, "alt": 8091, "landmark": true, "text": "The tenth-highest mountain on Earth, and the first 8,000er ever climbed, on 3 June 1950 by Maurice Herzog and Louis Lachenal." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "everest",
+      "name": "Everest Base Camp",
+      "subtitle": "Through the Khumbu to the roof of the world",
+      "region": "Solukhumbu, Nepal",
+      "country": "Nepal",
+      "accent": "#7fb2e5",
+      "stats": { "duration": "12 to 14 days (trek) / about 2 months (expedition)", "maxAlt": "5,644 m (Kala Patthar) / 8,849 m (summit)", "distance": "about 130 km round trip from Lukla", "difficulty": "Moderate to hard (trek) / Extreme (summit)", "season": "Mar to May, Oct to Dec" },
+      "intro": "From the tiny mountain airstrip at Lukla, the trail follows the Dudh Koshi into Sherpa country: prayer-flag bridges, monasteries and stone villages under some of the highest peaks on Earth, ending on the moraine of the Khumbu Glacier at the foot of Everest.",
+      "segments": [
+        {
+          "name": "Base Camp trek",
+          "type": "trek",
+          "points": [
+            { "name": "Lukla", "lat": 27.6870, "lon": 86.7314, "alt": 2860, "landmark": true, "text": "Tenzing-Hillary Airport has a 527 m runway on a 12% slope, ending at a mountain wall. Almost every Everest trek starts with this flight from Kathmandu or Ramechhap." },
+            { "name": "Phakding", "lat": 27.7397, "lon": 86.7131, "alt": 2610 },
+            { "name": "Monjo", "lat": 27.7745, "lon": 86.7230, "alt": 2835 },
+            { "name": "Namche Bazaar", "lat": 27.8057, "lon": 86.7144, "alt": 3440, "landmark": true, "text": "The Sherpa capital, a horseshoe of lodges and shops cut into a hillside. Trekkers spend an acclimatisation day here and hike to the Everest View Hotel for a first look at Everest and Ama Dablam." },
+            { "name": "Kyangjuma", "lat": 27.8200, "lon": 86.7380, "alt": 3550 },
+            { "name": "Tengboche", "lat": 27.8361, "lon": 86.7643, "alt": 3867, "landmark": true, "text": "The largest monastery in the Khumbu, set on a ridge facing Ama Dablam (6,812 m). Expeditions stop here for blessings before heading to the mountain." },
+            { "name": "Pangboche", "lat": 27.8573, "lon": 86.7940, "alt": 3985 },
+            { "name": "Dingboche", "lat": 27.8925, "lon": 86.8312, "alt": 4410, "landmark": true, "text": "A patchwork of stone-walled barley fields at the mouth of the Imja valley. The second acclimatisation stop, with views up to Island Peak and Lhotse's south face." },
+            { "name": "Thukla", "lat": 27.9280, "lon": 86.8130, "alt": 4620 },
+            { "name": "Lobuche", "lat": 27.9483, "lon": 86.8106, "alt": 4940 },
+            { "name": "Gorak Shep", "lat": 27.9806, "lon": 86.8292, "alt": 5164, "landmark": true, "text": "The last lodges, on a frozen sandy lakebed. The original 1953 British expedition used it as their base camp." },
+            { "name": "Everest Base Camp", "lat": 28.0026, "lon": 86.8528, "alt": 5364, "landmark": true, "text": "A tent city on the Khumbu Glacier in spring. The summit itself is hidden from here; the view is of the Khumbu Icefall tumbling out of the Western Cwm." },
+            { "name": "Kala Patthar", "lat": 27.9957, "lon": 86.8285, "alt": 5644, "landmark": true, "text": "'Black rock', a dark hill above Gorak Shep. The classic sunrise viewpoint for Everest, Nuptse and Changtse, and the highest point of the trek." }
+          ]
+        },
+        {
+          "name": "Summit: Everest (8,849 m)",
+          "type": "summit",
+          "note": "The South Col route, first climbed by Tenzing Norgay and Edmund Hillary on 29 May 1953. Camp positions are approximate.",
+          "points": [
+            { "name": "Everest Base Camp", "lat": 28.0026, "lon": 86.8528, "alt": 5364 },
+            { "name": "Khumbu Icefall", "lat": 27.9990, "lon": 86.8680, "alt": 5700, "landmark": true, "text": "A moving maze of seracs and crevasses crossed on ladders fixed by the 'Icefall Doctors'. Climbers move through before dawn, when the ice is most stable." },
+            { "name": "Camp 1", "lat": 27.9960, "lon": 86.8820, "alt": 6065 },
+            { "name": "Camp 2 (Western Cwm)", "lat": 27.9890, "lon": 86.9010, "alt": 6400, "landmark": true, "text": "Advanced base camp in the 'Valley of Silence', a glacial valley that can be brutally hot on clear days, walled by Everest, Lhotse and Nuptse." },
+            { "name": "Camp 3 (Lhotse Face)", "lat": 27.9810, "lon": 86.9170, "alt": 7160 },
+            { "name": "South Col (Camp 4)", "lat": 27.9733, "lon": 86.9295, "alt": 7906, "landmark": true, "text": "A windswept saddle between Everest and Lhotse, well inside the 'death zone'. Summit pushes leave here around midnight." },
+            { "name": "The Balcony", "lat": 27.9790, "lon": 86.9290, "alt": 8400 },
+            { "name": "South Summit", "lat": 27.9852, "lon": 86.9265, "alt": 8749 },
+            { "name": "Everest summit", "lat": 27.9881, "lon": 86.9250, "alt": 8849, "landmark": true, "text": "Sagarmatha in Nepali, Chomolungma in Tibetan. The highest point on Earth, remeasured jointly by Nepal and China in 2020 at 8,848.86 m." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dolpo",
+      "name": "Shey Phoksundo and Upper Dolpo",
+      "subtitle": "Turquoise lake, crystal mountain, hidden land",
+      "region": "Dolpa, Karnali, Nepal",
+      "country": "Nepal",
+      "accent": "#3fc7c2",
+      "stats": { "duration": "about 20 to 25 days (full circuit)", "maxAlt": "5,360 m (Kang La)", "distance": "about 250 km", "difficulty": "Hard, remote, camping only", "season": "May to Oct (rain-shadow)" },
+      "intro": "A remote, rain-shadowed corner of western Nepal where Tibetan Buddhist and Bön culture survives almost untouched. Phoksundo Lake, Nepal's deepest, glows an unreal turquoise. Beyond it, Upper Dolpo is a restricted area of high passes, ancient gompas and yak caravans, made famous by Peter Matthiessen's The Snow Leopard.",
+      "segments": [
+        {
+          "name": "Lower Dolpo: to Phoksundo",
+          "type": "trek",
+          "points": [
+            { "name": "Juphal", "lat": 28.9667, "lon": 82.8167, "alt": 2475, "landmark": true, "text": "A small airstrip reached by flights from Nepalgunj, the starting point for almost every Dolpo trek." },
+            { "name": "Dunai", "lat": 28.9333, "lon": 82.9000, "alt": 2140, "landmark": true, "text": "The district headquarters of Dolpa, on the Thuli Bheri river. Permits are checked here before entering Shey Phoksundo National Park." },
+            { "name": "Sulighat", "lat": 28.9700, "lon": 82.9100, "alt": 2280 },
+            { "name": "Chhepka", "lat": 29.0450, "lon": 82.9150, "alt": 2838 },
+            { "name": "Amchi Hospital", "lat": 29.1050, "lon": 82.9330, "alt": 3130 },
+            { "name": "Ringmo", "lat": 29.1717, "lon": 82.9447, "alt": 3640, "landmark": true, "text": "A Bön village of flat-roofed stone houses at the lake's outlet, just above Nepal's highest waterfall (about 167 m)." },
+            { "name": "Phoksundo Lake", "lat": 29.1950, "lon": 82.9500, "alt": 3611, "landmark": true, "text": "Formed by an ancient landslide dam, about 145 m deep and turquoise from glacial minerals. There are no aquatic animals, and the lake is sacred to the Bön faith. The Tshowa gompa on the shore is about 900 years old." }
+          ]
+        },
+        {
+          "name": "Upper Dolpo circuit",
+          "type": "trek",
+          "note": "Upper Dolpo is a restricted area: a special permit (about USD 500 for 10 days) and a registered guide are required. Waypoints are approximate.",
+          "points": [
+            { "name": "Phoksundo Lake (west shore)", "lat": 29.2150, "lon": 82.9350, "alt": 3720, "landmark": true, "text": "The 'Devil's trail' from Snow Leopard: a narrow ledge cut into the cliffs high above the western shore, too narrow for yaks." },
+            { "name": "Phoksundo Khola camp", "lat": 29.2550, "lon": 82.9700, "alt": 3750 },
+            { "name": "Kang La", "lat": 29.2950, "lon": 83.0150, "alt": 5360, "landmark": true, "text": "The highest pass of the circuit, a steep scree climb to a prayer-flag col with views across the brown, wind-carved plateau of Upper Dolpo." },
+            { "name": "Shey Gompa", "lat": 29.3350, "lon": 83.0600, "alt": 4390, "landmark": true, "text": "A Kagyu monastery beneath Crystal Mountain, a peak pilgrims circle during the full-moon festival held every twelve years. This is the 'Shey' in Shey Phoksundo." },
+            { "name": "Saldang La", "lat": 29.3800, "lon": 83.1200, "alt": 5200 },
+            { "name": "Namgung", "lat": 29.4100, "lon": 83.1600, "alt": 4430, "landmark": true, "text": "A red-walled gompa built into the cliff face above the Namgung Khola." },
+            { "name": "Saldang", "lat": 29.4200, "lon": 83.2100, "alt": 3770, "landmark": true, "text": "The largest village of Upper Dolpo, spread across a terraced slope above the Nagon Khola. Its people live by barley farming and salt-for-grain yak caravans to Tibet." },
+            { "name": "Sibu", "lat": 29.3600, "lon": 83.2400, "alt": 3900 },
+            { "name": "Jeng La", "lat": 29.1800, "lon": 83.2200, "alt": 5090 },
+            { "name": "Tokyu", "lat": 29.0700, "lon": 83.1900, "alt": 4200 },
+            { "name": "Dho Tarap", "lat": 28.9950, "lon": 83.1650, "alt": 4040, "landmark": true, "text": "A wide valley of Bön and Nyingma villages with some of the highest permanent settlements in Nepal, and a school run by a French NGO." },
+            { "name": "Numa La", "lat": 29.0400, "lon": 83.0300, "alt": 5190, "landmark": true, "text": "Numa La and Baga La, two high passes on the way back to Phoksundo, give the best views of Dhaulagiri's northern ranges." },
+            { "name": "Baga La", "lat": 29.1000, "lon": 82.9800, "alt": 5070 },
+            { "name": "Ringmo", "lat": 29.1717, "lon": 82.9447, "alt": 3640 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kedarkantha",
+      "name": "Kedarkantha",
+      "subtitle": "India's favourite winter summit",
+      "region": "Uttarkashi, Uttarakhand",
+      "country": "India",
+      "accent": "#c9d8f0",
+      "stats": { "duration": "5 to 6 days", "maxAlt": "3,810 m", "distance": "about 20 km", "difficulty": "Easy to moderate", "season": "Dec to Apr (snow), also autumn" },
+      "intro": "Probably the most popular first Himalayan trek in India. Pine and oak forests heavy with snow, a frozen lake campsite and a summit push before dawn, with a 360 degree view of Swargarohini, Bandarpoonch and Black Peak.",
+      "segments": [
+        {
+          "name": "Summit trek",
+          "type": "trek",
+          "points": [
+            { "name": "Sankri", "lat": 31.0773, "lon": 78.1832, "alt": 1950, "landmark": true, "text": "A small village in Govind Wildlife Sanctuary, a long day's drive from Dehradun. Base for Kedarkantha, Har Ki Dun and Phulara Ridge." },
+            { "name": "Juda ka Talab", "lat": 31.0610, "lon": 78.1720, "alt": 2700, "landmark": true, "text": "A small lake in a forest clearing that freezes over in winter. Legend says it formed from Shiva's matted locks." },
+            { "name": "Kedarkantha Base", "lat": 31.0400, "lon": 78.1700, "alt": 3400, "landmark": true, "text": "Open meadows ringed by tall pines, with the summit ridge directly above. Camp for the night before the summit push." },
+            { "name": "Kedarkantha summit", "lat": 31.0215, "lon": 78.1784, "alt": 3810, "landmark": true, "text": "Reached at sunrise after a 3 to 4 hour climb up a snowy ridge. A small Shiva shrine marks the top." },
+            { "name": "Hargaon", "lat": 31.0350, "lon": 78.1950, "alt": 3100 },
+            { "name": "Sankri", "lat": 31.0773, "lon": 78.1832, "alt": 1950 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hampta",
+      "name": "Hampta Pass",
+      "subtitle": "From green Kullu to the desert of Spiti",
+      "region": "Kullu and Lahaul, Himachal Pradesh",
+      "country": "India",
+      "accent": "#9ccf6b",
+      "stats": { "duration": "5 days", "maxAlt": "4,270 m", "distance": "about 26 km (plus Chandratal drive)", "difficulty": "Moderate", "season": "Jun to Sep" },
+      "intro": "A crossover trek with one of the most dramatic landscape changes in the Himalaya: from the forested, flower-filled Kullu side, over a snowy pass, down into the stark, barren Lahaul valley. Most groups finish with a drive to Chandratal lake.",
+      "segments": [
+        {
+          "name": "Crossover",
+          "type": "trek",
+          "points": [
+            { "name": "Jobra", "lat": 32.2980, "lon": 77.2390, "alt": 3050, "landmark": true, "text": "A short drive above Manali through hairpin bends. The trail starts among maple and birch forest beside the Rani Nallah." },
+            { "name": "Chika", "lat": 32.2870, "lon": 77.2700, "alt": 3100 },
+            { "name": "Balu ka Ghera", "lat": 32.2750, "lon": 77.3300, "alt": 3600, "landmark": true, "text": "'Heap of sand': a wide, flat riverbed at the foot of the pass, with Indrasan and Deo Tibba in view." },
+            { "name": "Hampta Pass", "lat": 32.2678, "lon": 77.3700, "alt": 4270, "landmark": true, "text": "Standing on the pass, the green Kullu valley lies behind you and the brown, barren mountains of Lahaul spread out ahead." },
+            { "name": "Shea Goru", "lat": 32.2800, "lon": 77.4100, "alt": 3900 },
+            { "name": "Chatru", "lat": 32.3300, "lon": 77.4400, "alt": 3360, "landmark": true, "text": "A camp at the meeting of the Chandra river and the road to Spiti. Here the trek ends and the drive to Chandratal begins." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roopkund",
+      "name": "Roopkund",
+      "subtitle": "The mystery lake of skeletons",
+      "region": "Chamoli, Uttarakhand",
+      "country": "India",
+      "accent": "#d79bd0",
+      "stats": { "duration": "7 to 8 days", "maxAlt": "5,029 m (lake), 4,900 m+ (Junargali)", "distance": "about 53 km", "difficulty": "Moderate to hard", "season": "May to Jun, Sep to Oct" },
+      "intro": "A glacial tarn high on the slopes of Trishul, scattered with the remains of hundreds of people. DNA studies show they came from separate groups that died centuries apart. Along the way are Ali and Bedni Bugyal, among the most beautiful high meadows in India. (Note: the final stretch to the lake has been closed by the Uttarakhand High Court since 2019, and treks currently end lower.)",
+      "segments": [
+        {
+          "name": "Lake trek",
+          "type": "trek",
+          "points": [
+            { "name": "Lohajung", "lat": 30.1100, "lon": 79.6280, "alt": 2300, "landmark": true, "text": "A small hill town and the base for Roopkund and Brahmatal, with views of Nanda Ghunti." },
+            { "name": "Didna", "lat": 30.1480, "lon": 79.6600, "alt": 2450 },
+            { "name": "Ali Bugyal", "lat": 30.1780, "lon": 79.6850, "alt": 3400, "landmark": true, "text": "Rolling alpine meadows stretching for kilometres, among the largest in Asia. Shepherds graze sheep and horses here in summer." },
+            { "name": "Bedni Bugyal", "lat": 30.2050, "lon": 79.7050, "alt": 3550, "landmark": true, "text": "A meadow with a small lake, Bedni Kund, reflecting Trishul (7,120 m) and Nanda Ghunti. Every twelve years the Nanda Devi Raj Jat pilgrimage passes through." },
+            { "name": "Patar Nachauni", "lat": 30.2200, "lon": 79.7180, "alt": 3800 },
+            { "name": "Bhagwabasa", "lat": 30.2420, "lon": 79.7290, "alt": 4300, "landmark": true, "text": "A rocky, Mars-like camp beneath the lake. Stone cairns and a small Kalu Vinayak temple mark the approach." },
+            { "name": "Roopkund", "lat": 30.2622, "lon": 79.7314, "alt": 5029, "landmark": true, "text": "The 'skeleton lake'. Human bones are visible around the shore when the snow melts. Above it, the ridge of Junargali looks out on Trishul." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vof",
+      "name": "Valley of Flowers and Hemkund Sahib",
+      "subtitle": "A UNESCO meadow and a sacred glacial lake",
+      "region": "Chamoli, Uttarakhand",
+      "country": "India",
+      "accent": "#f08aa3",
+      "stats": { "duration": "4 to 6 days", "maxAlt": "4,329 m (Hemkund)", "distance": "about 38 km", "difficulty": "Easy to moderate", "season": "Jul to Sep (monsoon bloom)" },
+      "intro": "A glacial valley that bursts into colour every monsoon, with over 500 species of wildflowers, including the blue poppy and the sacred Brahmakamal. Next door, Hemkund Sahib, one of the highest gurudwaras in the world, sits beside a lake ringed by seven peaks.",
+      "segments": [
+        {
+          "name": "Valley and Hemkund",
+          "type": "trek",
+          "points": [
+            { "name": "Govindghat", "lat": 30.6203, "lon": 79.5603, "alt": 1830, "landmark": true, "text": "Where the Lakshman Ganga meets the Alaknanda, on the road to Badrinath. Pilgrims and trekkers start walking here." },
+            { "name": "Pulna", "lat": 30.6370, "lon": 79.5690, "alt": 2000 },
+            { "name": "Bhyundar", "lat": 30.6610, "lon": 79.5800, "alt": 2400 },
+            { "name": "Ghangaria", "lat": 30.6845, "lon": 79.5926, "alt": 3050, "landmark": true, "text": "The only settlement in the upper valley, a cluster of lodges where the trail splits: left to the Valley of Flowers, right to Hemkund." },
+            { "name": "Valley of Flowers", "lat": 30.7280, "lon": 79.6050, "alt": 3500, "landmark": true, "text": "Discovered for the outside world by mountaineer Frank Smythe in 1931. A 10 km long valley carpeted with flowers, with the Pushpawati river running through it." },
+            { "name": "Ghangaria", "lat": 30.6845, "lon": 79.5926, "alt": 3050 },
+            { "name": "Hemkund Sahib", "lat": 30.6979, "lon": 79.6198, "alt": 4329, "landmark": true, "text": "A star-shaped gurudwara beside the glacial Hemkund lake, where Guru Gobind Singh is said to have meditated in a former life. The lake is also home to a Lakshman temple." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kgl",
+      "name": "Kashmir Great Lakes",
+      "subtitle": "Seven alpine lakes in seven days",
+      "region": "Ganderbal, Jammu and Kashmir",
+      "country": "India",
+      "accent": "#5fa8d3",
+      "stats": { "duration": "7 to 8 days", "maxAlt": "4,200 m (Gadsar Pass)", "distance": "about 72 km", "difficulty": "Moderate to hard", "season": "Jul to Sep" },
+      "intro": "Often called the most beautiful trek in India. High passes link a chain of turquoise and sapphire lakes, each fed by glaciers, with wide meadows of grazing sheep between them. Starts near Sonamarg and ends at Naranag.",
+      "segments": [
+        {
+          "name": "Lakes traverse",
+          "type": "trek",
+          "points": [
+            { "name": "Shitkadi (Sonamarg)", "lat": 34.3030, "lon": 75.2930, "alt": 2730, "landmark": true, "text": "Sonamarg, the 'meadow of gold', on the Sindh river. The trail climbs through maple and birch forest to the Nichnai valley." },
+            { "name": "Nichnai", "lat": 34.3250, "lon": 75.2300, "alt": 3500 },
+            { "name": "Nichnai Pass", "lat": 34.3400, "lon": 75.1800, "alt": 4080 },
+            { "name": "Vishansar Lake", "lat": 34.3450, "lon": 75.1300, "alt": 3710, "landmark": true, "text": "The first of the great lakes, with its twin Kishansar a short climb above, under the Kishansar peaks. Snow trout swim in the cold water." },
+            { "name": "Gadsar Pass", "lat": 34.3650, "lon": 75.1050, "alt": 4200, "landmark": true, "text": "The highest point of the trek. Both Vishansar and Kishansar are visible together from the climb up." },
+            { "name": "Gadsar Lake", "lat": 34.3900, "lon": 75.0820, "alt": 3600 },
+            { "name": "Satsar Lakes", "lat": 34.3990, "lon": 75.0200, "alt": 3600, "landmark": true, "text": "A chain of seven small lakes ('sat sar') in a boulder-strewn basin near the Line of Control. Army checkpoints check IDs here." },
+            { "name": "Zajibal Pass", "lat": 34.3850, "lon": 74.9800, "alt": 4100 },
+            { "name": "Gangabal and Nundkol", "lat": 34.4300, "lon": 74.9400, "alt": 3570, "landmark": true, "text": "Twin lakes at the foot of Mount Harmukh (5,142 m), sacred to Kashmiri Pandits. Gangabal is the largest lake of the trek." },
+            { "name": "Naranag", "lat": 34.3530, "lon": 74.9800, "alt": 2270, "landmark": true, "text": "The trek ends at a group of 8th-century stone temples to Shiva, built in the Kashmiri style." }
+          ]
+        }
+      ]
+    }
+  ]
+}

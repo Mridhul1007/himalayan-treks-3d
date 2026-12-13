@@ -1,0 +1,584 @@
+import * as THREE from "three";
+import { Line2 } from "three/addons/lines/Line2.js";
+import { LineGeometry } from "three/addons/lines/LineGeometry.js";
+import { LineMaterial } from "three/addons/lines/LineMaterial.js";
+
+const EXAG = 1.3;                 // vertical exaggeration
+const SUMMIT_COLOR = "#ff6b5a";
+
+// Look and feel per trek: snowline (m), arid tint (0..1), sun azimuth (deg)
+const BIOME = {
+  annapurna:   { snow: 4900, arid: 0.0, sun: 210 },
+  everest:     { snow: 5300, arid: 0.15, sun: 200 },
+  dolpo:       { snow: 5600, arid: 0.85, sun: 220 },
+  kedarkantha: { snow: 2900, arid: 0.0, sun: 200 },
+  hampta:      { snow: 4700, arid: 0.35, sun: 215 },
+  roopkund:    { snow: 4700, arid: 0.0, sun: 205 },
+  vof:         { snow: 4700, arid: 0.0, sun: 200 },
+  kgl:         { snow: 4400, arid: 0.05, sun: 210 },
+};
+
+// Named peaks shown as labels (snapped to the local high point of the terrain)
+const PEAKS = {
+  annapurna: [["Annapurna I", 28.5961, 83.8203, 8091], ["Annapurna South", 28.518, 83.807, 7219], ["Hiunchuli", 28.4986, 83.8306, 6441], ["Machhapuchhre", 28.495, 83.949, 6993], ["Gangapurna", 28.6056, 83.9611, 7455]],
+  everest: [["Everest", 27.9881, 86.925, 8849], ["Lhotse", 27.9617, 86.9333, 8516], ["Nuptse", 27.9672, 86.8867, 7861], ["Ama Dablam", 27.8617, 86.8614, 6812], ["Pumori", 28.015, 86.8286, 7161], ["Thamserku", 27.7911, 86.7883, 6608], ["Cholatse", 27.918, 86.7672, 6440], ["Island Peak", 27.9225, 86.9358, 6189]],
+  dolpo: [["Crystal Mountain", 29.355, 83.04, 5566], ["Kanjirowa range", 29.19, 82.87, 6612]],
+  kedarkantha: [],
+  hampta: [["Indrasan", 32.218, 77.383, 6221]],
+  roopkund: [["Trishul", 30.3106, 79.7741, 7120], ["Nanda Ghunti", 30.282, 79.705, 6309]],
+  vof: [["Rataban", 30.74, 79.655, 6166]],
+  kgl: [["Harmukh", 34.4167, 74.8833, 5142]],
+};
+
+// Lakes: painted on flat terrain cells near the lake surface. [name, lat, lon, radius km, colour]
+const LAKES = {
+  dolpo: [["Phoksundo", 29.198, 82.948, 3.2, "#1fb5b0"]],
+  kgl: [["Vishansar", 34.345, 75.13, 0.8, "#2f86b8"], ["Kishansar", 34.352, 75.118, 0.6, "#2f86b8"], ["Gadsar", 34.39, 75.082, 0.6, "#2f86b8"], ["Gangabal", 34.43, 74.94, 1.4, "#2f7fb0"]],
+  vof: [["Hemkund", 30.698, 79.62, 0.4, "#3a8fb5"]],
+  roopkund: [["Roopkund", 30.2622, 79.7314, 0.2, "#4a90a8"]],
+  kedarkantha: [],
+};
+
+const $ = (s, el = document) => el.querySelector(s);
+const fmt = (n) => Math.round(n).toLocaleString("en-US");
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const smooth = (t) => t * t * (3 - 2 * t);
+
+/* ------------------------------------------------------------------ data */
+async function loadJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error(url); return r.json(); }
+async function loadBin(url) { const r = await fetch(url); if (!r.ok) throw new Error(url); return new Uint16Array(await r.arrayBuffer()); }
+
+/* --------------------------------------------------------------- renderer */
+const canvas = $("#scene");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x8193ad, 30, 120);
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.05, 400);
+
+const hemi = new THREE.HemisphereLight(0xc4d8ff, 0x4a3f30, 1.35);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffe2c0, 2.6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.bias = -0.0008;
+sun.shadow.normalBias = 0.04;
+scene.add(sun, sun.target);
+
+/* ---------------------------------------------------------------- terrain */
+class Trek {
+  constructor(info, meta, routes, heights) {
+    this.info = info; this.meta = meta; this.routes = routes; this.h = heights;
+    this.W = meta.widthKm; this.H = meta.heightKm;
+    this.group = new THREE.Group();
+    this.group.visible = false;
+    scene.add(this.group);
+    this.biome = BIOME[info.id];
+    this.buildTerrain();
+    this.buildRoutes();
+    this.buildLabels();
+    this.buildProfile();
+  }
+
+  // lon/lat -> world (km); y from metres
+  xz(lon, lat) {
+    const m = this.meta;
+    return [(lon - m.west) / (m.east - m.west) * this.W - this.W / 2,
+            (m.north - lat) / (m.north - m.south) * this.H - this.H / 2];
+  }
+  heightAt(x, z) {   // world -> terrain height (world units)
+    const m = this.meta;
+    const c = clamp((x + this.W / 2) / this.W * (m.w - 1), 0, m.w - 1.001);
+    const r = clamp((z + this.H / 2) / this.H * (m.h - 1), 0, m.h - 1.001);
+    const c0 = c | 0, r0 = r | 0, fc = c - c0, fr = r - r0, w = m.w, h = this.h;
+    const v = h[r0 * w + c0] * (1 - fc) * (1 - fr) + h[r0 * w + c0 + 1] * fc * (1 - fr)
+            + h[(r0 + 1) * w + c0] * (1 - fc) * fr + h[(r0 + 1) * w + c0 + 1] * fc * fr;
+    return v / 1000 * EXAG;
+  }
+  world(lon, lat, lift = 0) {
+    const [x, z] = this.xz(lon, lat);
+    return new THREE.Vector3(x, this.heightAt(x, z) + lift, z);
+  }
+
+  buildTerrain() {
+    const { w, h } = this.meta;
+    const pos = new Float32Array(w * h * 3);
+    for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) {
+      const i = r * w + c;
+      pos[i * 3] = c / (w - 1) * this.W - this.W / 2;
+      pos[i * 3 + 1] = this.h[i] / 1000 * EXAG;
+      pos[i * 3 + 2] = r / (h - 1) * this.H - this.H / 2;
+    }
+    const idx = new Uint32Array((w - 1) * (h - 1) * 6);
+    let k = 0;
+    for (let r = 0; r < h - 1; r++) for (let c = 0; c < w - 1; c++) {
+      const a = r * w + c, b = a + 1, d = a + w, e = d + 1;
+      idx[k++] = a; idx[k++] = d; idx[k++] = b; idx[k++] = b; idx[k++] = d; idx[k++] = e;
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setIndex(new THREE.BufferAttribute(idx, 1));
+    g.computeVertexNormals();
+
+    // colour by altitude, slope and biome
+    const nrm = g.attributes.normal.array;
+    const col = new Float32Array(w * h * 3);
+    const B = this.biome;
+    const C = (hex) => new THREE.Color(hex);
+    const forest = C("#2e4a2b"), meadow = C("#6b7a44"), tundra = C("#8a7b5c"), rock = C("#6e655d"),
+          rockLight = C("#958c83"), snow = C("#f3f6fb"), tan = C("#b39a74"), dust = C("#a58e6d");
+    const tmp = new THREE.Color(), tmp2 = new THREE.Color();
+    for (let i = 0; i < w * h; i++) {
+      const alt = this.h[i];
+      const ny = nrm[i * 3 + 1];
+      const steep = clamp((0.92 - ny) / 0.35, 0, 1);       // 0 flat .. 1 cliff
+      const tree = B.snow - 2000;
+      // base vegetation ramp
+      if (alt < tree - 600) tmp.copy(forest);
+      else if (alt < tree + 300) tmp.copy(forest).lerp(meadow, smooth(clamp((alt - (tree - 600)) / 900, 0, 1)));
+      else if (alt < B.snow - 400) tmp.copy(meadow).lerp(tundra, smooth(clamp((alt - tree - 300) / 1100, 0, 1)));
+      else tmp.copy(tundra).lerp(rockLight, smooth(clamp((alt - B.snow + 400) / 600, 0, 1)));
+      // arid regions: replace greens with tans
+      if (B.arid > 0) { tmp2.copy(alt < B.snow - 800 ? tan : dust); tmp.lerp(tmp2, B.arid); }
+      // cliffs are bare rock
+      tmp.lerp(rock, steep * 0.85);
+      // snow: above the snowline, holding on gentler slopes
+      const s = smooth(clamp((alt - B.snow) / 450, 0, 1)) * (1 - smooth(clamp((0.62 - ny) / 0.25, 0, 1)) * 0.9);
+      tmp.lerp(snow, s);
+      // a little noise so it doesn't look plastic
+      const n = (Math.sin(i * 12.9898) * 43758.5453) % 1;
+      tmp.multiplyScalar(0.94 + Math.abs(n) * 0.1);
+      col[i * 3] = tmp.r; col[i * 3 + 1] = tmp.g; col[i * 3 + 2] = tmp.b;
+    }
+    // lakes
+    for (const [, lat, lon, rKm, hex] of LAKES[this.info.id] || []) {
+      const lc = C(hex), m = this.meta;
+      const c0 = Math.round((lon - m.west) / (m.east - m.west) * (w - 1)), r0 = Math.round((m.north - lat) / (m.north - m.south) * (h - 1));
+      let surf = 1e9;
+      for (let r = r0 - 2; r <= r0 + 2; r++) for (let c = c0 - 2; c <= c0 + 2; c++) surf = Math.min(surf, this.h[r * w + c]);
+      const rc = Math.ceil(rKm / this.W * (w - 1)), rr = Math.ceil(rKm / this.H * (h - 1));
+      for (let r = Math.max(1, r0 - rr); r < Math.min(h - 1, r0 + rr); r++) for (let c = Math.max(1, c0 - rc); c < Math.min(w - 1, c0 + rc); c++) {
+        const i = r * w + c;
+        if (Math.abs(this.h[i] - surf) < 14 && nrm[i * 3 + 1] > 0.985) { col[i * 3] = lc.r; col[i * 3 + 1] = lc.g; col[i * 3 + 2] = lc.b; }
+      }
+    }
+    g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+
+    this.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, flatShading: false, transparent: true, opacity: 1 });
+    const mesh = new THREE.Mesh(g, this.material);
+    mesh.castShadow = true; mesh.receiveShadow = true;
+    this.group.add(mesh);
+
+    // skirt: a dark base under the model so it reads as a sculpted block
+    const base = new THREE.Mesh(new THREE.BoxGeometry(this.W, 0.4, this.H),
+      new THREE.MeshStandardMaterial({ color: 0x1a2233, roughness: 1, transparent: true }));
+    base.position.y = this.meta.minAlt / 1000 * EXAG - 0.2;
+    this.group.add(base);
+    this.baseMat = base.material;
+  }
+
+  buildRoutes() {
+    this.segs = [];
+    const res = new THREE.Vector2(innerWidth, innerHeight);
+    this.info.segments.forEach((seg, si) => {
+      const R = this.routes[si];
+      const pts = R.line.map(([lo, la]) => this.world(lo, la, 0.045));
+      const flat = pts.flatMap((p) => [p.x, p.y, p.z]);
+      const color = seg.type === "summit" ? SUMMIT_COLOR : this.info.accent;
+
+      // ghost: the whole route, faint
+      const gg = new LineGeometry(); gg.setPositions(flat);
+      const ghost = new Line2(gg, new LineMaterial({ color, linewidth: 1.5, transparent: true, opacity: 0.32, dashed: true, dashSize: 0.12, gapSize: 0.1, resolution: res, worldUnits: false }));
+      ghost.computeLineDistances();
+      // live: revealed progressively
+      const lg = new LineGeometry(); lg.setPositions(flat);
+      const live = new Line2(lg, new LineMaterial({ color, linewidth: 4, transparent: true, opacity: 1, resolution: res, worldUnits: false }));
+      live.computeLineDistances();
+      lg.instanceCount = 0;
+      this.group.add(ghost, live);
+
+      // distances along the line
+      const cum = [0];
+      for (let i = 1; i < pts.length; i++) {
+        const a = R.line[i - 1], b = R.line[i];
+        const dx = (b[0] - a[0]) * 111.32 * Math.cos(a[1] * Math.PI / 180), dy = (b[1] - a[1]) * 110.57;
+        cum.push(cum[i - 1] + Math.hypot(dx, dy, (b[2] - a[2]) / 1000));
+      }
+      // waypoint markers
+      const dots = [];
+      seg.points.forEach((p, wi) => {
+        const wp = R.waypoints[wi];
+        const pos = pts[wp.i];
+        const m = new THREE.Mesh(new THREE.SphereGeometry(p.landmark ? 0.07 : 0.045, 16, 12),
+          new THREE.MeshBasicMaterial({ color: p.landmark ? 0xffffff : color, transparent: true, opacity: 0 }));
+        m.position.copy(pos);
+        this.group.add(m);
+        dots.push(m);
+      });
+      this.segs.push({ seg, R, pts, ghost, live, cum, dots, color, mats: [ghost.material, live.material] });
+    });
+
+    // hiker beacon at the head of the line
+    this.beacon = new THREE.Mesh(new THREE.SphereGeometry(0.09, 20, 14), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    const halo = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 14), new THREE.MeshBasicMaterial({ color: this.info.accent, transparent: true, opacity: 0.35, depthWrite: false }));
+    this.beacon.add(halo); this.halo = halo;
+    this.group.add(this.beacon);
+  }
+
+  buildLabels() {
+    this.labels = [];
+    const host = $("#labels");
+    this.info.segments.forEach((seg, si) => seg.points.forEach((p, wi) => {
+      if (!p.landmark) return;
+      const S = this.segs[si];
+      // avoid duplicate labels for the same place across segments
+      if (this.labels.some((l) => l.name === p.name)) return;
+      const el = document.createElement("div");
+      el.className = "label"; el.innerHTML = `${p.name}<small>${fmt(p.alt)} m</small>`;
+      el.style.opacity = 0; host.appendChild(el);
+      this.labels.push({ el, name: p.name, pos: S.pts[S.R.waypoints[wi].i].clone().add(new THREE.Vector3(0, 0.08, 0)), si, wi, kind: "wp" });
+    }));
+    for (const [name, lat, lon, alt] of PEAKS[this.info.id] || []) {
+      const m = this.meta;
+      if (lat > m.north || lat < m.south || lon < m.west || lon > m.east) continue;
+      // snap to local maximum within ~1 km
+      let [bx, bz] = this.xz(lon, lat), by = this.heightAt(bx, bz);
+      for (let dx = -1; dx <= 1; dx += 0.1) for (let dz = -1; dz <= 1; dz += 0.1) {
+        const [x, z] = this.xz(lon, lat); const y = this.heightAt(x + dx, z + dz);
+        if (y > by) { by = y; bx = x + dx; bz = z + dz; }
+      }
+      const el = document.createElement("div");
+      el.className = "label peak"; el.innerHTML = `${name}<small>${fmt(alt)} m</small>`;
+      el.style.opacity = 0; host.appendChild(el);
+      this.labels.push({ el, name, pos: new THREE.Vector3(bx, by + 0.05, bz), kind: "peak" });
+    }
+  }
+
+  buildProfile() {
+    // concatenated altitude profile across segments for the HUD
+    this.profile = []; let off = 0;
+    this.segs.forEach((S, si) => {
+      S.offset = off;
+      S.R.line.forEach((p, i) => this.profile.push({ d: off + S.cum[i], a: p[2], si }));
+      off += S.cum[S.cum.length - 1];
+    });
+    this.totalKm = off;
+  }
+
+  // progress P: integer part = segment, fraction = share of that segment's line
+  setProgress(P, opacity) {
+    let head = null;
+    this.segs.forEach((S, si) => {
+      const n = S.pts.length;
+      const f = clamp(P - si, 0, 1);
+      const count = Math.round(f * (n - 1));
+      S.live.geometry.instanceCount = count;
+      S.mats[0].opacity = 0.32 * opacity; S.mats[1].opacity = opacity;
+      S.dots.forEach((d, wi) => {
+        const reached = S.R.waypoints[wi].i <= count + 1 && P > si - 0.001;
+        d.material.opacity = (reached ? 1 : 0.35) * opacity;
+      });
+      if (P >= si && (P < si + 1 || si === this.segs.length - 1)) {
+        const fi = f * (n - 1), i0 = Math.min(n - 2, Math.floor(fi));
+        head = S.pts[i0].clone().lerp(S.pts[i0 + 1], fi - i0);
+        this.headSeg = si; this.headIndex = Math.round(fi);
+      }
+    });
+    if (head) this.beacon.position.copy(head);
+    this.beacon.visible = !!head && opacity > 0.05;
+    this.material.opacity = opacity; this.baseMat.opacity = opacity;
+    this.material.transparent = opacity < 1; this.baseMat.transparent = opacity < 1;
+  }
+
+  // camera states
+  overview(focusSeg = null) {
+    let pts = focusSeg == null ? this.segs.flatMap((s) => s.pts) : this.segs[focusSeg].pts;
+    const box = new THREE.Box3().setFromPoints(pts);
+    const c = box.getCenter(new THREE.Vector3()); const s = box.getSize(new THREE.Vector3());
+    const size = Math.max(s.x, s.z, 4);
+    const az = THREE.MathUtils.degToRad(this.biome.sun - 180 + 20);
+    const d = size * 1.25 + 4;
+    const cam = new THREE.Vector3(c.x + Math.sin(az) * d, c.y + d * 0.78, c.z + Math.cos(az) * d);
+    return { cam, tgt: c };
+  }
+  at(si, wi) {
+    const S = this.segs[si];
+    const i = S.R.waypoints[wi].i;
+    const tgt = S.pts[i].clone();
+    const back = S.pts[Math.max(0, i - 30)], fwd = S.pts[Math.min(S.pts.length - 1, i + 30)];
+    const dir = new THREE.Vector3().subVectors(fwd, back).setY(0);
+    if (dir.lengthSq() < 1e-6) dir.set(0, 0, -1);
+    dir.normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), 0.6);
+    const summit = S.seg.type === "summit";
+    const D = clamp(Math.max(this.W, this.H) * (summit ? 0.34 : 0.3), 5.5, 13);
+    const cam = tgt.clone().addScaledVector(dir, -D).add(new THREE.Vector3(0, D * (summit ? 0.55 : 0.72), 0));
+    // keep the camera over the model so we never look at its cut edge
+    cam.x = clamp(cam.x, -this.W / 2 + 1, this.W / 2 - 1); cam.z = clamp(cam.z, -this.H / 2 + 1, this.H / 2 - 1);
+    cam.y = Math.max(cam.y, this.heightAt(cam.x, cam.z) + 1.5, tgt.y + 2.5);
+    return { cam, tgt };
+  }
+  hero() {
+    const o = this.overview(); const v = o.cam.clone().sub(o.tgt);
+    v.applyAxisAngle(new THREE.Vector3(0, 1, 0), -0.7).multiplyScalar(0.8).setY(v.y * 0.42);
+    return { cam: o.tgt.clone().add(v), tgt: o.tgt.clone().add(new THREE.Vector3(0, 0.8, 0)) };
+  }
+}
+
+/* ------------------------------------------------------------------ story */
+function card(html, cls = "") { return `<div class="card ${cls}">${html}</div>`; }
+
+function buildStory(data) {
+  const main = $("#story");
+  const nav = $("#chapters");
+  const groups = { Nepal: "Nepal: the great three", India: "India: trails Indian trekkers love" };
+  let lastCountry = null, html = "", navHtml = "";
+  data.treks.forEach((t, ti) => {
+    if (t.country !== lastCountry) {
+      lastCountry = t.country;
+      navHtml += `<div class="group">${t.country}</div>`;
+      if (ti > 0) html += `<section class="step divider" data-trek="${t.id}" data-kind="overview">${card(
+        `<p class="kicker" style="--c:${t.accent}">Part two</p><h2>${groups[t.country]}</h2>
+         <p>Five treks that fill Indian trekking calendars every year, from snowy winter summits in Uttarakhand to the alpine lakes of Kashmir.</p>`)}</section>`;
+      else html += `<section class="step divider" data-trek="${t.id}" data-kind="overview">${card(
+        `<p class="kicker">Part one</p><h2>${groups[t.country]}</h2><p>Annapurna and Everest, each followed all the way to the summit, and the remote circuit of Shey Phoksundo and Upper Dolpo.</p>`)}</section>`;
+    }
+    navHtml += `<a href="#trek-${t.id}" data-trek="${t.id}" style="--c:${t.accent}"><span>${t.name}</span><i></i></a>`;
+    const st = t.stats;
+    html += `<section class="step" id="trek-${t.id}" data-trek="${t.id}" data-kind="overview" style="--c:${t.accent}">${card(`
+      <p class="kicker">${t.region}</p>
+      <h2>${t.name}</h2>
+      <p class="sub">${t.subtitle}</p>
+      <p>${t.intro}</p>
+      <dl class="stats">
+        <div><dt>Duration</dt><dd>${st.duration}</dd></div>
+        <div><dt>Difficulty</dt><dd>${st.difficulty}</dd></div>
+        <div class="wide"><dt>Highest point</dt><dd>${st.maxAlt}</dd></div>
+        <div><dt>Distance</dt><dd>${st.distance}</dd></div>
+        <div><dt>Best season</dt><dd>${st.season}</dd></div>
+      </dl>`)}</section>`;
+    t.segments.forEach((s, si) => {
+      if (si > 0 || s.note) {
+        const summit = s.type === "summit";
+        html += `<section class="step tight" data-trek="${t.id}" data-kind="segment" data-seg="${si}" style="--c:${t.accent}">${card(`
+          <p class="kicker">${summit ? "Beyond the trek" : "Next stage"}</p>
+          <h3>${s.name}</h3>
+          ${s.note ? `<p class="note">${s.note}</p>` : ""}`, summit ? "summit-card" : "")}</section>`;
+      }
+      s.points.forEach((p, wi) => {
+        if (!p.landmark) return;
+        if (si > 0 && wi === 0 && t.segments[si - 1].points.at(-1).name === p.name) return;
+        const day = `${si === 0 ? "" : s.type === "summit" ? "Summit route · " : ""}Stop ${s.points.filter((q, k) => q.landmark && k <= wi).length}`;
+        html += `<section class="step tight" data-trek="${t.id}" data-kind="wp" data-seg="${si}" data-wp="${wi}" style="--c:${s.type === "summit" ? SUMMIT_COLOR : t.accent}">${card(`
+          <p class="kicker">${day}</p>
+          <h3>${p.name}</h3>
+          <p class="alt">${fmt(p.alt)} m <span>above sea level</span></p>
+          <p>${p.text}</p>`, s.type === "summit" ? "summit-card" : "")}</section>`;
+      });
+    });
+  });
+  main.insertAdjacentHTML("beforeend", html);
+  nav.innerHTML = navHtml;
+}
+
+/* ------------------------------------------------------------------- HUD */
+function drawProfile(trek) {
+  const svg = $("#hud-profile");
+  const P = trek.profile, max = Math.max(...P.map((p) => p.a)), min = Math.min(...P.map((p) => p.a));
+  const lo = Math.floor(min / 1000) * 1000, hi = Math.ceil(max / 1000) * 1000;
+  const X = (d) => d / trek.totalKm * 300, Y = (a) => 66 - (a - lo) / (hi - lo) * 60;
+  trek.px = X; trek.py = Y;
+  let body = `<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${trek.info.accent}" stop-opacity=".35"/><stop offset="1" stop-color="${trek.info.accent}" stop-opacity="0"/></linearGradient></defs>`;
+  trek.segs.forEach((S, si) => {
+    const pts = P.filter((p) => p.si === si);
+    const d = pts.map((p, i) => `${i ? "L" : "M"}${X(p.d).toFixed(1)},${Y(p.a).toFixed(1)}`).join("");
+    body += `<path class="area" d="${d}L${X(pts.at(-1).d).toFixed(1)},66L${X(pts[0].d).toFixed(1)},66Z"/>`;
+    body += `<path class="ln" stroke="${S.color}" d="${d}"/>`;
+  });
+  body += `<text class="axis" x="0" y="${Y(hi) - 2}">${fmt(hi)} m</text><text class="axis" x="300" text-anchor="end" y="${Y(hi) - 2}">${trek.totalKm.toFixed(0)} km traced</text>`;
+  body += `<circle class="dot" r="4" fill="${trek.info.accent}" cx="0" cy="66"/>`;
+  svg.innerHTML = body;
+}
+
+/* ------------------------------------------------------------------ main */
+const treks = {};
+let steps = [], current = null;
+const camPos = new THREE.Vector3(), camTgt = new THREE.Vector3();
+const want = { cam: new THREE.Vector3(), tgt: new THREE.Vector3() };
+let wantP = 0, curP = 0, fadeWant = 0, fadeCur = 1;
+
+async function init() {
+  const [data, manifest, routes] = await Promise.all([
+    loadJSON("data/treks.json"), loadJSON("data/terrain/manifest.json"), loadJSON("data/routes.json")]);
+  buildStory(data);
+  const bins = await Promise.all(data.treks.map((t) => loadBin(`data/terrain/${t.id}.bin`)));
+  data.treks.forEach((t, i) => { treks[t.id] = new Trek(t, manifest[t.id], routes[t.id], bins[i]); });
+
+  // camera keyframe for every step
+  steps = [...document.querySelectorAll(".step")].map((el) => {
+    const T = treks[el.dataset.trek], k = el.dataset.kind;
+    let s, P;
+    if (k === "hero") { s = T.hero(); P = 0; }
+    else if (k === "overview") { s = T.overview(); P = el.classList.contains("divider") ? 0 : 0.0; }
+    else if (k === "segment") { s = T.overview(+el.dataset.seg); P = +el.dataset.seg; }
+    else {
+      const si = +el.dataset.seg, wi = +el.dataset.wp; s = T.at(si, wi);
+      const S = T.segs[si]; P = si + S.R.waypoints[wi].i / (S.pts.length - 1);
+    }
+    return { el, trek: T, cam: s.cam, tgt: s.tgt, P, kind: k };
+  });
+  // a trek chapter's overview shows the full route once you've been through it? keep the
+  // first overview empty and let the route draw as you scroll.
+
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { threshold: 0.25 });
+  steps.forEach((s) => io.observe(s.el));
+
+  document.querySelectorAll("#chapters a").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault(); $(a.getAttribute("href")).scrollIntoView({ behavior: "smooth", block: "center" });
+  }));
+
+  applyViewOffset(); camera.updateProjectionMatrix();
+  activate(steps[0].trek);
+  onScroll();
+  camPos.copy(want.cam); camTgt.copy(want.tgt); curP = wantP; fadeCur = 1;
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onResize);
+  renderer.setAnimationLoop(frame);
+}
+
+function activate(T) {
+  if (current === T) return;
+  if (current) { current.group.visible = false; current.labels.forEach((l) => (l.el.style.display = "none")); }
+  current = T; T.group.visible = true; T.labels.forEach((l) => (l.el.style.display = ""));
+  const az = THREE.MathUtils.degToRad(T.biome.sun);
+  const span = Math.max(T.W, T.H);
+  sun.position.set(Math.sin(az) * span, span * 0.85, Math.cos(az) * span);
+  sun.target.position.set(0, 0, 0);
+  const cam = sun.shadow.camera; const half = span * 0.75;
+  Object.assign(cam, { left: -half, right: half, top: half, bottom: -half, near: 0.1, far: span * 3 });
+  cam.updateProjectionMatrix();
+  scene.fog.near = span * 0.9; scene.fog.far = span * 3.2;
+  document.documentElement.style.setProperty("--accent", T.info.accent);
+  $("#hud-trek").textContent = T.info.name;
+  drawProfile(T);
+  document.querySelectorAll("#chapters a").forEach((a) => a.classList.toggle("active", a.dataset.trek === T.info.id));
+}
+
+function onScroll() {
+  const y = innerHeight * 0.5;
+  const centers = steps.map((s) => { const r = s.el.getBoundingClientRect(); return r.top + r.height / 2; });
+  let i = 0;
+  while (i < steps.length - 1 && centers[i + 1] <= y) i++;
+  const a = steps[i], b = steps[Math.min(i + 1, steps.length - 1)];
+  let t = a === b ? 0 : clamp((y - centers[i]) / (centers[i + 1] - centers[i]), 0, 1);
+  if (centers[0] > y) t = 0;
+  t = smooth(t);
+  if (a.trek === b.trek) {
+    want.cam.lerpVectors(a.cam, b.cam, t); want.tgt.lerpVectors(a.tgt, b.tgt, t);
+    wantP = a.P + (b.P - a.P) * t; fadeWant = 0;
+    pending = a.trek;
+  } else {
+    // crossing between treks: fade out, swap terrain, fade in
+    const T = t < 0.5 ? a : b;
+    const out = T === a ? T.trek.overview() : b;
+    want.cam.copy(T === a ? a.cam.clone().lerp(out.cam, t * 2) : b.cam);
+    want.tgt.copy(T === a ? a.tgt.clone().lerp(out.tgt, t * 2) : b.tgt);
+    wantP = T.P; fadeWant = 1 - Math.abs(t - 0.5) * 2;
+    pending = T.trek;
+  }
+  const doc = document.documentElement;
+  $("#progress-bar").style.width = `${(scrollY / (doc.scrollHeight - innerHeight)) * 100}%`;
+  $("#hud").classList.toggle("hidden", i === 0 && t < 0.3);
+  hudStep = t < 0.5 ? a : b;
+}
+let pending = null, hudStep = null;
+
+function applyViewOffset() {
+  camera.fov = innerWidth / innerHeight < 0.8 ? 62 : 42;
+  if (innerWidth > 820) camera.setViewOffset(innerWidth, innerHeight, -innerWidth * 0.14, 0, innerWidth, innerHeight);
+  else camera.clearViewOffset();
+}
+function onResize() {
+  camera.aspect = innerWidth / innerHeight; applyViewOffset(); camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  Object.values(treks).forEach((T) => T.segs.forEach((S) => S.mats.forEach((m) => m.resolution.set(innerWidth, innerHeight))));
+}
+
+const v = new THREE.Vector3();
+const clock = new THREE.Clock();
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.05), time = clock.elapsedTime;
+  const k = 1 - Math.exp(-dt * 4.5);
+
+  // when the screen is dark, swap terrain and snap the camera
+  if (pending && pending !== current && fadeCur > 0.85) {
+    activate(pending); camPos.copy(want.cam); camTgt.copy(want.tgt); curP = wantP;
+  }
+  const crossing = pending && pending !== current;
+  fadeCur += ((crossing ? 1 : fadeWant) - fadeCur) * (crossing ? 1 - Math.exp(-dt * 9) : k);
+  $("#fade").style.opacity = fadeCur.toFixed(3);
+
+  camPos.lerp(want.cam, k); camTgt.lerp(want.tgt, k); curP += (wantP - curP) * k;
+  // gentle drift so the scene breathes
+  const sway = new THREE.Vector3(Math.sin(time * 0.15) * 0.35, Math.sin(time * 0.11) * 0.12, Math.cos(time * 0.13) * 0.35);
+  camera.position.copy(camPos).add(sway);
+  const floor = current.heightAt(camera.position.x, camera.position.z) + 0.6;
+  if (camera.position.y < floor) camera.position.y = floor;
+  camera.lookAt(camTgt);
+
+  current.setProgress(curP, 1);
+  const bs = clamp(camera.position.distanceTo(current.beacon.position) * 0.018, 0.4, 3);
+  current.beacon.scale.setScalar(bs);
+  current.halo.scale.setScalar(1 + Math.sin(time * 3) * 0.25);
+
+  // HUD readout
+  const S = current.segs[current.headSeg ?? 0];
+  if (S) {
+    const i = clamp(current.headIndex ?? 0, 0, S.R.line.length - 1);
+    const alt = S.R.line[i][2];
+    $("#hud-alt").textContent = `${fmt(alt)} m`;
+    const dot = $("#hud-profile .dot");
+    if (dot) { dot.setAttribute("cx", current.px(S.offset + S.cum[i]).toFixed(1)); dot.setAttribute("cy", current.py(alt).toFixed(1)); dot.setAttribute("fill", S.color); }
+    const hs = hudStep && hudStep.trek === current ? hudStep : null;
+    let place = "";
+    if (hs && hs.kind === "wp") place = current.info.segments[+hs.el.dataset.seg].points[+hs.el.dataset.wp].name;
+    else if (hs && hs.kind === "segment") place = current.info.segments[+hs.el.dataset.seg].name;
+    else place = current.info.region;
+    $("#hud-place").textContent = place;
+  }
+
+  // labels
+  const curName = hudStep && hudStep.kind === "wp" && hudStep.trek === current
+    ? current.info.segments[+hudStep.el.dataset.seg].points[+hudStep.el.dataset.wp].name : null;
+  for (const L of current.labels) {
+    v.copy(L.pos).project(camera);
+    const vis = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
+    const dist = camera.position.distanceTo(L.pos);
+    let o = vis ? clamp(1.4 - dist / (Math.max(current.W, current.H) * 1.6), 0.25, 1) : 0;
+    if (L.kind === "wp" && hudStep && hudStep.kind === "hero") o = 0;
+    if (L.kind === "wp") {
+      const S2 = current.segs[L.si];
+      const reached = L.si < current.headSeg || (L.si === current.headSeg && S2.R.waypoints[L.wi].i <= (current.headIndex ?? 0) + 2);
+      if (!reached) o *= 0.35;
+    }
+    const isCur = L.name === curName;
+    L.el.classList.toggle("current", isCur);
+    if (isCur) o = vis ? 1 : 0;
+    o *= 1 - fadeCur;
+    L.el.style.opacity = o.toFixed(2);
+    L.el.style.transform = `translate(${((v.x + 1) / 2 * innerWidth).toFixed(1)}px, ${((1 - v.y) / 2 * innerHeight).toFixed(1)}px) translate(-50%, -100%)`;
+    L.el.style.zIndex = isCur ? 2 : 1;
+  }
+
+  renderer.render(scene, camera);
+}
+
+init().catch((err) => {
+  console.error(err);
+  document.body.insertAdjacentHTML("beforeend", `<div id="error"><div><h2>Could not load the terrain</h2><p>${err.message}. If you opened index.html directly from disk, serve the folder instead, for example: <code>python3 -m http.server</code></p></div></div>`);
+});
