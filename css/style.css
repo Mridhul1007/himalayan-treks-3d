@@ -205,7 +205,7 @@ a { color: inherit; }
 .picker-inner { width: min(620px, 100%); }
 .picker-inner h2 { font: 300 clamp(38px, 5vw, 62px)/1.03 var(--serif); margin: 0 0 12px; text-shadow: 0 2px 24px rgba(0,0,0,.6); }
 .picker-lede { color: #dce4ee; font-size: 17px; margin: 0 0 26px; text-shadow: 0 1px 10px rgba(0,0,0,.8); }
-.picker-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 12px; }
+.picker-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.5fr); gap: 12px; }
 .dd { position: relative; }
 .dd-label { display: block; font: 600 10.5px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px 4px; }
 .dd > button {
@@ -273,3 +273,17 @@ a { color: inherit; }
 .label.trail { font: italic 400 12px var(--serif); color: #f1e6cc; padding-bottom: 0; }
 .label.trail::after { display: none; }
 .label.trail small { font: 500 9px var(--sans); text-transform: uppercase; letter-spacing: .1em; }
+
+/* the sphere of trails */
+.world-card { width: min(520px, 100%); }
+.world-card h2 { font-size: 34px; }
+#world-regions { display: grid; gap: 14px; margin-top: 6px; }
+#world-regions h4 { font: 600 10.5px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+#world-regions ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+#world-regions button { font: 500 13px var(--sans); color: var(--ink); background: rgba(238, 242, 247, 0.06); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; cursor: pointer; transition: background .2s, border-color .2s; }
+#world-regions button small { font-size: 11px; color: var(--muted); margin-left: 6px; font-variant-numeric: tabular-nums; }
+#world-regions button:hover, #world-regions button:focus-visible { background: rgba(238, 242, 247, 0.14); border-color: var(--accent); outline: none; }
+.label.region { font: 500 italic 13px var(--serif); color: #fff; }
+.label.region.area { font: 600 12.5px var(--sans); font-style: normal; color: #fff; }
+.label.region.area small { color: var(--accent); }
+#go:disabled { opacity: .6; cursor: progress; }

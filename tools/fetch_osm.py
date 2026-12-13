@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch real map detail around each trek from OpenStreetMap and write data/details.json.
+"""Fetch real map detail around each trek from OpenStreetMap and write data/osm/<id>.json.
 
 The data comes from OpenStreetMap (© OpenStreetMap contributors, ODbL). It is read
 from the Overture Maps open release on AWS, which republishes OSM features as
@@ -15,7 +15,7 @@ OpenStreetMap are kept. For each trek's bbox in data/terrain/manifest.json:
 
 OSM has few places of worship tagged in this region's Overture copy, so gompas,
 temples and a handful of hand-placed landmarks are kept from the "curated" list
-already in data/details.json.
+already in data/osm/<id>.json.
 
 Needs: pip install duckdb==2.0.0 duckdb-extension-httpfs shapely
 Raw query results are cached in .tilecache/osm/ (pass --refresh to re-download).
@@ -218,25 +218,30 @@ def build(m, raw, curated):
     return {"villages": vil, "sights": sig, "lakes": lakes, "glaciers": glaciers, "farmland": farm, "paths": paths}
 
 
+def load_details(tid):
+    p = os.path.join(ROOT, "data", "osm", tid + ".json")
+    return json.load(open(p)) if os.path.exists(p) else {}
+
+
 def main(args):
     refresh = "--refresh" in args
     ids = [a for a in args if not a.startswith("--")]
     man = json.load(open(os.path.join(ROOT, "data", "terrain", "manifest.json")))
-    path = os.path.join(ROOT, "data", "details.json")
-    old = json.load(open(path)) if os.path.exists(path) else {}
     os.makedirs(CACHE, exist_ok=True)
     c = None
-    out = {"_note": ("Map detail around each trek from OpenStreetMap (© OpenStreetMap contributors, ODbL), written by tools/fetch_osm.py. "
+    about = {"_note": ("Map detail around each trek from OpenStreetMap (© OpenStreetMap contributors, ODbL), written by tools/fetch_osm.py. "
                      "'curated' holds hand-placed gompas, temples and landmarks that are kept alongside the OSM data. "
                      "Coordinates get snapped to the terrain by tools/build_routes.py and painted by tools/bake_textures.py."),
            "_source": f"OpenStreetMap via Overture Maps release {RELEASE}"}
+    os.makedirs(os.path.join(ROOT, "data", "osm"), exist_ok=True)
+    json.dump(about, open(os.path.join(ROOT, "data", "osm", "_about.json"), "w"), indent=1)
     for tid, m in man.items():
-        prev = old.get(tid, {})
+        if ids and tid not in ids:
+            continue
+        prev = load_details(tid)
         curated = prev.get("curated", [s for s in prev.get("sights", []) if len(s) == 4 and s[1] in ("gompa", "temple", "landmark", "meadow")])
         # names of the well-known side trails, placed where the hand-drawn version ran; given to the OSM path there
         trail_names = prev.get("trail_names", [[t["name"], *t["points"][len(t["points"]) // 2]] for t in prev.get("trails", [])])
-        if ids and tid not in ids:
-            out[tid] = prev; continue
         cf = os.path.join(CACHE, tid + ".json")
         if refresh or not os.path.exists(cf):
             print(f"{tid}: querying OSM features")
@@ -245,10 +250,9 @@ def main(args):
         raw = json.load(open(cf))
         d = build(m, raw, curated)
         d["curated"] = curated; d["trail_names"] = trail_names
-        out[tid] = d
+        json.dump(d, open(os.path.join(ROOT, "data", "osm", tid + ".json"), "w"), separators=(",", ":"))
         print(f"{tid:12s} {len(d['villages'])} villages, {len(d['sights'])} sights, {len(d['lakes'])} lakes, "
               f"{len(d['glaciers'])} glaciers, {len(d['farmland'])} fields, {len(d['paths'])} paths")
-    json.dump(out, open(path, "w"), separators=(",", ":"))
 
 
 if __name__ == "__main__":

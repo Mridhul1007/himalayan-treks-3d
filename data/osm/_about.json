@@ -1,0 +1,4 @@
+{
+ "_note": "Map detail around each trek from OpenStreetMap (\u00a9 OpenStreetMap contributors, ODbL), written by tools/fetch_osm.py. 'curated' holds hand-placed gompas, temples and landmarks that are kept alongside the OSM data. Coordinates get snapped to the terrain by tools/build_routes.py and painted by tools/bake_textures.py.",
+ "_source": "OpenStreetMap via Overture Maps release 2026-11-18.0"
+}

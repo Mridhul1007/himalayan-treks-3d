@@ -7,7 +7,7 @@ paints the land the way it is on the ground:
     tundra, scree and rock, snow above the snowline (holding on gentle slopes)
   * rivers from a D8 flow-accumulation model of the real drainage
   * glaciers, lakes, terraced fields and footpaths from OpenStreetMap
-    (data/details.json, written by tools/fetch_osm.py); where OSM maps no ice,
+    (data/osm/<id>.json, written by tools/fetch_osm.py); where OSM maps no ice,
     glaciers fall back to a model of gentle, high ground where ice collects
   * cavity shading in gullies, and fine noise so slopes don't look plastic
 It writes data/tex/<id>_color.jpg and data/tex/<id>_normal.jpg (an object-space
@@ -21,6 +21,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bake_terrain import bake, ROOT  # noqa: E402
+from fetch_osm import load_details  # noqa: E402
 
 TEX = 2048
 EXAG = 1.3
@@ -59,8 +60,8 @@ def fbm(shape, seed, octaves=5, base=8):
     return out / tot
 
 
-def fill_voids(h):
-    bad = h < 300
+def fill_voids(h, thr=300):
+    bad = h < thr
     if not bad.any():
         return h
     h = h.copy(); h[bad] = np.nan
@@ -116,17 +117,19 @@ def raster(m, shape, polys=(), lines=(), width=1.0, ss=2):
 
 def main(ids):
     treks = json.load(open(os.path.join(ROOT, "data", "treks.json")))["treks"]
-    details = json.load(open(os.path.join(ROOT, "data", "details.json")))
     os.makedirs(os.path.join(ROOT, "data", "tex"), exist_ok=True)
     tmp = os.path.join(ROOT, ".tilecache", "hires.npy")
     for t in treks:
         if ids and t["id"] not in ids:
             continue
         m = bake(t, max_grid=TEX, out_path=tmp, maxz=13)
-        h = fill_voids(np.load(tmp).astype(np.float64))
+        pts = [p for s in t["segments"] for p in s["points"]]
+        h = fill_voids(np.load(tmp).astype(np.float64), 300 if min(p["alt"] for p in pts) > 1800 else -50)
         Hh, Ww = h.shape
         cx = m["widthKm"] * 1000 / (Ww - 1); cy = m["heightKm"] * 1000 / (Hh - 1)
-        snow, arid = BIOME[t["id"]]
+        b = t.get("biome") or {}
+        snow, arid = (b["snow"], b["arid"]) if "snow" in b else BIOME[t["id"]]
+        tree = b.get("tree") or snow - 2000
 
         # normals (with the same vertical exaggeration as the mesh)
         hs = blur(h, 1.6)
@@ -141,7 +144,6 @@ def main(ids):
 
         noise = fbm((Hh, Ww), hash(t["id"]) % 2 ** 31, octaves=6, base=6)
         fine = fbm((Hh, Ww), 7, octaves=3, base=180)
-        tree = snow - 2000
 
         C = lambda s: hexc(s)[None, None, :]
         sub = C("#3c5a2e"); forest = C("#2a4424"); conifer = C("#223a26"); meadow = C("#6f7c45"); tundra = C("#8b7f60")
@@ -168,7 +170,7 @@ def main(ids):
         col = col + (rk - col) * steep * 0.9
         # glaciers: high, gentle, where ice collects
         gl = smooth((a - (snow - 900)) / 300) * smooth((22 - slope[..., None]) / 8) * smooth((np.log10(acc[..., None] + 1e-6) + 0.3) / 0.6)
-        osm = details.get(t["id"], {})
+        osm = load_details(t["id"])
         if osm.get("glaciers"):
             # mapped ice from OpenStreetMap, softened at the edges; the model only fills in faintly
             gm = blur(raster(m, (Hh, Ww), polys=[p for g in osm["glaciers"] for p in g["polys"]]), 1.2)[..., None]
