@@ -6,7 +6,7 @@ The page scrolls through:
 1. **The brand**, over a 3D model of the Everest region.
 2. **The core idea**: who we are.
 3. **Six pillars**: what the mountain teaches.
-4. **The trails**: a plain sphere with a pin for every trail and the regions beside it. Pointing at a region turns the sphere to it; choosing one opens it in the picker.
+4. **The trails**: a minimal sphere with country outlines and a pin for every trail and the regions beside it. Pointing at a region turns the sphere to it; choosing one opens it in the picker.
 5. **Trail picker**: choose a region, then a trail. Moving through either dropdown swaps the background to a silhouette of that trail's start, seen at dusk.
 6. **The journey**: the chosen trek on 3D terrain from real elevation data. The camera flies camp to camp, the route draws itself in, and cards cascade in with each landmark and what the trail teaches.
 
@@ -78,4 +78,4 @@ One-time setup: in the repo go to **Settings → Pages** and set **Source** to *
 
 ## Data and accuracy
 
-Map detail (villages, paths, lakes, glaciers, passes and peaks) is © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL; it is read from the OSM-sourced layers of the [Overture Maps](https://overturemaps.org) open release on AWS. Elevation comes from the [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) open dataset on AWS (SRTM, ASTER and other sources). Waypoints are hand-placed, checked against OpenStreetMap names, and then snapped to terrain, and trails are traced as a least-cost path over the DEM, so routes are approximate and **not for navigation**. Summit routes are schematic.
+Country outlines on the sphere are from [Natural Earth](https://www.naturalearthdata.com) (public domain, India point-of-view edition), baked by `tools/bake_sphere.py` into `data/sphere.jpg`. Map detail (villages, paths, lakes, glaciers, passes and peaks) is © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL; it is read from the OSM-sourced layers of the [Overture Maps](https://overturemaps.org) open release on AWS. Elevation comes from the [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) open dataset on AWS (SRTM, ASTER and other sources). Waypoints are hand-placed, checked against OpenStreetMap names, and then snapped to terrain, and trails are traced as a least-cost path over the DEM, so routes are approximate and **not for navigation**. Summit routes are schematic.
