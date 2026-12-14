@@ -389,3 +389,44 @@ a { color: inherit; }
   .route-map { max-height: 150px; }
   .route-stops { columns: 3; margin-bottom: 8px; }
 }
+
+/* the journey: hide the notes to look at the route alone, and turn the map sideways */
+#journey { overflow-x: hidden; overflow-x: clip; }   /* a note slid off to the side mustn't widen the page */
+#journey .step { touch-action: pan-y; }   /* sideways drags turn the map (or swipe a note away); vertical ones still scroll */
+#journey .card { position: relative; transition: opacity .3s ease, transform .35s cubic-bezier(.2,.7,.2,1); }
+body.notes-hidden #journey .card {
+  opacity: 0; transform: translateX(var(--off, -110%)); visibility: hidden; pointer-events: none;
+  transition: opacity .3s ease, transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s .35s;
+}
+.card-hide { display: none; }
+#view-tools {
+  /* just above the altitude panel, clear of the notes' own Hide button */
+  position: fixed; z-index: 11; right: max(12px, env(safe-area-inset-right)); bottom: calc(var(--hud-h, 100px) + 32px + env(safe-area-inset-bottom));
+  display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; max-width: 70vw;
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+#view-tools.on { opacity: 1; }
+#view-tools.on button { pointer-events: auto; }
+#view-tools button {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 5px 11px 5px 9px; border-radius: 999px; cursor: pointer;
+  font: 500 11.5px var(--sans); color: rgba(238, 242, 247, .92); background: rgba(10, 18, 32, .42);
+  border: 1px solid rgba(255, 255, 255, .2); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+#view-tools button[hidden] { display: none; }
+#view-tools svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#view-hint {
+  order: -1; flex-basis: 100%; margin: 0 0 2px; text-align: right; font: 400 11px/1.35 var(--sans); color: var(--ink);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .9); opacity: 0; transition: opacity .4s;
+}
+#view-hint.on { opacity: .9; }
+@media (max-width: 820px), (max-height: 520px) and (orientation: landscape) {
+  .card-hide {
+    display: inline-flex; align-items: center; gap: 3px; position: absolute; top: 6px; right: 6px; z-index: 1;
+    padding: 6px 8px; min-height: 28px; border: none; border-radius: 999px; background: transparent; cursor: pointer;
+    font: 600 9.5px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+  }
+  .card-hide svg { width: 9px; height: 9px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .card-hide:active { background: rgba(255, 255, 255, .08); }
+  #journey .card .kicker { padding-right: 52px; }
+}
+@media (prefers-reduced-motion: reduce) { #journey .card, body.notes-hidden #journey .card { transition: none; } }
