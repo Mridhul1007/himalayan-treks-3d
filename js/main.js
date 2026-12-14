@@ -808,6 +808,8 @@ let wantSil = 0, curSil = 0, wantRoute = 0, curRoute = 0;
 let wantLift = 0, curLift = 0, lastLift = NaN;
 let notesHidden = false;      // the journey notes are put away, leaving the map and the route
 let wantYaw = 0, curYaw = 0;  // how far the user has turned the map around the current view (radians)
+let wantTilt = 0, curTilt = 0; // how far the user has tilted it: + lowers the camera toward the peaks, - looks down more steeply
+const TILT_MIN = -0.25, TILT_MAX = 0.55, MIN_ELEV = 0.14;   // never below ~8 degrees, so the underside never shows
 
 // On a portrait phone the text covers part of the screen, so move the scene to the part left clear:
 // up above the sphere's card, down below the journey cards. (fraction of the screen height)
@@ -929,7 +931,7 @@ async function init() {
     if (e.target.closest("[data-replay]")) { startReplay(); return; }
     if (e.target.closest(".card-hide")) { setNotesHidden(true); return; }
     if (e.target.closest("#notes-show")) { setNotesHidden(false); return; }
-    if (e.target.closest("#view-reset")) { wantYaw = 0; updateViewTools(); return; }
+    if (e.target.closest("#view-reset")) { wantYaw = wantTilt = 0; updateViewTools(); return; }
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
     const el = $(a.getAttribute("href")); if (!el) return;
     e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: a.getAttribute("href") === "#trails" ? "center" : "start" });
@@ -987,7 +989,7 @@ function setNotesHidden(h, dir = -1) {
   if (h && !hintShown) {   // once: say what you can do now
     hintShown = true;
     const el = $("#view-hint");
-    el.textContent = "Scroll to walk · drag sideways to turn";
+    el.textContent = "Scroll to walk · drag sideways to turn, then up or down to tilt";
     el.classList.add("on"); clearTimeout(hintTimer);
     hintTimer = setTimeout(() => el.classList.remove("on"), 4500);
   }
@@ -998,7 +1000,7 @@ function updateViewTools(inJ = toolsInJourney) {
   const hh = `${$("#hud").offsetHeight}px`;   // sit just above the altitude panel, whatever its size on this screen
   if (inJ && document.body.style.getPropertyValue("--hud-h") !== hh) document.body.style.setProperty("--hud-h", hh);
   toolsInJourney = inJ;
-  const turned = Math.abs(wantYaw) > 0.05;
+  const turned = Math.abs(wantYaw) > 0.05 || Math.abs(wantTilt) > 0.03;
   $("#notes-show").hidden = !notesHidden;
   $("#view-reset").hidden = !turned;
   $("#view-tools").classList.toggle("on", inJ && (notesHidden || turned));
@@ -1012,20 +1014,25 @@ function initLookAround() {
     const card = e.target.closest(".card");
     if (card && !phoneUI()) return;   // on a computer the text stays selectable
     if (!card && e.pointerType === "mouse") e.preventDefault();   // no text selection while dragging the map
-    g = { id: e.pointerId, x: e.clientX, y: e.clientY, card, mode: null, yaw0: wantYaw };
+    g = { id: e.pointerId, x: e.clientX, y: e.clientY, card, mode: null, yaw0: wantYaw, tilt0: wantTilt };
   });
   addEventListener("pointermove", (e) => {
     if (!g || e.pointerId !== g.id) return;
     const dx = e.clientX - g.x, dy = e.clientY - g.y;
     if (!g.mode) {
+      if (e.pointerType === "mouse" && !g.card && Math.hypot(dx, dy) > 8) { g.mode = "turn"; g.x = e.clientX; g.y = e.clientY; return; }
       if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) { g = null; return; }   // a scroll
       if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
-      g.mode = g.card ? "swipe" : "turn"; g.x = e.clientX;   // start from here, so it doesn't jump
+      g.mode = g.card ? "swipe" : "turn"; g.x = e.clientX; g.y = e.clientY;   // start from here, so it doesn't jump
       if (g.mode === "swipe") g.card.style.transition = "none";
       return;
     }
     const d = e.clientX - g.x;
-    if (g.mode === "turn") { wantYaw = g.yaw0 - d / Math.min(VW, 900) * Math.PI; updateViewTools(); }
+    if (g.mode === "turn") {   // sideways turns; once turning, up and down tilts (finger up = lower, toward the peaks)
+      wantYaw = g.yaw0 - d / Math.min(VW, 900) * Math.PI;
+      wantTilt = clamp(g.tilt0 - (e.clientY - g.y) / Math.min(VH, 900) * 1.6, TILT_MIN, TILT_MAX);
+      updateViewTools();
+    }
     else {
       g.card.style.transform = `translateX(${d.toFixed(1)}px)`;
       g.card.style.opacity = (1 - Math.min(0.8, Math.abs(d) / g.card.offsetWidth)).toFixed(2);
@@ -1040,6 +1047,13 @@ function initLookAround() {
     }
     g = null;
   };
+  // while turning, a finger moving up or down tilts the map instead of scrolling the page
+  // (a sideways start claims the whole gesture before the browser can begin scrolling; a vertical start scrolls as usual)
+  addEventListener("touchmove", (e) => {
+    if (!g || !e.cancelable) return;
+    const t = e.touches[0], dx = Math.abs(t.clientX - g.x), dy = Math.abs(t.clientY - g.y);
+    if (g.mode || (dx > 3 && dx > dy * 1.3)) e.preventDefault();
+  }, { passive: false });
   addEventListener("pointerup", end);
   addEventListener("pointercancel", end);
 }
@@ -1095,7 +1109,7 @@ function onScroll() {
   const doc = document.documentElement;
   const inJ = ["overview", "segment", "wp", "end"].includes((t < 0.5 ? A : B).kind);
   if (notesHidden && inJ) wantLift = 0;   // nothing covers the screen, so keep the scene centred
-  if (!inJ) wantYaw = 0;                  // leaving the journey straightens the view again
+  if (!inJ) wantYaw = wantTilt = 0;                 // leaving the journey straightens the view again
   updateViewTools(inJ);
   $("#progress-bar").style.width = `${(scrollY / (doc.scrollHeight - innerHeight)) * 100}%`;
   hudStep = t < 0.5 ? A : B;
@@ -1158,9 +1172,17 @@ function frame() {
   }
   if (portrait() && Math.abs(curLift - lastLift) > 1e-4) { applyViewOffset(); camera.updateProjectionMatrix(); }
   const sway = new THREE.Vector3(Math.sin(time * 0.15) * 0.35, Math.sin(time * 0.11) * 0.12, Math.cos(time * 0.13) * 0.35);
-  curYaw += (wantYaw - curYaw) * (1 - Math.exp(-dt * 12));
-  // the user's turn: swing the camera around the point it looks at
-  camera.position.copy(camPos).sub(camTgt).applyAxisAngle(THREE.Object3D.DEFAULT_UP, curYaw).add(camTgt).add(sway);
+  const kt = 1 - Math.exp(-dt * 12);
+  curYaw += (wantYaw - curYaw) * kt; curTilt += (wantTilt - curTilt) * kt;
+  // the user's turn and tilt: swing the camera around the point it looks at, never down below the horizon
+  v.copy(camPos).sub(camTgt).applyAxisAngle(THREE.Object3D.DEFAULT_UP, curYaw);
+  if (Math.abs(curTilt) > 1e-4) {
+    const r = v.length(), flat = Math.hypot(v.x, v.z) || 1e-6;
+    const el = clamp(Math.atan2(v.y, flat) - curTilt, MIN_ELEV, 1.4);
+    const f = Math.cos(el) * r / flat;
+    v.set(v.x * f, Math.sin(el) * r, v.z * f);
+  }
+  camera.position.copy(camTgt).add(v).add(sway);
   if (current === GLOBE) {   // light the sphere from over the viewer's shoulder, whichever side it is turned to
     sun.position.copy(camera.position).applyAxisAngle(THREE.Object3D.DEFAULT_UP, 0.7).add(v2.set(0, 8, 0));
   }
@@ -1196,7 +1218,7 @@ function frame() {
     ? current.info.segments[+hudStep.el.dataset.seg].points[+hudStep.el.dataset.wp].name : null;
   const atEnd = hudStep && hudStep.kind === "end" && current.info.id === journeyId;
   // looking around (notes away or the map turned): show every stop on the route clearly, wherever the view points
-  const exploring = (notesHidden || Math.abs(curYaw) > 0.05) && current.info.id === journeyId && curRoute > 0.5;
+  const exploring = (notesHidden || Math.abs(curYaw) > 0.05 || Math.abs(curTilt) > 0.03) && current.info.id === journeyId && curRoute > 0.5;
   for (const L of current.labels) {
     v.copy(L.pos).project(camera);
     L.sx = (v.x + 1) / 2 * VW; L.sy = (1 - v.y) / 2 * VH;
