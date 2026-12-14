@@ -8,7 +8,7 @@ The page scrolls through:
 3. **Six pillars**: what the mountain teaches.
 4. **The trails**: a minimal sphere with country outlines and a pin for every trail and the regions beside it. Pointing at a region turns the sphere to it; choosing one opens it in the picker.
 5. **Trail picker**: choose a region, then a trail. Moving through either dropdown swaps the background to a silhouette of that trail's start, seen at dusk.
-6. **The journey**: the chosen trek on 3D terrain from real elevation data. The camera flies camp to camp, the route draws itself in, and cards cascade in with each landmark and what the trail teaches.
+6. **The journey**: the chosen trek on 3D terrain from real elevation data. The camera flies camp to camp, the route draws itself in, and cards cascade in with each landmark and what the trail teaches. At the trail's end the camera rises over the whole route, and a card shows a static map of it with every stop numbered, plus a button to replay the walk.
 
 ## Treks
 
