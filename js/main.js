@@ -730,6 +730,9 @@ function buildJourney(t) {
     <ol class="route-stops">${stops.map((p) => `<li class="${p.summit ? "summit" : ""}"><span>${esc(p.name)}</span><small>${fmt(p.alt)} m</small></li>`).join("")}</ol>
     <div class="route-actions"><button type="button" class="btn ghost" data-replay>Replay the trek</button><a class="btn" href="#trails">Choose another trail</a></div>`, "route-card")}</section>`;
   $("#journey").innerHTML = html;
+  // on a phone each note gets a small button to put the notes away and look at the route alone
+  $$("#journey .card").forEach((c) => c.insertAdjacentHTML("afterbegin",
+    `<button type="button" class="card-hide" aria-label="Hide the notes and look at the map">Hide<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2l6 6M8 2l-6 6"/></svg></button>`));
 }
 
 /* ------------------------------------------------------------- the picker */
@@ -803,6 +806,8 @@ const want = { cam: new THREE.Vector3(), tgt: new THREE.Vector3() };
 let wantP = 0, curP = 0, fadeWant = 0, fadeCur = 1;
 let wantSil = 0, curSil = 0, wantRoute = 0, curRoute = 0;
 let wantLift = 0, curLift = 0, lastLift = NaN;
+let notesHidden = false;      // the journey notes are put away, leaving the map and the route
+let wantYaw = 0, curYaw = 0;  // how far the user has turned the map around the current view (radians)
 
 // On a portrait phone the text covers part of the screen, so move the scene to the part left clear:
 // up above the sphere's card, down below the journey cards. (fraction of the screen height)
@@ -922,6 +927,9 @@ async function init() {
   });
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-replay]")) { startReplay(); return; }
+    if (e.target.closest(".card-hide")) { setNotesHidden(true); return; }
+    if (e.target.closest("#notes-show")) { setNotesHidden(false); return; }
+    if (e.target.closest("#view-reset")) { wantYaw = 0; updateViewTools(); return; }
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
     const el = $(a.getAttribute("href")); if (!el) return;
     e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: a.getAttribute("href") === "#trails" ? "center" : "start" });
@@ -933,6 +941,7 @@ async function init() {
   activate(treks[BRAND]);
   onScroll();
   camPos.copy(want.cam); camTgt.copy(want.tgt); curP = wantP; curSil = wantSil; curRoute = wantRoute; curLift = wantLift; fadeCur = 1;
+  initLookAround();
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onResize);
   addEventListener("orientationchange", () => setTimeout(onResize, 300));
@@ -965,6 +974,74 @@ function progressAt(T, f) {
     }
   }
   return T.segs.length;
+}
+
+/* ------------------------------------------- looking around on the journey */
+const phoneUI = () => matchMedia("(max-width: 820px), (max-height: 520px) and (orientation: landscape)").matches;
+let hintShown = false, hintTimer = 0, toolsInJourney = false;
+function setNotesHidden(h, dir = -1) {
+  if (h === notesHidden) return;
+  notesHidden = h;
+  document.body.style.setProperty("--off", dir > 0 ? "110%" : "-110%");
+  document.body.classList.toggle("notes-hidden", h);
+  if (h && !hintShown) {   // once: say what you can do now
+    hintShown = true;
+    const el = $("#view-hint");
+    el.textContent = "Scroll to walk · drag sideways to turn";
+    el.classList.add("on"); clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => el.classList.remove("on"), 4500);
+  }
+  if (!h) $("#view-hint").classList.remove("on");
+  onScroll();
+}
+function updateViewTools(inJ = toolsInJourney) {
+  const hh = `${$("#hud").offsetHeight}px`;   // sit just above the altitude panel, whatever its size on this screen
+  if (inJ && document.body.style.getPropertyValue("--hud-h") !== hh) document.body.style.setProperty("--hud-h", hh);
+  toolsInJourney = inJ;
+  const turned = Math.abs(wantYaw) > 0.05;
+  $("#notes-show").hidden = !notesHidden;
+  $("#view-reset").hidden = !turned;
+  $("#view-tools").classList.toggle("on", inJ && (notesHidden || turned));
+}
+// on the journey, a sideways drag turns the map around the view (vertical drags still scroll);
+// on a phone, a sideways swipe on a note puts the notes away
+function initLookAround() {
+  let g = null;
+  $("#journey").addEventListener("pointerdown", (e) => {
+    if (g || e.button > 0 || e.target.closest("button, a, .route-map")) return;
+    const card = e.target.closest(".card");
+    if (card && !phoneUI()) return;   // on a computer the text stays selectable
+    if (!card && e.pointerType === "mouse") e.preventDefault();   // no text selection while dragging the map
+    g = { id: e.pointerId, x: e.clientX, y: e.clientY, card, mode: null, yaw0: wantYaw };
+  });
+  addEventListener("pointermove", (e) => {
+    if (!g || e.pointerId !== g.id) return;
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!g.mode) {
+      if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) { g = null; return; }   // a scroll
+      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+      g.mode = g.card ? "swipe" : "turn"; g.x = e.clientX;   // start from here, so it doesn't jump
+      if (g.mode === "swipe") g.card.style.transition = "none";
+      return;
+    }
+    const d = e.clientX - g.x;
+    if (g.mode === "turn") { wantYaw = g.yaw0 - d / Math.min(VW, 900) * Math.PI; updateViewTools(); }
+    else {
+      g.card.style.transform = `translateX(${d.toFixed(1)}px)`;
+      g.card.style.opacity = (1 - Math.min(0.8, Math.abs(d) / g.card.offsetWidth)).toFixed(2);
+    }
+  });
+  const end = (e) => {
+    if (!g || e.pointerId !== g.id) return;
+    if (g.mode === "swipe") {
+      const d = e.clientX - g.x, c = g.card;
+      c.style.transition = c.style.transform = c.style.opacity = "";
+      if (e.type === "pointerup" && Math.abs(d) > Math.min(80, c.offsetWidth * 0.25)) setNotesHidden(true, Math.sign(d));
+    }
+    g = null;
+  };
+  addEventListener("pointerup", end);
+  addEventListener("pointercancel", end);
 }
 
 let previewTimer = 0;
@@ -1016,6 +1093,10 @@ function onScroll() {
     fadeWant = 1 - Math.abs(t - 0.5) * 2; pending = S.T;
   }
   const doc = document.documentElement;
+  const inJ = ["overview", "segment", "wp", "end"].includes((t < 0.5 ? A : B).kind);
+  if (notesHidden && inJ) wantLift = 0;   // nothing covers the screen, so keep the scene centred
+  if (!inJ) wantYaw = 0;                  // leaving the journey straightens the view again
+  updateViewTools(inJ);
   $("#progress-bar").style.width = `${(scrollY / (doc.scrollHeight - innerHeight)) * 100}%`;
   hudStep = t < 0.5 ? A : B;
   const inJourney = ["overview", "segment", "wp", "end"].includes(hudStep.kind);
@@ -1077,7 +1158,9 @@ function frame() {
   }
   if (portrait() && Math.abs(curLift - lastLift) > 1e-4) { applyViewOffset(); camera.updateProjectionMatrix(); }
   const sway = new THREE.Vector3(Math.sin(time * 0.15) * 0.35, Math.sin(time * 0.11) * 0.12, Math.cos(time * 0.13) * 0.35);
-  camera.position.copy(camPos).add(sway);
+  curYaw += (wantYaw - curYaw) * (1 - Math.exp(-dt * 12));
+  // the user's turn: swing the camera around the point it looks at
+  camera.position.copy(camPos).sub(camTgt).applyAxisAngle(THREE.Object3D.DEFAULT_UP, curYaw).add(camTgt).add(sway);
   if (current === GLOBE) {   // light the sphere from over the viewer's shoulder, whichever side it is turned to
     sun.position.copy(camera.position).applyAxisAngle(THREE.Object3D.DEFAULT_UP, 0.7).add(v2.set(0, 8, 0));
   }
@@ -1112,6 +1195,8 @@ function frame() {
   const curName = hudStep && hudStep.kind === "wp" && current.info.id === journeyId
     ? current.info.segments[+hudStep.el.dataset.seg].points[+hudStep.el.dataset.wp].name : null;
   const atEnd = hudStep && hudStep.kind === "end" && current.info.id === journeyId;
+  // looking around (notes away or the map turned): show every stop on the route clearly, wherever the view points
+  const exploring = (notesHidden || Math.abs(curYaw) > 0.05) && current.info.id === journeyId && curRoute > 0.5;
   for (const L of current.labels) {
     v.copy(L.pos).project(camera);
     L.sx = (v.x + 1) / 2 * VW; L.sy = (1 - v.y) / 2 * VH;
@@ -1130,7 +1215,8 @@ function frame() {
       o *= curRoute;
       const S2 = current.segs[L.si];
       const reached = L.si < current.headSeg || (L.si === current.headSeg && S2.R.waypoints[L.wi].i <= (current.headIndex ?? 0) + 2);
-      if (!reached) o *= 0.35;
+      if (exploring) o = vis ? Math.max(o, 0.85 * curRoute) : 0;
+      if (!reached) o *= exploring ? 0.75 : 0.35;
     } else o *= 1 - curSil;
     const isCur = L.name === curName;
     L.el.classList.toggle("current", isCur);
@@ -1141,9 +1227,9 @@ function frame() {
     L.el.style.zIndex = isCur || L.hi ? 2 : 1;
     L.o = o;
   }
-  if (atEnd) {   // from high above, stops crowd together: keep the first of any that overlap
+  if (atEnd || exploring) {   // stops can crowd together: keep the current one, then the first of any that overlap
     const shownL = [];
-    current.labels.filter((L) => L.kind === "wp" && L.o > 0.05).forEach((L) => {
+    current.labels.filter((L) => L.kind === "wp" && L.o > 0.05).sort((a, b) => (b.name === curName) - (a.name === curName)).forEach((L) => {
       if (shownL.some((S) => Math.abs(S.sx - L.sx) < 110 && Math.abs(S.sy - L.sy) < 30)) L.el.style.opacity = 0;
       else shownL.push(L);
     });
