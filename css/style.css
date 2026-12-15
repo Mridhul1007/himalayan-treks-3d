@@ -302,6 +302,7 @@ a { color: inherit; }
   #topbar .brand { font-size: 15px; }
   /* bigger tap targets for the section links */
   #topbar nav a { font-size: 12.5px; padding: 10px 6px; }
+  #topbar nav a[href="treks/"] { display: none; }   /* no room on a phone: the footer links to every trail */
   .pillar-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .pillar-grid li { padding: 14px 16px; }
   .pillar-grid li::before { font-size: 24px; margin-bottom: 4px; }

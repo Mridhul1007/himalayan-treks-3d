@@ -10,6 +10,19 @@ The page scrolls through:
 5. **Trail picker**: choose a region, then a trail. Moving through either dropdown swaps the background to a silhouette of that trail's start, seen at dusk.
 6. **The journey**: the chosen trek on 3D terrain from real elevation data. The camera flies camp to camp, the route draws itself in, and cards cascade in with each landmark and what the trail teaches. On a phone each note has a small Hide button (or swipe it sideways) to put the notes away and follow the route on the map alone, with a faint Show notes button to bring them back. Dragging sideways on the map turns the view around (and then up or down tilts it a little, toward the peaks or more overhead, never below the model), with every stop on the route still labelled, and Reset view straightens it. At the trail's end the camera rises over the whole route, and a card shows a static map of it with every stop numbered, plus a button to replay the walk.
 
+## Trail pages, links and previews
+
+Besides the 3D page, every trail has a plain page at `treks/<id>/` (intro, stats, each stop, nearby trails) and `treks/` lists them all. These are what search engines index and what a shared link shows: each has its own title, description, structured data and a 1200×630 preview card (`assets/og/<id>.jpg`: the route on top-down terrain). `?trek=<id>` on the 3D page opens straight on that trail's journey, and the end card has a Share button.
+
+They are built from `data/treks.json`, so re-run this after changing a trek:
+
+```sh
+FONT_SERIF=path/to/Fraunces.woff FONT_SANS=path/to/Inter.otf python3 tools/build_pages.py [id ...]
+# --no-images skips the preview cards; SITE_URL=https://your.domain/ for a custom domain
+```
+
+It also writes `sitemap.xml` and `robots.txt`.
+
 ## Treks
 
 50 trails, grouped by region.
