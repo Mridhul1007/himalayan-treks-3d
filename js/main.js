@@ -728,7 +728,7 @@ function buildJourney(t) {
     <p class="route-sum">${esc(walk[0].name)} to ${esc(walk.at(-1).name)} · ${stops.length} stops${T ? ` · ${T.totalKm.toFixed(0)} km traced` : ""} · highest ${esc(hi.name)}, ${fmt(hi.alt)} m</p>
     ${T ? routeMap(t, T, stops) : ""}
     <ol class="route-stops">${stops.map((p) => `<li class="${p.summit ? "summit" : ""}"><span>${esc(p.name)}</span><small>${fmt(p.alt)} m</small></li>`).join("")}</ol>
-    <div class="route-actions"><button type="button" class="btn ghost" data-replay>Replay the trek</button><a class="btn" href="#trails">Choose another trail</a></div>`, "route-card")}</section>`;
+    <div class="route-actions"><button type="button" class="btn ghost" data-replay>Replay the trek</button><button type="button" class="btn ghost" data-share>Share this trail</button><a class="btn" href="#trails">Choose another trail</a></div>`, "route-card")}</section>`;
   $("#journey").innerHTML = html;
   // on a phone each note gets a small button to put the notes away and look at the route alone
   $$("#journey .card").forEach((c) => c.insertAdjacentHTML("afterbegin",
@@ -884,6 +884,9 @@ async function init() {
   const [data, manifest] = await Promise.all([loadJSON("data/treks.json"), loadJSON("data/terrain/manifest.json")]);
   DATA = data; MANIFEST = manifest;
   data.treks.forEach((t) => { INFO[t.id] = t; });
+  // a shared link (?trek=<id>, as the trail pages use) opens straight on that trail's journey
+  const linked = new URLSearchParams(location.search).get("trek");
+  if (linked && INFO[linked]) chosen = preview = shown = journeyId = linked;
   const areas = areasOf(data.treks);
   await Promise.all([loadTrek(BRAND), loadTrek(chosen)]);
   GLOBE = new Globe(data.treks, areas);
@@ -925,10 +928,12 @@ async function init() {
     const btn = $("#go"); btn.disabled = true;
     try { await loadTrek(chosen); } finally { btn.disabled = false; }
     journeyId = chosen; buildJourney(INFO[chosen]); collectSteps(); onScroll();
+    history.replaceState(null, "", `?trek=${encodeURIComponent(chosen)}`);
     $("#journey-start").scrollIntoView({ behavior: "smooth", block: "center" });
   });
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-replay]")) { startReplay(); return; }
+    const sh = e.target.closest("[data-share]"); if (sh) { shareTrail(sh); return; }
     if (e.target.closest(".card-hide")) { setNotesHidden(true); return; }
     if (e.target.closest("#notes-show")) { setNotesHidden(false); return; }
     if (e.target.closest("#view-reset")) { wantYaw = wantTilt = 0; updateViewTools(); return; }
@@ -949,6 +954,21 @@ async function init() {
   addEventListener("orientationchange", () => setTimeout(onResize, 300));
   document.body.classList.add("ready");
   renderer.setAnimationLoop(frame);
+  if (linked && INFO[linked]) requestAnimationFrame(() => $("#journey-start").scrollIntoView({ block: "center" }));
+}
+
+// share the trail's own page, which carries a preview card for WhatsApp, Instagram, X and Reddit
+async function shareTrail(btn) {
+  const t = INFO[journeyId], url = new URL(`treks/${journeyId}/`, location.href).href;
+  try {
+    if (navigator.share) { await navigator.share({ title: `${t.name} trek`, text: `${t.name}: ${t.subtitle}. Walk it in 3D.`, url }); return; }
+    await navigator.clipboard.writeText(url);
+    btn.textContent = "Link copied";
+  } catch (err) {
+    if (err && err.name === "AbortError") return;   // closed the share sheet
+    location.href = url;   // no share sheet or clipboard: open the page to copy its address
+  }
+  setTimeout(() => { btn.textContent = "Share this trail"; }, 2200);
 }
 
 // replay: redraw the whole route from the start, at walking pace along the trail, seen from the end view

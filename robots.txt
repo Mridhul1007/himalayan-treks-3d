@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mridhul1007.github.io/himalayan-treks-3d/sitemap.xml
