@@ -94,6 +94,7 @@ def head(title, desc, url, image, extra="", R="../../"):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="{FONTS}" rel="stylesheet" />
   <link rel="stylesheet" href="{R}css/page.css" />
+  <script data-goatcounter="https://himalayanstoics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 {extra}</head>
 """
 
