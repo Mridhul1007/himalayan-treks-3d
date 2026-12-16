@@ -706,7 +706,7 @@ function buildJourney(t) {
     const summit = s.type === "summit";
     if (si > 0 || s.note) {
       html += `<section class="step tight pin" data-kind="segment" data-seg="${si}" style="--c:${t.accent}">${card(`
-        <p class="kicker">${summit ? "Beyond the trek" : "Next stage"}</p>
+        <p class="kicker">${si === 0 ? "The route" : summit ? "Beyond the trek" : "Next stage"}</p>
         <h3>${esc(s.name)}</h3>
         ${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}`, summit ? "summit-card" : "")}</section>`;
     }

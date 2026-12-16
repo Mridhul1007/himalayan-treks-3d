@@ -25,7 +25,7 @@ It also writes `sitemap.xml` and `robots.txt`.
 
 ## Treks
 
-50 trails, grouped by region.
+52 trails, grouped by region.
 
 **India**
 - Uttarakhand: Kedarkantha, Roopkund, Valley of Flowers and Hemkund Sahib, Har Ki Dun, Brahmatal, Kuari Pass, Kedarnath, Tungnath and Chandrashila, Gaumukh and Tapovan, Pindari Glacier, Dayara Bugyal
@@ -37,8 +37,8 @@ It also writes `sitemap.xml` and `robots.txt`.
 - Sahyadri (Maharashtra): Kalsubai, Harishchandragad
 
 **Nepal**
-- Annapurna region: Annapurna Base Camp, Annapurna Circuit, Ghorepani Poon Hill, Mardi Himal
-- Everest region: Everest Base Camp, Gokyo Lakes
+- Annapurna region: Annapurna Base Camp, Annapurna I Summit, Annapurna Circuit, Ghorepani Poon Hill, Mardi Himal
+- Everest region: Everest Base Camp, Everest Summit, Gokyo Lakes
 - Mustang and Dolpo: Shey Phoksundo and Upper Dolpo, Upper Mustang
 - Langtang and Manaslu: Langtang Valley, Manaslu Circuit
 
@@ -74,7 +74,7 @@ One-time setup: in the repo go to **Settings → Pages** and set **Source** to *
 - `index.html`, `css/style.css`, `js/main.js`: the page. three.js (vendored in `vendor/three`, MIT) renders one terrain model per trek on a fixed `<canvas>`. Each story card is a camera keyframe; scroll position interpolates between them.
 - `data/treks.json`: all the content. Trek stats, intros, and waypoints (name, lat/lon, altitude, description). Edit this to add or change treks.
 - `data/terrain/*.bin`: baked heightmaps (uint16 metres, row-major, north to south), described by `data/terrain/manifest.json`.
-- `data/trek/<id>.json`: the trail polylines traced over the terrain and the map detail snapped to it, fetched only when that trek is shown (so 50 treks don't slow the first load).
+- `data/trek/<id>.json`: the trail polylines traced over the terrain and the map detail snapped to it, fetched only when that trek is shown (so 52 treks don't slow the first load).
 - `data/tex/<id>_color.jpg` and `_normal.jpg`: the surface texture (vegetation by altitude, snow, rock, glaciers, rivers from a flow-accumulation model, lakes) and a high-resolution normal map, baked from a 2048 px DEM.
 - `data/osm/<id>.json`: real map detail around each trek from [OpenStreetMap](https://www.openstreetmap.org/copyright): villages and hamlets, passes, viewpoints, camps, peaks, lake and glacier outlines, terraced fields and every mapped footpath, plus a short hand-curated list of gompas, temples and landmarks. `tools/fetch_osm.py` writes it; `tools/build_routes.py` snaps it to the terrain. Villages are drawn as house clusters, forests as instanced trees below the treeline, other footpaths as faint dashed lines; lakes, glaciers, fields and paths are also painted into the surface texture. Main routes follow the mapped OSM footpaths wherever they exist.
 

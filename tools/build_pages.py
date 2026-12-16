@@ -197,7 +197,7 @@ def slug(s):
 
 def index_page(treks, by_area):
     url = f"{SITE}treks/"
-    title = f"50 treks of India, Nepal and beyond, in 3D · {BRAND}"
+    title = f"{len(treks)} treks of India, Nepal and beyond, in 3D · {BRAND}"
     desc = "Kedarkantha, Hampta Pass, Kashmir Great Lakes, Everest Base Camp, Annapurna and 45 more treks: routes, altitudes, seasons and a 3D fly-through of each."
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Trails",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}treks/{t['id']}/", "name": t["name"]} for i, t in enumerate(treks)]}

@@ -13,6 +13,20 @@
   "minAlt": 340,
   "maxAlt": 7950
  },
+ "annapurna-summit": {
+  "id": "annapurna-summit",
+  "w": 356,
+  "h": 512,
+  "north": 28.695220222483492,
+  "south": 28.550879777516506,
+  "west": 83.75783110767287,
+  "east": 83.87146889232713,
+  "widthKm": 11.104,
+  "heightKm": 15.96,
+  "zoom": 13,
+  "minAlt": 2901,
+  "maxAlt": 7965
+ },
  "everest": {
   "id": "everest",
   "w": 357,
@@ -26,6 +40,20 @@
   "zoom": 12,
   "minAlt": 1782,
   "maxAlt": 8745
+ },
+ "everest-summit": {
+  "id": "everest-summit",
+  "w": 512,
+  "h": 386,
+  "north": 28.047820222483494,
+  "south": 27.928079777516505,
+  "west": 86.80193567012736,
+  "east": 86.98036432987264,
+  "widthKm": 17.54,
+  "heightKm": 13.24,
+  "zoom": 13,
+  "minAlt": 4692,
+  "maxAlt": 8748
  },
  "dolpo": {
   "id": "dolpo",
