@@ -3,15 +3,15 @@
   {
    "id": "annapurna",
    "name": "Annapurna Base Camp",
-   "subtitle": "Into the Sanctuary, and on to Annapurna I",
+   "subtitle": "Into the Annapurna Sanctuary",
    "region": "Gandaki, Nepal",
    "country": "Nepal",
    "accent": "#e8a35c",
    "stats": {
-    "duration": "7 to 11 days (trek)",
-    "maxAlt": "4,130 m (ABC) / 8,091 m (summit)",
+    "duration": "7 to 11 days",
+    "maxAlt": "4,130 m (Annapurna Base Camp)",
     "distance": "about 110 km round trip from Nayapul",
-    "difficulty": "Moderate (trek) / Extreme (summit)",
+    "difficulty": "Moderate",
     "season": "Mar to May, Oct to Nov"
    },
    "intro": "A trail that climbs from terraced Gurung villages through rhododendron and bamboo forest into the Modi Khola gorge, then opens into the Annapurna Sanctuary: a high glacial amphitheatre ringed by ten peaks over 7,000 m. Annapurna I, the first 8,000er ever climbed (1950), towers over the basin.",
@@ -93,10 +93,39 @@
        "text": "The heart of the Sanctuary. At sunrise the 3,000 m south face of Annapurna I glows gold, with Annapurna South, Hiunchuli, Gangapurna and Machhapuchhre forming a full circle of ice."
       }
      ]
-    },
+    }
+   ],
+   "area": "Annapurna region"
+  },
+  {
+   "id": "annapurna-summit",
+   "name": "Annapurna I Summit",
+   "subtitle": "The north face route of the first 8,000er ever climbed",
+   "region": "Gandaki, Nepal",
+   "country": "Nepal",
+   "area": "Annapurna region",
+   "accent": "#ef7f5f",
+   "stats": {
+    "duration": "about 6 to 8 weeks (expedition)",
+    "maxAlt": "8,091 m (Annapurna I)",
+    "distance": "about 8 km each way from North Base Camp",
+    "difficulty": "Extreme (8,000 m expedition)",
+    "season": "Apr to May"
+   },
+   "intro": "Annapurna I was the first 8,000 m peak ever climbed, by Maurice Herzog and Louis Lachenal in 1950, and it remains the deadliest. Expeditions work up the north face from a base camp above the Miristi Khola, under ice cliffs that can release at any hour, fixing ropes camp by camp toward the summit ridge.",
+   "lesson": [
+    "Weather and footsteps",
+    "Annapurna has turned back far more expeditions than it has let through. The mountain decides when the face is safe; the climber decides whether to wait, and when to turn around."
+   ],
+   "biome": {
+    "snow": 4900,
+    "arid": 0.05,
+    "sun": 200
+   },
+   "segments": [
     {
-     "name": "Summit: Annapurna I (8,091 m)",
-     "type": "summit",
+     "name": "North face route",
+     "type": "trek",
      "note": "Expeditions climb from the North Base Camp above the Miristi Khola, the route of Herzog and Lachenal in 1950. It has the highest fatality rate of any 8,000 m peak. The camp positions shown are approximate.",
      "points": [
       {
@@ -144,20 +173,27 @@
      ]
     }
    ],
-   "area": "Annapurna region"
+   "peaks": [
+    [
+     "Annapurna I",
+     28.5961,
+     83.8203,
+     8091
+    ]
+   ]
   },
   {
    "id": "everest",
    "name": "Everest Base Camp",
-   "subtitle": "Through the Khumbu to the roof of the world",
+   "subtitle": "Through the Khumbu to the foot of Everest",
    "region": "Solukhumbu, Nepal",
    "country": "Nepal",
    "accent": "#7fb2e5",
    "stats": {
-    "duration": "12 to 14 days (trek) / about 2 months (expedition)",
-    "maxAlt": "5,644 m (Kala Patthar) / 8,849 m (summit)",
+    "duration": "12 to 14 days",
+    "maxAlt": "5,644 m (Kala Patthar)",
     "distance": "about 130 km round trip from Lukla",
-    "difficulty": "Moderate to hard (trek) / Extreme (summit)",
+    "difficulty": "Moderate to hard",
     "season": "Mar to May, Oct to Dec"
    },
    "intro": "From the tiny mountain airstrip at Lukla, the trail follows the Dudh Koshi into Sherpa country: prayer-flag bridges, monasteries and stone villages under some of the highest peaks on Earth, ending on the moraine of the Khumbu Glacier at the foot of Everest.",
@@ -259,17 +295,78 @@
        "text": "'Black rock', a dark hill above Gorak Shep. The classic sunrise viewpoint for Everest, Nuptse and Changtse, and the highest point of the trek."
       }
      ]
-    },
+    }
+   ],
+   "area": "Everest region",
+   "lesson": [
+    "Choose the cold morning",
+    "The climb up Kala Patthar starts in the dark at minus fifteen, on thin air, after a short night at Gorak Shep. The sunrise on Everest only goes to those who get up for it."
+   ]
+  },
+  {
+   "id": "everest-summit",
+   "name": "Everest Summit",
+   "subtitle": "Through the Icefall and up the South Col to the top of the world",
+   "region": "Solukhumbu, Nepal",
+   "country": "Nepal",
+   "area": "Everest region",
+   "accent": "#ef7a6c",
+   "stats": {
+    "duration": "about 2 months (expedition)",
+    "maxAlt": "8,849 m (Everest)",
+    "distance": "about 13 km each way from Base Camp",
+    "difficulty": "Extreme (8,000 m expedition)",
+    "season": "Apr to May"
+   },
+   "intro": "The South Col route that Tenzing Norgay and Edmund Hillary opened in 1953. From the tents on the Khumbu Glacier it climbs through the Khumbu Icefall into the Western Cwm, up the blue ice of the Lhotse Face to the South Col, and along the southeast ridge to the highest point on Earth.",
+   "lesson": [
+    "The rope team",
+    "No one reaches the top of Everest alone. Sherpa guides, cooks, Icefall Doctors and climbing partners carry each other up, one rope length at a time."
+   ],
+   "biome": {
+    "snow": 5300,
+    "arid": 0.15,
+    "sun": 200
+   },
+   "peaks": [
+    [
+     "Everest",
+     27.9881,
+     86.925,
+     8849
+    ],
+    [
+     "Lhotse",
+     27.9617,
+     86.9333,
+     8516
+    ],
+    [
+     "Nuptse",
+     27.9672,
+     86.8867,
+     7861
+    ],
+    [
+     "Pumori",
+     28.015,
+     86.8286,
+     7161
+    ]
+   ],
+   "segments": [
     {
-     "name": "Summit: Everest (8,849 m)",
-     "type": "summit",
-     "note": "The South Col route, first climbed by Tenzing Norgay and Edmund Hillary on 29 May 1953. Camp positions are approximate.",
+     "name": "South Col route",
+     "type": "trek",
+     "note": "Camp positions are approximate. Climbers make the round trip between Base Camp and the upper camps several times to acclimatise before the summit push.",
      "points": [
       {
        "name": "Everest Base Camp",
        "lat": 28.0026,
        "lon": 86.8528,
-       "alt": 5364
+       "alt": 5364,
+       "landmark": true,
+       "text": "Home for about two months in spring. Climbers acclimatise with rotations up to Camps 2 and 3, sleeping a little higher each time, before waiting for the weather window for the summit push."
       },
       {
        "name": "Khumbu Icefall",
@@ -329,8 +426,7 @@
       }
      ]
     }
-   ],
-   "area": "Everest region"
+   ]
   },
   {
    "id": "dolpo",
@@ -2684,6 +2780,129 @@
        "alt": 3660,
        "landmark": true,
        "text": "The viewpoint above the Pindari glacier's snout, at the head of the valley."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "darma",
+   "name": "Darma Valley",
+   "subtitle": "Up the Dhauliganga to the foot of Panchachuli",
+   "region": "Pithoragarh, Uttarakhand",
+   "country": "India",
+   "area": "Uttarakhand",
+   "accent": "#a8c97f",
+   "stats": {
+    "duration": "7 to 9 days",
+    "maxAlt": "about 4,200 m (Panchachuli glacier)",
+    "distance": "about 35 km each way from Sobla",
+    "difficulty": "Moderate",
+    "season": "May to Jun, Sep to Oct"
+   },
+   "intro": "A remote valley in eastern Kumaon, close to the Tibet and Nepal borders, home to the Rung people. The trail follows the Dhauliganga north through stone villages that fill up in summer and empty before the snow, then turns west at Dugtu toward the five summits of Panchachuli.",
+   "lesson": [
+    "Carry only what matters",
+    "Darma's families still move up the valley each summer and back down to Dharchula for the winter. A household that moves twice a year learns quickly what it can do without."
+   ],
+   "biome": {
+    "snow": 4800,
+    "arid": 0.1,
+    "sun": 205,
+    "tree": 3700
+   },
+   "peaks": [
+    [
+     "Panchachuli II",
+     30.2139,
+     80.4259,
+     6903
+    ],
+    [
+     "Panchachuli V",
+     30.1875,
+     80.4697,
+     6437
+    ],
+    [
+     "Panchachuli IV",
+     30.1949,
+     80.4545,
+     6334
+    ],
+    [
+     "Panchachuli III",
+     30.2026,
+     80.4416,
+     6312
+    ],
+    [
+     "Nagling",
+     30.1452,
+     80.4776,
+     6041
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Sobla to Panchachuli glacier",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Sobla",
+       "lat": 30.045,
+       "lon": 80.585,
+       "alt": 1670,
+       "landmark": true,
+       "text": "The gateway to the valley, where the road from Dharchula turns up the Dhauliganga. Darma is inside the Inner Line, so trekkers carry a permit from Dharchula."
+      },
+      {
+       "name": "Dar",
+       "lat": 30.0692,
+       "lon": 80.6029,
+       "alt": 2134,
+       "landmark": true,
+       "text": "The first village of Darma, on a shelf above the river, with terraced fields and slate-roofed houses."
+      },
+      {
+       "name": "Sela",
+       "lat": 30.1473,
+       "lon": 80.6057,
+       "alt": 2440,
+       "landmark": true,
+       "text": "A small village above a narrow stretch of the gorge, where the trail climbs high on the slope to get around the cliffs."
+      },
+      {
+       "name": "Baling",
+       "lat": 30.2092,
+       "lon": 80.548,
+       "alt": 2740,
+       "landmark": true,
+       "text": "The valley opens out here into wide fields of buckwheat and potato, with the first views of the Panchachuli peaks to the west."
+      },
+      {
+       "name": "Dugtu",
+       "lat": 30.2445,
+       "lon": 80.5365,
+       "alt": 3210,
+       "landmark": true,
+       "text": "Dugtu and Dantu, facing each other across the river, are the highest villages on the route. Their carved wooden doors and windows are a Rung tradition."
+      },
+      {
+       "name": "Panchachuli Base Camp",
+       "lat": 30.225,
+       "lon": 80.49,
+       "alt": 3800,
+       "landmark": true,
+       "text": "A meadow at the snout of the Meola glacier, with Panchachuli II (6,904 m), the highest of the five peaks, straight ahead."
+      },
+      {
+       "name": "Panchachuli glacier",
+       "lat": 30.218,
+       "lon": 80.473,
+       "alt": 4200,
+       "landmark": true,
+       "text": "The viewpoint on the moraine beneath the five peaks. Local legend says the Pandavas cooked their last meal here, on five hearths, before their final journey."
       }
      ]
     }
