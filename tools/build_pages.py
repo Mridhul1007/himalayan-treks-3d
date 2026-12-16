@@ -27,6 +27,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = os.environ.get("SITE_URL", "https://mridhul1007.github.io/himalayan-treks-3d/").rstrip("/") + "/"
 BRAND = "Social Himalayan Stoics"
+TAGLINE = "Unshaken, together"
+# the six pillars and the one-word value each stands for
+VALUES = {"Weather and footsteps": "Steadiness", "Slowly, slowly": "Patience", "Carry only what matters": "Simplicity",
+          "The rope team": "Togetherness", "Prayer flags fade": "Clarity", "Choose the cold morning": "Courage"}
+MARK = '<svg class="mark" viewBox="0 0 32 24" aria-hidden="true"><circle cx="22.5" cy="6" r="3.2" class="mark-sun"/><path d="M1 22 11.5 5.5l5.2 8.2 3.3-4.7L31 22Z" class="mark-hill"/><path d="m11.5 5.5-3 4.7 1.8-.6 1.2 1.4 1.4-1.6 1.6.9Z" class="mark-snow"/></svg>'
 GROUPS = ["India", "Nepal", "Around the world"]
 FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap"
 
@@ -76,7 +81,7 @@ def head(title, desc, url, image, extra="", R="../../"):
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0a1220" />
+  <meta name="theme-color" content="#3a7fd0" />
   <title>{e(title)}</title>
   <meta name="description" content="{e(desc)}" />
   <link rel="canonical" href="{e(url)}" />
@@ -99,12 +104,15 @@ def head(title, desc, url, image, extra="", R="../../"):
 
 
 def topbar(R):
-    return f"""<header class="bar"><a class="brand" href="{R}">{BRAND}</a><nav><a href="{R}treks/">All trails</a><a href="{R}#idea">Philosophy</a></nav></header>"""
+    return f"""<header class="bar"><a class="brand" href="{R}">{MARK}<span class="brand-text"><span class="brand-name">{BRAND}</span><span class="brand-tag">{TAGLINE}</span></span></a><nav><a href="{R}treks/">All trails</a><a href="{R}#idea">Philosophy</a></nav></header>"""
 
 
 def footer(R):
     return f"""<footer class="foot">
+  <p class="brand-big">{MARK}{BRAND}</p>
+  <p class="brand-tag">{TAGLINE}</p>
   <p class="sign">The mountain doesn't hurry.</p>
+  <ul class="values" aria-label="Our values">{"".join(f"<li>{v}</li>" for v in VALUES.values())}</ul>
   <p><a href="{R}">{BRAND}</a> · <a href="{R}treks/">All trails</a></p>
   <p class="fine">Routes, camps and altitudes are approximate and not for navigation. Terrain from the AWS Terrain Tiles open dataset; map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
 </footer>"""
@@ -118,7 +126,7 @@ def trek_page(t, L, by_area, has_img):
     desc = describe(t)
     walk = f"../../?trek={t['id']}"
     ss = stops(t)
-    les = L.get(t["id"])
+    les = t.get("lesson") or L.get(t["id"])
     ld = {
         "@context": "https://schema.org",
         "@type": "TouristTrip",
@@ -169,7 +177,7 @@ def trek_page(t, L, by_area, has_img):
     <div><dt>Distance</dt><dd>{e(st['distance'])}</dd></div>
     <div><dt>Best season</dt><dd>{e(st['season'])}</dd></div>
   </dl>
-  {f'<aside class="lesson"><span>What this trail teaches</span><strong>{e(les[0])}</strong><p>{e(les[1])}</p></aside>' if les else ''}
+  {f'<aside class="lesson"><span>What this trail teaches{f" · <b>{VALUES[les[0]]}</b>" if les[0] in VALUES else ""}</span><strong>{e(les[0])}</strong><p>{e(les[1])}</p></aside>' if les else ''}
   <h2>The route, stop by stop</h2>
   <ol class="stops">{stop_html}</ol>
   {seg_notes}

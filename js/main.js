@@ -68,7 +68,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x8193ad, 30, 120);
+scene.fog = new THREE.Fog(0xa9c8e8, 30, 120);
 const camera = new THREE.PerspectiveCamera(42, VW / VH, 0.05, 400);
 
 const hemi = new THREE.HemisphereLight(0xc4d8ff, 0x4a3f30, 1.35);
@@ -637,6 +637,10 @@ const LESSON = {
   kgl: ["The rope team", "Seven lakes, four passes and long days in shared tents. Most people who walk this trail remember the company as much as the views."],
 };
 
+// each pillar stands for one of the brand's six values
+const VALUE = { "Weather and footsteps": "Steadiness", "Slowly, slowly": "Patience", "Carry only what matters": "Simplicity",
+  "The rope team": "Togetherness", "Prayer flags fade": "Clarity", "Choose the cold morning": "Courage" };
+
 const $$ = (s) => [...document.querySelectorAll(s)];
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function card(html, cls = "") { return `<div class="card ${cls}">${html}</div>`; }
@@ -697,7 +701,7 @@ function buildJourney(t) {
       <div><dt>Distance</dt><dd>${esc(st.distance)}</dd></div>
       <div><dt>Best season</dt><dd>${esc(st.season)}</dd></div>
     </dl>
-    ${lt ? `<div class="lesson"><span>What this trail teaches</span><strong>${esc(lt)}</strong><p>${esc(lx)}</p></div>` : ""}`)}</section>`;
+    ${lt ? `<div class="lesson"><span>What this trail teaches${VALUE[lt] ? ` · <b>${VALUE[lt]}</b>` : ""}</span><strong>${esc(lt)}</strong><p>${esc(lx)}</p></div>` : ""}`)}</section>`;
   t.segments.forEach((s, si) => {
     const summit = s.type === "summit";
     if (si > 0 || s.note) {
@@ -1155,7 +1159,6 @@ function onScroll() {
   $("#topbar").classList.toggle("solid", scrollY > innerHeight * 0.6);
   $$("#topbar nav a").forEach((n) => n.classList.toggle("active",
     (n.dataset.s === "idea" && ["idea", "pillars"].includes(hudStep.kind)) || (n.dataset.s === "world" && ["globe", "picker"].includes(hudStep.kind)) || (n.dataset.s === "journey" && inJourney)));
-  document.documentElement.style.setProperty("--accent", INFO[inJourney || hudStep.kind === "picker" ? (inJourney ? journeyId : preview) : BRAND].accent);
 }
 
 function applyViewOffset() {
