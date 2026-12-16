@@ -686,6 +686,38 @@ function routeMap(t, T, stops) {
   return `<svg class="route-map" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of the whole ${esc(t.name)} route, from ${esc(stops[0].name)} to ${esc(stops.at(-1).name)}">${g}</svg>`;
 }
 
+// a trail's gear bag: the shared kits stack up to its level (day < lodge < camp < high), each
+// adding items and dropping the ones it replaces; the expedition kit stands alone
+function gearBag(P, kit) {
+  const levels = kit in P.kits && P.order.includes(kit) ? P.order.slice(0, P.order.indexOf(kit) + 1) : [kit];
+  const groups = {};
+  levels.forEach((k) => {
+    const K = P.kits[k];
+    (K.drop || []).forEach((d) => Object.values(groups).forEach((g) => { const i = g.indexOf(d); if (i >= 0) g.splice(i, 1); }));
+    Object.entries(K.groups).forEach(([g, items]) => { (groups[g] ||= []).push(...items); });
+  });
+  return { ...P.kits[kit], groups };
+}
+
+function planCard(t) {
+  const p = PLAN && PLAN.treks[t.id];
+  if (!p) return "";
+  const bag = gearBag(PLAN, p.kit);
+  const list = (name, items, cls = "") => `<div class="${cls}"><h4>${esc(name)}</h4><ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`;
+  return `<section class="step" data-kind="overview" style="--c:${t.accent}">${card(`
+    <p class="kicker">Before you go</p>
+    <h3>Plan the trip</h3>
+    <dl class="plan">
+      <div><dt>Getting there</dt><dd>${esc(p.reach)}</dd></div>
+      <div><dt>Permits</dt><dd>${esc(p.permits)}</dd></div>
+      <div><dt>Gear bag</dt><dd>${esc(bag.label)} kit · ${esc(bag.pack)} · ${esc(bag.weight)}</dd></div>
+    </dl>
+    <details class="gear"><summary>See the packing list</summary><div class="gear-grid">
+      ${p.add.length ? list("For this trail", p.add, "extra") : ""}${Object.entries(bag.groups).map(([g, items]) => list(g, items)).join("")}
+    </div></details>
+    <p class="plan-note">${esc(PLAN.note)}</p>`, "plan-card")}</section>`;
+}
+
 function buildJourney(t) {
   const st = t.stats;
   const [lt, lx] = t.lesson || LESSON[t.id] || ["", ""];
@@ -702,6 +734,7 @@ function buildJourney(t) {
       <div><dt>Best season</dt><dd>${esc(st.season)}</dd></div>
     </dl>
     ${lt ? `<div class="lesson"><span>What this trail teaches${VALUE[lt] ? ` · <b>${VALUE[lt]}</b>` : ""}</span><strong>${esc(lt)}</strong><p>${esc(lx)}</p></div>` : ""}`)}</section>`;
+  html += planCard(t);
   t.segments.forEach((s, si) => {
     const summit = s.type === "summit";
     if (si > 0 || s.note) {
@@ -797,7 +830,7 @@ function drawProfile(trek) {
 /* ------------------------------------------------------------------ state */
 const treks = {};              // built Trek objects, by id (loaded on demand)
 const loading = {};            // id -> Promise<Trek>
-let DATA = null, INFO = {}, MANIFEST = null, GLOBE = null;
+let DATA = null, INFO = {}, MANIFEST = null, GLOBE = null, PLAN = null;
 const BRAND = "everest";      // trek behind the brand sections
 let chosen = "annapurna";     // trek picked in the picker (its journey is built only once "Begin the trail" is clicked)
 let preview = chosen;         // trek shown as a silhouette behind the picker
@@ -905,8 +938,8 @@ function track(name) {
 }
 
 async function init() {
-  const [data, manifest] = await Promise.all([loadJSON("data/treks.json"), loadJSON("data/terrain/manifest.json")]);
-  DATA = data; MANIFEST = manifest;
+  const [data, manifest, plan] = await Promise.all([loadJSON("data/treks.json"), loadJSON("data/terrain/manifest.json"), loadJSON("data/plan.json").catch(() => null)]);
+  DATA = data; MANIFEST = manifest; PLAN = plan;
   data.treks.forEach((t) => { INFO[t.id] = t; });
   // a shared link (?trek=<id>, as the trail pages use) opens straight on that trail's journey
   const linked = new URLSearchParams(location.search).get("trek");

@@ -1,0 +1,563 @@
+{
+ "note": "Permit rules and fees change often. Confirm with the issuing office or your operator before you travel. Last checked December 2026.",
+ "order": [
+  "day",
+  "lodge",
+  "camp",
+  "high"
+ ],
+ "kits": {
+  "day": {
+   "label": "Day hike",
+   "pack": "20–30 L daypack",
+   "weight": "about 4 kg",
+   "groups": {
+    "Wear": [
+     "Trail shoes with good grip",
+     "Quick-dry T-shirt and trek pants",
+     "Cap and sunglasses"
+    ],
+    "Carry": [
+     "2 L of water",
+     "Snacks and ORS sachets",
+     "Rain jacket or poncho",
+     "Headlamp",
+     "Rain cover for the pack"
+    ],
+    "Health": [
+     "Sunscreen and lip balm",
+     "Small first-aid kit and personal medicines",
+     "ID, some cash, phone in a dry bag"
+    ]
+   }
+  },
+  "lodge": {
+   "label": "Teahouse, hut or homestay",
+   "pack": "40–50 L backpack (30 L if a porter carries the rest)",
+   "weight": "about 8–10 kg",
+   "drop": [
+    "Trail shoes with good grip"
+   ],
+   "groups": {
+    "Wear": [
+     "Waterproof ankle boots, broken in",
+     "Thermal top and bottoms",
+     "Fleece mid-layer",
+     "Insulated or down jacket",
+     "Wool socks, 3 pairs",
+     "Beanie and gloves",
+     "Camp sandals"
+    ],
+    "Carry": [
+     "Trekking poles",
+     "Water filter or purification tablets",
+     "Power bank",
+     "Quick-dry towel and toiletries"
+    ],
+    "Sleep": [
+     "Sleeping bag liner"
+    ]
+   }
+  },
+  "camp": {
+   "label": "Camping",
+   "pack": "50–60 L backpack, or a daypack if a mule carries your bag",
+   "weight": "about 10–12 kg",
+   "groups": {
+    "Carry": [
+     "Dry bags for clothes",
+     "Spare batteries",
+     "Bag to carry your rubbish out"
+    ],
+    "Sleep": [
+     "Sleeping bag to about −5 °C (often rentable)"
+    ],
+    "Health": [
+     "Hand sanitiser and wet wipes"
+    ]
+   }
+  },
+  "high": {
+   "label": "High pass, above about 5,000 m",
+   "pack": "50–60 L backpack",
+   "weight": "about 12–14 kg",
+   "drop": [
+    "Sleeping bag to about −5 °C (often rentable)",
+    "Insulated or down jacket"
+   ],
+   "groups": {
+    "Wear": [
+     "Down jacket rated to −15 °C",
+     "Waterproof shell pants",
+     "Insulated gloves with liners",
+     "Gaiters"
+    ],
+    "Carry": [
+     "Microspikes",
+     "Category 4 glacier glasses"
+    ],
+    "Sleep": [
+     "Sleeping bag to about −15 °C"
+    ],
+    "Health": [
+     "Altitude medicine, discussed with a doctor",
+     "Pulse oximeter"
+    ]
+   }
+  },
+  "expedition": {
+   "label": "8,000 m expedition",
+   "pack": "Outfitter's kit list: a 25–30 kg duffel plus a summit pack",
+   "weight": "about 8 kg on summit day",
+   "groups": {
+    "Wear": [
+     "8,000 m double boots",
+     "Down suit and expedition mitts",
+     "Layers for −30 °C, glacier glasses, balaclava"
+    ],
+    "Climb": [
+     "Crampons, harness, helmet and ice axe",
+     "Ascender, belay device, locking carabiners"
+    ],
+    "Sleep": [
+     "Sleeping bag to −40 °C, two sleeping mats"
+    ],
+    "Health": [
+     "Bottled oxygen, mask and regulator (via the outfitter)",
+     "Satellite messenger",
+     "Altitude and personal medicines"
+    ]
+   }
+  }
+ },
+ "treks": {
+  "annapurna": {
+   "reach": "Fly or take a bus to Pokhara (25 min by air, 6–7 h by road from Kathmandu). A jeep takes 2–3 h on to Nayapul, Kimche or Ghandruk.",
+   "permits": "Annapurna Conservation Area permit (Nepal Tourism Board, Kathmandu or Pokhara). Foreign trekkers must walk with a licensed guide, booked through a registered agency, who arranges the TIMS card.",
+   "kit": "lodge",
+   "add": [
+    "Microspikes from December to March (snow above Deurali)",
+    "Leech socks and salt in the monsoon"
+   ]
+  },
+  "annapurna-summit": {
+   "reach": "Fly to Pokhara, then a helicopter to Annapurna North Base Camp, or drive to Lete and walk in 5–6 days over the Thulo Bugin pass.",
+   "permits": "An Annapurna I climbing permit from Nepal's Department of Tourism, applied for through a registered expedition operator, plus the ACAP fee, a garbage deposit and a liaison officer.",
+   "kit": "expedition",
+   "add": []
+  },
+  "everest": {
+   "reach": "Fly Kathmandu to Lukla (35 min). In the busy spring and autumn months most flights leave from Ramechhap, a 4–5 h drive from Kathmandu. Or drive to Salleri and walk in 4–5 days.",
+   "permits": "Khumbu Pasang Lhamu municipality permit (bought in Lukla) and Sagarmatha National Park entry (paid at Monjo). A guide is strongly advised; the Khumbu enforces the national guide rule loosely.",
+   "kit": "high",
+   "add": [
+    "Nepali rupees in cash (few ATMs past Namche)",
+    "Buffer day for Lukla flight delays"
+   ]
+  },
+  "everest-summit": {
+   "reach": "Fly to Lukla and walk 8–10 days to Everest Base Camp, acclimatising on the way.",
+   "permits": "An Everest climbing permit, US$15,000 per climber in spring on the South Col route (since September 2025), through a registered operator, plus Sagarmatha National Park and Khumbu fees, a garbage deposit and a liaison officer.",
+   "kit": "expedition",
+   "add": []
+  },
+  "dolpo": {
+   "reach": "Fly Kathmandu to Nepalgunj, then an early flight to Juphal (weather-dependent: keep buffer days). Ringmo is 2–3 days' walk.",
+   "permits": "Shey Phoksundo National Park permit. Upper Dolpo also needs a Restricted Area Permit (US$500 for 10 days) through a registered agency, with a licensed guide.",
+   "kit": "high",
+   "add": [
+    "Buffer days for the Juphal flight",
+    "Full camping kit: no lodges beyond Phoksundo"
+   ]
+  },
+  "kedarkantha": {
+   "reach": "Train or fly to Dehradun, then 7–8 h by shared taxi or bus via Mussoorie and Purola to Sankri.",
+   "permits": "Govind Wildlife Sanctuary entry, paid at the Sankri forest office. Trek operators usually arrange it; carry photo ID.",
+   "kit": "camp",
+   "add": [
+    "Microspikes and gaiters for snow (December to March)",
+    "Sleeping bag to −10 °C in winter"
+   ]
+  },
+  "hampta": {
+   "reach": "Bus overnight from Delhi to Manali (12–14 h) or fly to Bhuntar. Jobra is a 1 h drive up the Rohtang road.",
+   "permits": "No special permit: the forest camping fee is arranged by Manali operators.",
+   "kit": "camp",
+   "add": [
+    "Strapped sandals for river crossings"
+   ]
+  },
+  "roopkund": {
+   "reach": "Train to Kathgodam, then 9–10 h by road via Gwaldam to Lohajung.",
+   "permits": "Forest Department permit (Badrinath Forest Division) arranged by a registered operator. Since a 2018 High Court order, camping on the high meadows is limited to approved sites.",
+   "kit": "high",
+   "add": [
+    "Ice axe or microspikes for Junargali"
+   ]
+  },
+  "vof": {
+   "reach": "Train or fly to Rishikesh or Dehradun, 9–10 h by road to Govindghat, a shared jeep to Pulna, then walk to Ghangaria.",
+   "permits": "Valley of Flowers National Park ticket at the Ghangaria forest checkpost (valid three days). Open June to October. Hemkund Sahib needs no permit.",
+   "kit": "lodge",
+   "add": [
+    "Good rain gear: monsoon is peak bloom",
+    "Leech socks and salt in the monsoon"
+   ]
+  },
+  "kgl": {
+   "reach": "Fly to Srinagar, then 2.5 h by taxi to Sonamarg and the Shitkadi trailhead.",
+   "permits": "Forest and tourism permits from Sonamarg, and ID checks at army posts along the route. Carry several photocopies of your ID.",
+   "kit": "camp",
+   "add": [
+    "Strapped sandals for river crossings",
+    "Several ID photocopies"
+   ]
+  },
+  "acircuit": {
+   "reach": "Bus or jeep from Kathmandu or Pokhara to Besisahar (6–7 h), then a jeep up the Marsyangdi to Chame. Leave from Jomsom by flight or bus to Pokhara.",
+   "permits": "Annapurna Conservation Area permit (Nepal Tourism Board, Kathmandu or Pokhara). Foreign trekkers must walk with a licensed guide, booked through a registered agency, who arranges the TIMS card.",
+   "kit": "high",
+   "add": [
+    "Start the Thorong La crossing by 5 am",
+    "Buff against wind and dust below Muktinath"
+   ]
+  },
+  "poonhill": {
+   "reach": "From Pokhara, 1.5 h by jeep to Nayapul (or on to Ulleri).",
+   "permits": "Annapurna Conservation Area permit (Nepal Tourism Board, Kathmandu or Pokhara). Foreign trekkers must walk with a licensed guide, booked through a registered agency, who arranges the TIMS card.",
+   "kit": "lodge",
+   "add": []
+  },
+  "mardi": {
+   "reach": "From Pokhara, 45 min by taxi to Kande.",
+   "permits": "Annapurna Conservation Area permit (Nepal Tourism Board, Kathmandu or Pokhara). Foreign trekkers must walk with a licensed guide, booked through a registered agency, who arranges the TIMS card.",
+   "kit": "lodge",
+   "add": [
+    "Microspikes from December to March"
+   ]
+  },
+  "langtang": {
+   "reach": "Bus or jeep from Kathmandu to Syabrubesi, 7–8 h on a rough road.",
+   "permits": "Langtang National Park entry (Kathmandu or the Dhunche checkpoint). Foreign trekkers must walk with a licensed guide.",
+   "kit": "lodge",
+   "add": [
+    "Microspikes for Tserko Ri outside summer"
+   ]
+  },
+  "manaslu": {
+   "reach": "Jeep from Kathmandu to Machha Khola or Jagat (8–10 h). Leave from Dharapani by jeep to Besisahar.",
+   "permits": "Manaslu Restricted Area Permit, plus the Manaslu and Annapurna conservation area permits, through a registered agency with a licensed guide. Since March 2026 one trekker with a guide is enough.",
+   "kit": "high",
+   "add": [
+    "Start the Larkya La crossing by 4 am"
+   ]
+  },
+  "gokyo": {
+   "reach": "Fly Kathmandu (or Ramechhap) to Lukla, then walk 2 days to Namche Bazaar.",
+   "permits": "Khumbu Pasang Lhamu municipality permit (bought in Lukla) and Sagarmatha National Park entry (paid at Monjo).",
+   "kit": "high",
+   "add": [
+    "Nepali rupees in cash (few ATMs past Namche)",
+    "Buffer day for Lukla flight delays"
+   ]
+  },
+  "mustang": {
+   "reach": "Fly Pokhara to Jomsom (20 min) or 7–8 h by jeep; Kagbeni is an hour north.",
+   "permits": "Upper Mustang Restricted Area Permit, US$50 a person a day since November 2025, plus the ACAP permit, through a registered agency with a licensed guide.",
+   "kit": "lodge",
+   "add": [
+    "Buff or scarf for wind and dust",
+    "Strong sun protection"
+   ]
+  },
+  "triund": {
+   "reach": "Train to Pathankot or fly to Kangra (Gaggal), then 1 h to McLeod Ganj; walk from Dharamkot or Galu temple.",
+   "permits": "A small forest entry fee on the trail. Camping at Triund is regulated and has been banned at times, so check locally. No permit for Indrahar Pass, but take a guide.",
+   "kit": "camp",
+   "add": [
+    "Microspikes for Indrahar Pass in spring"
+   ]
+  },
+  "bhrigu": {
+   "reach": "From Manali, 40 min by taxi up the Rohtang road to Gulaba.",
+   "permits": "Forest camping fee, arranged by Manali operators. Gulaba is at the Rohtang road checkpoint, so your taxi needs its permit.",
+   "kit": "camp",
+   "add": [
+    "Microspikes in May and early June"
+   ]
+  },
+  "beaskund": {
+   "reach": "From Manali, 30 min by taxi to Solang Nala.",
+   "permits": "No permit: just the forest camping fee, arranged by operators.",
+   "kit": "camp",
+   "add": []
+  },
+  "kheerganga": {
+   "reach": "Bus to Bhuntar, then a local bus up the Parvati valley via Kasol to Barshaini (2–3 h).",
+   "permits": "None. Camping on the meadow has been restricted by court orders; stay in the guesthouses.",
+   "kit": "lodge",
+   "add": [
+    "Swimwear for the hot spring pool"
+   ]
+  },
+  "prashar": {
+   "reach": "Bus from Delhi or Chandigarh to Mandi, then 1.5 h by taxi to Baggi.",
+   "permits": "None.",
+   "kit": "day",
+   "add": [
+    "Warm jacket: the lake ridge is cold even in summer"
+   ]
+  },
+  "chandratal": {
+   "reach": "From Manali, 4–5 h through the Atal Tunnel and along the Kunzum road to Batal (open roughly June to October).",
+   "permits": "None. Camps stand well back from the lake by rule.",
+   "kit": "camp",
+   "add": [
+    "Strong sun protection"
+   ]
+  },
+  "miyar": {
+   "reach": "From Manali, 4–5 h through the Atal Tunnel to Udaipur in Lahaul, then 2 h to the road end at Khanjar.",
+   "permits": "No permit. The valley is remote, so go with a local outfitter or guide.",
+   "kit": "camp",
+   "add": [
+    "Strapped sandals for river crossings"
+   ]
+  },
+  "harkidun": {
+   "reach": "Train or fly to Dehradun, then 7–8 h by road via Mussoorie and Purola to Sankri.",
+   "permits": "Govind National Park entry, paid at the Sankri forest office; operators usually arrange it.",
+   "kit": "camp",
+   "add": [
+    "Microspikes and gaiters for snow (December to March)"
+   ]
+  },
+  "brahmatal": {
+   "reach": "Train to Kathgodam, then 9–10 h by road via Gwaldam to Lohajung.",
+   "permits": "Forest Department permit, arranged by registered operators.",
+   "kit": "camp",
+   "add": [
+    "Microspikes and gaiters for snow (December to March)",
+    "Sleeping bag to −10 °C in winter"
+   ]
+  },
+  "kuari": {
+   "reach": "Train or fly to Rishikesh or Dehradun, 9–10 h by road to Joshimath, then 30 min to Dhak.",
+   "permits": "Forest permit (Nanda Devi Biosphere Reserve buffer), arranged by registered operators.",
+   "kit": "camp",
+   "add": [
+    "Microspikes and gaiters for snow (December to March)"
+   ]
+  },
+  "kedarnath": {
+   "reach": "Train or fly to Rishikesh or Dehradun, 7–9 h by road to Sonprayag, then a shared jeep to Gaurikund.",
+   "permits": "Char Dham Yatra registration is required (online at registrationandtouristcare.uk.gov.in or at counters). The temple is open May to November. Take a local guide for Vasuki Tal.",
+   "kit": "lodge",
+   "add": [
+    "Good rain gear: the weather turns fast"
+   ]
+  },
+  "tungnath": {
+   "reach": "Train or fly to Rishikesh or Dehradun, then 8 h by road via Rudraprayag and Ukhimath to Chopta.",
+   "permits": "None. The temple closes from November to April, but the trail stays open in snow.",
+   "kit": "day",
+   "add": [
+    "Down jacket, beanie and gloves for sunrise on Chandrashila",
+    "Microspikes in winter"
+   ]
+  },
+  "gaumukh": {
+   "reach": "Train or fly to Rishikesh or Dehradun, then about 10 h by road via Uttarkashi to Gangotri.",
+   "permits": "Gangotri National Park permit, capped at 150 people a day, online through the Uttarkashi district portal or at the Uttarkashi or Gangotri forest office. Tapovan needs a guide. Open April to November.",
+   "kit": "camp",
+   "add": [
+    "Category 4 sunglasses for the glacier"
+   ]
+  },
+  "pindari": {
+   "reach": "Train to Kathgodam, then 6–7 h by road via Bageshwar to Kharkiya or Loharkhet.",
+   "permits": "Register with the forest department at Loharkhet; KMVN or your operator can arrange it.",
+   "kit": "lodge",
+   "add": [
+    "Sleeping bag: rest houses are basic"
+   ]
+  },
+  "darma": {
+   "reach": "Train to Kathgodam or Tanakpur, about 10 h by road to Dharchula, then 3 h by jeep to Sobla or Dugtu.",
+   "permits": "An Inner Line Permit from the SDM office in Dharchula (ID and photos). Foreign nationals need a Protected Area Permit and may be refused.",
+   "kit": "camp",
+   "add": [
+    "Strapped sandals for river crossings"
+   ]
+  },
+  "dayara": {
+   "reach": "Train or fly to Dehradun, then 6–7 h by road via Uttarkashi to Raithal.",
+   "permits": "Forest permit at Raithal, arranged by operators.",
+   "kit": "camp",
+   "add": [
+    "Microspikes and gaiters for snow (December to March)"
+   ]
+  },
+  "tarsar": {
+   "reach": "Fly to Srinagar, then 3 h by taxi via Pahalgam to Aru.",
+   "permits": "Forest and wildlife permits from Pahalgam (Overa-Aru sanctuary), plus ID checks. Carry photocopies of your ID.",
+   "kit": "camp",
+   "add": [
+    "Strapped sandals for river crossings"
+   ]
+  },
+  "markha": {
+   "reach": "Fly to Leh and rest two days to acclimatise; Chilling is 2 h by road.",
+   "permits": "Hemis National Park fee at the park checkpost and the Ladakh environment fee. No Inner Line Permit is needed.",
+   "kit": "high",
+   "add": [
+    "Strong sun protection: the air is thin and dry",
+    "Strapped sandals for river crossings"
+   ]
+  },
+  "goechala": {
+   "reach": "Fly to Bagdogra or take a train to New Jalpaiguri, then 7–8 h by road to Yuksom.",
+   "permits": "Khangchendzonga National Park permit at Yuksom. Foreign nationals also need a Sikkim permit and a Protected Area Permit, through a registered agency.",
+   "kit": "camp",
+   "add": [
+    "Sleeping bag to −10 °C"
+   ]
+  },
+  "sandakphu": {
+   "reach": "Fly to Bagdogra or take a train to New Jalpaiguri, 3 h by road to Darjeeling, then 1 h to Manebhanjan.",
+   "permits": "Singalila National Park entry at Manebhanjan, where you also hire the local guide, who is mandatory. Foreign nationals carry a passport: the trail crosses into Nepal.",
+   "kit": "lodge",
+   "add": []
+  },
+  "dzukou": {
+   "reach": "Fly or take a train to Dimapur, 2–3 h by road to Kohima, then 45 min to Viswema.",
+   "permits": "Indians from outside Nagaland need an online Inner Line Permit; foreign nationals need a Protected Area Permit. A small entry fee at the trailhead.",
+   "kit": "lodge",
+   "add": [
+    "Sleeping bag: the rest house is a bare dormitory"
+   ]
+  },
+  "netravati": {
+   "reach": "Overnight bus from Bengaluru or Mangaluru to Kalasa, then a local jeep to Samse.",
+   "permits": "Book a slot on Karnataka's Aranya Vihaara portal; daily caps apply, and trails close in heavy monsoon.",
+   "kit": "day",
+   "add": [
+    "Leech socks and salt in the monsoon"
+   ]
+  },
+  "tadiandamol": {
+   "reach": "Bus to Madikeri in Coorg, then 1 h by road to Kakkabe.",
+   "permits": "Forest entry ticket; Karnataka now takes trek bookings on the Aranya Vihaara portal, so book there first.",
+   "kit": "day",
+   "add": [
+    "Leech socks and salt in the monsoon"
+   ]
+  },
+  "kudremukh": {
+   "reach": "Overnight bus from Bengaluru to Kalasa, then a jeep to Mullodi.",
+   "permits": "Book on the Aranya Vihaara portal. A forest guide is assigned at the checkpost.",
+   "kit": "day",
+   "add": [
+    "Leech socks and salt in the monsoon"
+   ]
+  },
+  "kumaraparvatha": {
+   "reach": "Train or overnight bus from Bengaluru to Kukke Subramanya (6–7 h).",
+   "permits": "Book on the Aranya Vihaara portal; the daily cap fills fast on weekends. Start early to be off the hill by dark.",
+   "kit": "day",
+   "add": [
+    "3 L of water: there is little on the trail",
+    "Leech socks and salt in the monsoon"
+   ]
+  },
+  "mullayanagiri": {
+   "reach": "Bus to Chikkamagaluru, then 30 min by road to Sarpadhari.",
+   "permits": "None for the walk. Vehicles on the summit road are regulated on busy days.",
+   "kit": "day",
+   "add": []
+  },
+  "chembra": {
+   "reach": "Bus or drive from Kozhikode or Mysuru to Meppadi in Wayanad, then 15 min to the trailhead.",
+   "permits": "Entry is with a forest guide, booked at the Meppadi forest office. The trek has been closed for long spells, so check it is open.",
+   "kit": "day",
+   "add": [
+    "Leech socks and salt in the monsoon"
+   ]
+  },
+  "meesapulimala": {
+   "reach": "Bus to Munnar, then a KFDC jeep to the base camp.",
+   "permits": "A KFDC entry pass, booked online and collected at the KFDC office in Munnar; 40 to 60 visitors a day.",
+   "kit": "lodge",
+   "add": [
+    "Leech socks and salt in the monsoon"
+   ]
+  },
+  "agasthyarkoodam": {
+   "reach": "Train or fly to Thiruvananthapuram, then 1.5 h by road to Bonacaud.",
+   "permits": "Kerala Forest Department online pass, about 70 a day, in a short season from mid-January to February. A medical fitness certificate and ID are required; guides go with every group.",
+   "kit": "lodge",
+   "add": [
+    "Sleeping bag and mat for the Athirumala shelter",
+    "Leech socks and salt in the monsoon"
+   ]
+  },
+  "kalsubai": {
+   "reach": "Train to Igatpuri or Kasara, then a bus or shared jeep to Bari.",
+   "permits": "A small sanctuary entry fee at Bari.",
+   "kit": "day",
+   "add": []
+  },
+  "harishchandragad": {
+   "reach": "Bus from Pune or Mumbai via Rajur to Pachnai or Khireshwar (5–6 h).",
+   "permits": "Kalsubai Harishchandragad Wildlife Sanctuary entry fee.",
+   "kit": "day",
+   "add": [
+    "Sleeping bag if you stay overnight in the caves"
+   ]
+  },
+  "druk": {
+   "reach": "Fly into Paro, or cross by road from India at Phuentsholing.",
+   "permits": "A Bhutan visa and the Sustainable Development Fee (US$100 a night; ₹1,200 a night for Indians), with a licensed Bhutanese operator and guide, who arrange the route permits.",
+   "kit": "camp",
+   "add": []
+  },
+  "tmb": {
+   "reach": "Fly to Geneva, then 1–1.5 h by shuttle or bus to Chamonix and Les Houches.",
+   "permits": "No permit. Book refuges months ahead for July and August, and carry a passport for France, Italy and Switzerland.",
+   "kit": "lodge",
+   "add": [
+    "Euros and Swiss francs in cash"
+   ]
+  },
+  "kilimanjaro": {
+   "reach": "Fly to Kilimanjaro International Airport, 1 h by road to Moshi; your operator drives you to Machame Gate.",
+   "permits": "Park fees (a US$70 a day conservation fee plus camping and rescue fees, with VAT) are paid through a licensed operator: independent climbing is not allowed.",
+   "kit": "high",
+   "add": [
+    "Summit night: −15 °C with wind"
+   ]
+  },
+  "inca": {
+   "reach": "Fly to Cusco and rest two days; your operator drives you via Ollantaytambo to Km 82.",
+   "permits": "Permits are capped at 500 people a day, staff included, and sold only through licensed operators, often months ahead. Bring the passport you booked with. Closed every February.",
+   "kit": "camp",
+   "add": []
+  },
+  "wtrek": {
+   "reach": "Fly to Punta Arenas or Puerto Natales, bus to the park, then the catamaran across Lago Pehoé.",
+   "permits": "Buy the park entry online before you go (no sales at the gate), and book every night's refugio or campsite in advance.",
+   "kit": "lodge",
+   "add": [
+    "Windproof shell: gusts can top 100 km/h"
+   ]
+  },
+  "fuji": {
+   "reach": "Bus from Shinjuku in Tokyo to the Fuji Subaru Line 5th Station (about 2.5 h).",
+   "permits": "¥4,000 per climber on every trail. Book the Yoshida Trail online (capped at 4,000 a day) and a mountain hut if you climb overnight. Season July to early September.",
+   "kit": "lodge",
+   "add": [
+    "Warm layers: the summit is near 0 °C at sunrise"
+   ]
+  }
+ }
+}
