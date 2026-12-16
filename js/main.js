@@ -701,7 +701,7 @@ function buildJourney(t) {
   t.segments.forEach((s, si) => {
     const summit = s.type === "summit";
     if (si > 0 || s.note) {
-      html += `<section class="step tight" data-kind="segment" data-seg="${si}" style="--c:${t.accent}">${card(`
+      html += `<section class="step tight pin" data-kind="segment" data-seg="${si}" style="--c:${t.accent}">${card(`
         <p class="kicker">${summit ? "Beyond the trek" : "Next stage"}</p>
         <h3>${esc(s.name)}</h3>
         ${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}`, summit ? "summit-card" : "")}</section>`;
@@ -711,7 +711,7 @@ function buildJourney(t) {
       if (!p.landmark) return;
       if (si > 0 && wi === 0 && t.segments[si - 1].points.at(-1).name === p.name) return;
       n++;
-      html += `<section class="step tight" data-kind="wp" data-seg="${si}" data-wp="${wi}" style="--c:${summit ? SUMMIT_COLOR : t.accent}">${card(`
+      html += `<section class="step tight pin" data-kind="wp" data-seg="${si}" data-wp="${wi}" style="--c:${summit ? SUMMIT_COLOR : t.accent}">${card(`
         <p class="kicker">${summit ? "Summit route · " : ""}Stop ${n}</p>
         <h3>${esc(p.name)}</h3>
         <p class="alt">${fmt(p.alt)} m <span>above sea level</span></p>
@@ -806,6 +806,7 @@ const want = { cam: new THREE.Vector3(), tgt: new THREE.Vector3() };
 let wantP = 0, curP = 0, fadeWant = 0, fadeCur = 1;
 let wantSil = 0, curSil = 0, wantRoute = 0, curRoute = 0;
 let wantLift = 0, curLift = 0, lastLift = NaN;
+let wantLiftX = 0, curLiftX = 0, lastLiftX = NaN;   // the same sideways: the scene moves right of the notes on a computer or a phone held sideways
 let notesHidden = false;      // the journey notes are put away, leaving the map and the route
 let wantYaw = 0, curYaw = 0;  // how far the user has turned the map around the current view (radians)
 let wantTilt = 0, curTilt = 0; // how far the user has tilted it: + lowers the camera toward the peaks, - looks down more steeply
@@ -815,6 +816,19 @@ const TILT_MIN = -0.25, TILT_MAX = 0.55, MIN_ELEV = 0.14;   // never below ~8 de
 // up above the sphere's card, down below the journey cards. (fraction of the screen height)
 const LIFT = { globe: 0.22, overview: -0.2, segment: -0.18, wp: -0.18, end: -0.15 };
 const portrait = () => VW <= 820 && VW / VH < 0.8;
+// where the scene should sit for a step, as [right, up] fractions of the screen. On a phone each stop's note
+// is pinned at the top (on the left, held sideways), so the scene is centred in the room the note leaves:
+// between the note and the altitude panel, or right of the note
+function liftOf(st) {
+  const c = st.el.classList.contains("pin") && phoneUI() && st.el.querySelector(".card");
+  if (c) {
+    const r = c.getBoundingClientRect();
+    if (sideways()) return [(r.right + VW) / 2 / VW - 0.5, 0];
+    const floor = Math.min(VH, $("#hud").getBoundingClientRect().top);
+    return [0, 0.5 - (r.bottom + floor) / 2 / VH];
+  }
+  return [!portrait() && VW > 820 ? 0.14 : 0, portrait() ? LIFT[st.kind] || 0 : 0];
+}
 
 // fetch a trek's heightmap, route and map detail, and build it (once)
 function loadTrek(id) {
@@ -947,7 +961,7 @@ async function init() {
   applyViewOffset(); camera.updateProjectionMatrix();
   activate(treks[BRAND]);
   onScroll();
-  camPos.copy(want.cam); camTgt.copy(want.tgt); curP = wantP; curSil = wantSil; curRoute = wantRoute; curLift = wantLift; fadeCur = 1;
+  camPos.copy(want.cam); camTgt.copy(want.tgt); curP = wantP; curSil = wantSil; curRoute = wantRoute; curLift = wantLift; curLiftX = wantLiftX; fadeCur = 1;
   initLookAround();
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onResize);
@@ -1000,6 +1014,7 @@ function progressAt(T, f) {
 
 /* ------------------------------------------- looking around on the journey */
 const phoneUI = () => matchMedia("(max-width: 820px), (max-height: 520px) and (orientation: landscape)").matches;
+const sideways = () => matchMedia("(max-height: 520px) and (orientation: landscape)").matches;
 let hintShown = false, hintTimer = 0, toolsInJourney = false;
 function setNotesHidden(h, dir = -1) {
   if (h === notesHidden) return;
@@ -1117,22 +1132,24 @@ function onScroll() {
   if (a.T === b.T) {
     want.cam.lerpVectors(a.cam, b.cam, t); want.tgt.lerpVectors(a.tgt, b.tgt, t);
     wantP = a.P + (b.P - a.P) * t; wantSil = a.sil + (b.sil - a.sil) * t; wantRoute = a.route + (b.route - a.route) * t;
-    wantLift = (LIFT[A.kind] || 0) + ((LIFT[B.kind] || 0) - (LIFT[A.kind] || 0)) * t;
+    const la = liftOf(A), lb = A === B ? la : liftOf(B);
+    wantLiftX = la[0] + (lb[0] - la[0]) * t; wantLift = la[1] + (lb[1] - la[1]) * t;
     fadeWant = 0; pending = a.T;
   } else {
     // crossing between treks: fade out, swap terrain, fade in
     const S = t < 0.5 ? a : b;
     want.cam.copy(S.cam); want.tgt.copy(S.tgt); wantP = S.P; wantSil = S.sil; wantRoute = S.route;
-    wantLift = LIFT[(t < 0.5 ? A : B).kind] || 0;
+    [wantLiftX, wantLift] = liftOf(t < 0.5 ? A : B);
     fadeWant = 1 - Math.abs(t - 0.5) * 2; pending = S.T;
   }
   const doc = document.documentElement;
   const inJ = ["overview", "segment", "wp", "end"].includes((t < 0.5 ? A : B).kind);
-  if (notesHidden && inJ) wantLift = 0;   // nothing covers the screen, so keep the scene centred
+  if (notesHidden && inJ) wantLift = wantLiftX = 0;   // nothing covers the screen, so keep the scene centred
   if (!inJ) wantYaw = wantTilt = 0;                 // leaving the journey straightens the view again
   updateViewTools(inJ);
   $("#progress-bar").style.width = `${(scrollY / (doc.scrollHeight - innerHeight)) * 100}%`;
   hudStep = t < 0.5 ? A : B;
+  steps.forEach((s) => s.el.classList.toggle("here", s === hudStep));   // on a phone only this step's note shows, pinned
   const inJourney = ["overview", "segment", "wp", "end"].includes(hudStep.kind);
   $("#hud").classList.toggle("hidden", !inJourney);
   $("#topbar").classList.toggle("solid", scrollY > innerHeight * 0.6);
@@ -1143,10 +1160,9 @@ function onScroll() {
 
 function applyViewOffset() {
   camera.fov = VW / VH < 0.8 ? 62 : 42;
-  if (VW > 820) camera.setViewOffset(VW, VH, -VW * 0.14, 0, VW, VH);
-  else if (portrait()) camera.setViewOffset(VW, VH, 0, curLift * VH, VW, VH);
+  if (curLift || curLiftX) camera.setViewOffset(VW, VH, -curLiftX * VW, curLift * VH, VW, VH);
   else camera.clearViewOffset();
-  lastLift = curLift;
+  lastLift = curLift; lastLiftX = curLiftX;
 }
 function onResize() {
   const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
@@ -1176,7 +1192,7 @@ function frame() {
 
   // when the screen is dark, swap terrain and snap the camera
   if (pending && pending !== current && fadeCur > 0.85) {
-    activate(pending); camPos.copy(want.cam); camTgt.copy(want.tgt); curP = wantP; curSil = wantSil; curRoute = wantRoute; curLift = wantLift;
+    activate(pending); camPos.copy(want.cam); camTgt.copy(want.tgt); curP = wantP; curSil = wantSil; curRoute = wantRoute; curLift = wantLift; curLiftX = wantLiftX;
   }
   const crossing = pending && pending !== current;
   fadeCur += ((crossing ? 1 : fadeWant) - fadeCur) * (crossing ? 1 - Math.exp(-dt * 10) : k);
@@ -1184,13 +1200,13 @@ function frame() {
 
   camPos.lerp(want.cam, k); camTgt.lerp(want.tgt, k);
   curP += (wantP - curP) * k; curSil += (wantSil - curSil) * k; curRoute += (wantRoute - curRoute) * k;
-  curLift += (wantLift - curLift) * k;
+  curLift += (wantLift - curLift) * k; curLiftX += (wantLiftX - curLiftX) * k;
   if (replayAt >= 0) {
     const e = (time - replayAt) / REPLAY_S;
     if (!hudStep || hudStep.kind !== "end" || current.info.id !== journeyId || e >= 1) stopReplay();
     else curP = progressAt(current, e < 0.05 ? 0 : (e - 0.05) / 0.95);   // a short beat on the empty map first
   }
-  if (portrait() && Math.abs(curLift - lastLift) > 1e-4) { applyViewOffset(); camera.updateProjectionMatrix(); }
+  if (Math.abs(curLift - lastLift) > 1e-4 || Math.abs(curLiftX - lastLiftX) > 1e-4) { applyViewOffset(); camera.updateProjectionMatrix(); }
   const sway = new THREE.Vector3(Math.sin(time * 0.15) * 0.35, Math.sin(time * 0.11) * 0.12, Math.cos(time * 0.13) * 0.35);
   const kt = 1 - Math.exp(-dt * 12);
   curYaw += (wantYaw - curYaw) * kt; curTilt += (wantTilt - curTilt) * kt;
