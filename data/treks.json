@@ -2786,6 +2786,129 @@
    ]
   },
   {
+   "id": "darma",
+   "name": "Darma Valley",
+   "subtitle": "Up the Dhauliganga to the foot of Panchachuli",
+   "region": "Pithoragarh, Uttarakhand",
+   "country": "India",
+   "area": "Uttarakhand",
+   "accent": "#a8c97f",
+   "stats": {
+    "duration": "7 to 9 days",
+    "maxAlt": "about 4,200 m (Panchachuli glacier)",
+    "distance": "about 35 km each way from Sobla",
+    "difficulty": "Moderate",
+    "season": "May to Jun, Sep to Oct"
+   },
+   "intro": "A remote valley in eastern Kumaon, close to the Tibet and Nepal borders, home to the Rung people. The trail follows the Dhauliganga north through stone villages that fill up in summer and empty before the snow, then turns west at Dugtu toward the five summits of Panchachuli.",
+   "lesson": [
+    "Carry only what matters",
+    "Darma's families still move up the valley each summer and back down to Dharchula for the winter. A household that moves twice a year learns quickly what it can do without."
+   ],
+   "biome": {
+    "snow": 4800,
+    "arid": 0.1,
+    "sun": 205,
+    "tree": 3700
+   },
+   "peaks": [
+    [
+     "Panchachuli II",
+     30.2139,
+     80.4259,
+     6903
+    ],
+    [
+     "Panchachuli V",
+     30.1875,
+     80.4697,
+     6437
+    ],
+    [
+     "Panchachuli IV",
+     30.1949,
+     80.4545,
+     6334
+    ],
+    [
+     "Panchachuli III",
+     30.2026,
+     80.4416,
+     6312
+    ],
+    [
+     "Nagling",
+     30.1452,
+     80.4776,
+     6041
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Sobla to Panchachuli glacier",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Sobla",
+       "lat": 30.045,
+       "lon": 80.585,
+       "alt": 1670,
+       "landmark": true,
+       "text": "The gateway to the valley, where the road from Dharchula turns up the Dhauliganga. Darma is inside the Inner Line, so trekkers carry a permit from Dharchula."
+      },
+      {
+       "name": "Dar",
+       "lat": 30.0692,
+       "lon": 80.6029,
+       "alt": 2134,
+       "landmark": true,
+       "text": "The first village of Darma, on a shelf above the river, with terraced fields and slate-roofed houses."
+      },
+      {
+       "name": "Sela",
+       "lat": 30.1473,
+       "lon": 80.6057,
+       "alt": 2440,
+       "landmark": true,
+       "text": "A small village above a narrow stretch of the gorge, where the trail climbs high on the slope to get around the cliffs."
+      },
+      {
+       "name": "Baling",
+       "lat": 30.2092,
+       "lon": 80.548,
+       "alt": 2740,
+       "landmark": true,
+       "text": "The valley opens out here into wide fields of buckwheat and potato, with the first views of the Panchachuli peaks to the west."
+      },
+      {
+       "name": "Dugtu",
+       "lat": 30.2445,
+       "lon": 80.5365,
+       "alt": 3210,
+       "landmark": true,
+       "text": "Dugtu and Dantu, facing each other across the river, are the highest villages on the route. Their carved wooden doors and windows are a Rung tradition."
+      },
+      {
+       "name": "Panchachuli Base Camp",
+       "lat": 30.225,
+       "lon": 80.49,
+       "alt": 3800,
+       "landmark": true,
+       "text": "A meadow at the snout of the Meola glacier, with Panchachuli II (6,904 m), the highest of the five peaks, straight ahead."
+      },
+      {
+       "name": "Panchachuli glacier",
+       "lat": 30.218,
+       "lon": 80.473,
+       "alt": 4200,
+       "landmark": true,
+       "text": "The viewpoint on the moraine beneath the five peaks. Local legend says the Pandavas cooked their last meal here, on five hearths, before their final journey."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "dayara",
    "name": "Dayara Bugyal",
    "subtitle": "One of India's highest meadows",
