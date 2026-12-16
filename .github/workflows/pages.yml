@@ -26,6 +26,9 @@ jobs:
         run: |
           mkdir _site
           cp -r index.html google98f4147d3093ec90.html favicon.svg robots.txt sitemap.xml css js data vendor treks assets _site/
+          # data/osm is raw OpenStreetMap input for tools/build_routes.py; the page never loads it
+          rm -r _site/data/osm
+          du -sh _site
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

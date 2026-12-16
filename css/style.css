@@ -284,6 +284,25 @@ a { color: inherit; }
 .dd li small { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
 .dd li.active { background: rgba(19,38,59,.06); }
 .dd li[aria-selected="true"] span { color: var(--accent-ink); }
+.pick-filters { display: grid; gap: 10px; margin: -8px 0 18px; }
+#pick-q {
+  width: 100%; min-height: 46px; padding: 0 16px; border-radius: 12px; font: 400 16px var(--sans); color: var(--ink);
+  background: #fff; border: 1px solid rgba(19,38,59,.18); transition: border-color .2s;
+}
+#pick-q::placeholder { color: var(--muted); }
+#pick-q:focus { outline: none; border-color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button, #pick-clear {
+  font: 500 13px var(--sans); color: var(--ink); background: rgba(19, 38, 59, 0.04); border: 1px solid var(--line);
+  border-radius: 999px; padding: 5px 12px; cursor: pointer; transition: background .2s, border-color .2s, color .2s;
+}
+.chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chips button:focus-visible, #pick-clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#pick-count { margin: 0 4px; color: var(--muted); font-size: 13.5px; min-height: 0; }
+#pick-count:empty { display: none; }
+#pick-clear { margin-left: 4px; padding: 2px 10px; }
+.dd > button:disabled { opacity: .5; cursor: default; }
+.picker.empty #pick-meta { color: var(--ink-2); }
 #pick-meta { margin: 18px 4px 22px; color: var(--muted); font-size: 14.5px; min-height: 22px; }
 .btn {
   display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; border-radius: 999px; cursor: pointer;
@@ -351,11 +370,13 @@ a { color: inherit; }
   .dd > button:hover { border-color: var(--c, var(--accent)); }
   .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
   #world-regions button:hover { background: rgba(221, 106, 31, 0.1); border-color: var(--accent); }
+  .chips button:not([aria-pressed="true"]):hover, #pick-clear:hover { background: rgba(221, 106, 31, 0.1); border-color: var(--accent); }
 }
 /* touch: chips and list rows big enough to tap, lists that scroll smoothly without dragging the page */
 @media (pointer: coarse) {
   #world-regions button { min-height: 36px; padding: 7px 12px; }
   #world-regions ul { gap: 8px; }
+  .chips button { min-height: 34px; padding: 6px 12px; }
   .dd ul { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   .btn { min-height: 52px; }
 }
@@ -548,4 +569,11 @@ body.notes-hidden #journey .card {
 @media (max-height: 520px) and (orientation: landscape) {
   #journey .step.pin .card { top: calc(56px + env(safe-area-inset-top)); right: auto; width: min(360px, 44vw); }
   #hud { left: auto; }   /* the altitude panel goes to the right, clear of the pinned note */
+}
+/* phones: the filter chips scroll sideways in one line each instead of wrapping into a tall block */
+@media (max-width: 820px) {
+  .pick-filters { gap: 8px; margin-bottom: 14px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -4px; padding: 0 4px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips button { flex: none; }
 }
