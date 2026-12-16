@@ -29,7 +29,7 @@ It also writes `sitemap.xml` and `robots.txt`.
 
 ## Treks
 
-54 trails, grouped by region.
+66 trails, grouped by region.
 
 **India**
 - Uttarakhand: Kedarkantha, Roopkund, Valley of Flowers and Hemkund Sahib, Har Ki Dun, Brahmatal, Kuari Pass, Kedarnath, Tungnath and Chandrashila, Gaumukh and Tapovan, Pindari Glacier, Darma Valley, Dayara Bugyal
@@ -48,9 +48,10 @@ It also writes `sitemap.xml` and `robots.txt`.
 
 **Around the world**
 - Bhutan: Druk Path
-- Europe: Tour du Mont Blanc
+- Europe: Tour du Mont Blanc, Alta Via 1, GR20, Laugavegur Trail, West Highland Way, Walker's Haute Route
 - Africa: Kilimanjaro
-- South America: Inca Trail, Torres del Paine W Trek
+- South America: Inca Trail, Torres del Paine W Trek, Salkantay Trek, Santa Cruz Trek, Fitz Roy and Laguna Torre
+- North America: Grand Canyon Rim to Rim, Half Dome, Wonderland Trail, Berg Lake Trail
 - East Asia: Mount Fuji
 
 ## Room to grow

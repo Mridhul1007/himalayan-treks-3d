@@ -4419,6 +4419,725 @@
    ]
   },
   {
+   "id": "altavia1",
+   "name": "Alta Via 1",
+   "subtitle": "Hut to hut through the Dolomites",
+   "region": "South Tyrol and Veneto",
+   "country": "Italy",
+   "area": "Europe",
+   "accent": "#e7a977",
+   "stats": {
+    "duration": "8 to 11 days",
+    "maxAlt": "2,752 m (Rifugio Lagazuoi)",
+    "distance": "about 120 km",
+    "difficulty": "Moderate to hard",
+    "season": "Late Jun to late Sep"
+   },
+   "intro": "The classic high route of the Dolomites, from the green water of Lago di Braies south to Belluno. Each day crosses a pass between pale limestone towers and ends at a rifugio with a hot meal, past the First World War tunnels of Lagazuoi and under the great north-west wall of the Civetta.",
+   "lesson": [
+    "Enough for the day",
+    "A rifugio gives you a bunk, a plate of pasta and a view, and nothing more. By the third day you stop missing the rest."
+   ],
+   "biome": {
+    "snow": 3000,
+    "arid": 0.05,
+    "sun": 200,
+    "tree": 2000
+   },
+   "peaks": [
+    [
+     "Civetta",
+     46.3803,
+     12.0531,
+     3220
+    ],
+    [
+     "Croda del Becco",
+     46.6585,
+     12.0607,
+     2810
+    ],
+    [
+     "Tofane (Tofana di Rozes)",
+     46.5372,
+     12.0447,
+     3225
+    ],
+    [
+     "Monte Pelmo",
+     46.4306,
+     12.1361,
+     3168
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Lago di Braies to La Pissa",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Lago di Braies",
+       "lat": 46.6984,
+       "lon": 12.0857,
+       "alt": 1496,
+       "landmark": true,
+       "text": "The start, on the shore of an emerald lake under the north face of the Croda del Becco."
+      },
+      {
+       "name": "Rifugio Biella",
+       "lat": 46.6656,
+       "lon": 12.0847,
+       "alt": 2327,
+       "landmark": true,
+       "text": "A small hut on a stony col behind the Croda del Becco, where the long climb from the lake ends."
+      },
+      {
+       "name": "Rifugio Fanes",
+       "lat": 46.6122,
+       "lon": 12.0142,
+       "alt": 2060,
+       "landmark": true,
+       "text": "A hut on the high Fanes plateau, a karst country of meadows, marmots and the legends of the Ladin people."
+      },
+      {
+       "name": "Rifugio Lagazuoi",
+       "lat": 46.5291,
+       "lon": 12.0083,
+       "alt": 2752,
+       "landmark": true,
+       "text": "The highest hut on the route, on a summit riddled with tunnels dug by Austrian and Italian soldiers in the First World War. The sunset reaches all the way to the Marmolada."
+      },
+      {
+       "name": "Rifugio Nuvolau",
+       "lat": 46.4953,
+       "lon": 12.0458,
+       "alt": 2575,
+       "landmark": true,
+       "text": "One of the oldest huts in the Dolomites, perched on a rock summit with a view over Cortina and the Cinque Torri."
+      },
+      {
+       "name": "Rifugio Coldai",
+       "lat": 46.3994,
+       "lon": 12.0688,
+       "alt": 2135,
+       "landmark": true,
+       "text": "Above Lago Coldai, at the start of the walk along the foot of the Civetta."
+      },
+      {
+       "name": "Rifugio Tissi",
+       "lat": 46.388,
+       "lon": 12.0332,
+       "alt": 2250,
+       "landmark": true,
+       "text": "Facing the north-west wall of the Civetta, more than a kilometre of sheer rock, one of the great walls of the Alps."
+      },
+      {
+       "name": "Rifugio Vazzoler",
+       "lat": 46.3541,
+       "lon": 12.0315,
+       "alt": 1714,
+       "landmark": true,
+       "text": "A hut in the larches under the Torre Venezia and Torre Trieste, as the route turns south-east."
+      },
+      {
+       "name": "Rifugio Pramperet",
+       "lat": 46.2889,
+       "lon": 12.1638,
+       "alt": 1857,
+       "landmark": true,
+       "text": "A quiet hut in the Dolomiti Bellunesi, the wildest part of the route, with few people and long empty valleys."
+      },
+      {
+       "name": "La Pissa",
+       "lat": 46.2297,
+       "lon": 12.1139,
+       "alt": 450,
+       "landmark": true,
+       "text": "The end, at a bus stop in the Piave valley a short ride from Belluno."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gr20",
+   "name": "GR20",
+   "subtitle": "The spine of Corsica, north to south",
+   "region": "Haute-Corse and Corse-du-Sud",
+   "country": "France",
+   "area": "Europe",
+   "accent": "#d98c8c",
+   "stats": {
+    "duration": "13 to 16 days",
+    "maxAlt": "2,607 m (Pointe des Éboulis)",
+    "distance": "about 180 km",
+    "difficulty": "Hard",
+    "season": "Mid May to early Oct"
+   },
+   "intro": "Often called the toughest long trail in Europe. It follows the granite ridge of Corsica from Calenzana to Conca, with chains and slabs to scramble, mountain lakes, beech and pine forest, and on clear days the sea on both sides.",
+   "lesson": [
+    "The next step only",
+    "The GR20 is too long and too steep to hold in your head at once. People who finish it learn to care about the next cairn, then the next."
+   ],
+   "biome": {
+    "snow": 2900,
+    "arid": 0.25,
+    "sun": 200,
+    "tree": 1700
+   },
+   "peaks": [
+    [
+     "Monte Cinto",
+     42.3797,
+     8.9456,
+     2706
+    ],
+    [
+     "Monte Rotondo",
+     42.2186,
+     9.0503,
+     2622
+    ],
+    [
+     "Monte d'Oro",
+     42.1458,
+     9.1056,
+     2389
+    ],
+    [
+     "Monte Renosu",
+     42.0647,
+     9.1453,
+     2352
+    ],
+    [
+     "Aiguilles de Bavella",
+     41.8028,
+     9.2172,
+     1855
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Calenzana to Conca",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Calenzana",
+       "lat": 42.5085,
+       "lon": 8.8553,
+       "alt": 275,
+       "landmark": true,
+       "text": "A village in the hills behind Calvi, where the GR20 begins with a long, hot climb of 1,300 m."
+      },
+      {
+       "name": "Refuge d'Ortu di u Piobbu",
+       "lat": 42.4506,
+       "lon": 8.9072,
+       "alt": 1520,
+       "landmark": true,
+       "text": "The first refuge, on a balcony with the sea far below."
+      },
+      {
+       "name": "Haut Asco",
+       "lat": 42.4033,
+       "lon": 8.9236,
+       "alt": 1422,
+       "landmark": true,
+       "text": "An old ski station at the head of the Asco valley, the start of the route's hardest day."
+      },
+      {
+       "name": "Pointe des Éboulis",
+       "lat": 42.376,
+       "lon": 8.9368,
+       "alt": 2607,
+       "landmark": true,
+       "text": "The highest point of the GR20, on the shoulder of Monte Cinto, the island's highest summit."
+      },
+      {
+       "name": "Castel di Vergio",
+       "lat": 42.2867,
+       "lon": 8.8928,
+       "alt": 1404,
+       "landmark": true,
+       "text": "A pass and hotel among tall laricio pines, near the end of the northern half."
+      },
+      {
+       "name": "Lac de Ninu",
+       "lat": 42.2591,
+       "lon": 8.9349,
+       "alt": 1743,
+       "landmark": true,
+       "text": "A lake in soft pozzines, wet meadows grazed by half-wild horses and pigs."
+      },
+      {
+       "name": "Refuge de Petra Piana",
+       "lat": 42.1982,
+       "lon": 9.0523,
+       "alt": 1842,
+       "landmark": true,
+       "text": "Under Monte Rotondo, with a choice of the high ridge or the valley route."
+      },
+      {
+       "name": "Vizzavona",
+       "lat": 42.1263,
+       "lon": 9.1352,
+       "alt": 920,
+       "landmark": true,
+       "text": "A station on the mountain railway in a beech forest: the halfway point, and where many walkers stop."
+      },
+      {
+       "name": "Refuge d'Usciolu",
+       "lat": 41.9351,
+       "lon": 9.206,
+       "alt": 1750,
+       "landmark": true,
+       "text": "A refuge on a ridge of granite towers in the quieter southern half."
+      },
+      {
+       "name": "Bavella",
+       "lat": 41.7965,
+       "lon": 9.2264,
+       "alt": 1218,
+       "landmark": true,
+       "text": "A pass under the red needles of Bavella, with pines bent by the wind."
+      },
+      {
+       "name": "Conca",
+       "lat": 41.7343,
+       "lon": 9.3358,
+       "alt": 252,
+       "landmark": true,
+       "text": "A village near the east coast where the trail ends."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "laugavegur",
+   "name": "Laugavegur Trail",
+   "subtitle": "Across Iceland's highlands, from hot springs to glaciers",
+   "region": "Southern Highlands",
+   "country": "Iceland",
+   "area": "Europe",
+   "accent": "#a9c7d8",
+   "stats": {
+    "duration": "4 days",
+    "maxAlt": "about 1,100 m (Hrafntinnusker)",
+    "distance": "about 55 km",
+    "difficulty": "Moderate",
+    "season": "Late Jun to early Sep"
+   },
+   "intro": "Iceland's best-known walk, between Landmannalaugar and Þórsmörk. It crosses rhyolite mountains streaked orange, green and violet, steaming vents and fields of black obsidian, then black sand deserts and glacier rivers to wade, under the ice caps of Mýrdalsjökull and Eyjafjallajökull.",
+   "lesson": [
+    "A land still being made",
+    "Lava, ash and meltwater remake this country every year. Walking it, nothing feels fixed, and that is a calm kind of knowledge."
+   ],
+   "biome": {
+    "snow": 1150,
+    "arid": 0.5,
+    "sun": 200,
+    "tree": 150
+   },
+   "peaks": [
+    [
+     "Eyjafjallajökull",
+     63.6314,
+     -19.6083,
+     1651
+    ],
+    [
+     "Mýrdalsjökull",
+     63.67,
+     -19.25,
+     1490
+    ],
+    [
+     "Tindfjallajökull",
+     63.8,
+     -19.57,
+     1462
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Landmannalaugar to Þórsmörk",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Landmannalaugar",
+       "lat": 63.9906,
+       "lon": -19.0603,
+       "alt": 590,
+       "landmark": true,
+       "text": "A hut and a natural hot spring at the edge of the Laugahraun lava field, ringed by coloured rhyolite mountains."
+      },
+      {
+       "name": "Hrafntinnusker",
+       "lat": 63.933,
+       "lon": -19.1808,
+       "alt": 1100,
+       "landmark": true,
+       "text": "The highest hut, among steam vents and snowfields that last all summer, and slopes of black obsidian glass."
+      },
+      {
+       "name": "Álftavatn",
+       "lat": 63.8546,
+       "lon": -19.2474,
+       "alt": 540,
+       "landmark": true,
+       "text": "A green lake in a wide valley, after the steep descent off the plateau."
+      },
+      {
+       "name": "Emstrur",
+       "lat": 63.7689,
+       "lon": -19.3236,
+       "alt": 500,
+       "landmark": true,
+       "text": "Huts on the edge of a black sand desert, near the deep canyon of the Markarfljót."
+      },
+      {
+       "name": "Þórsmörk",
+       "lat": 63.691,
+       "lon": -19.5405,
+       "alt": 230,
+       "landmark": true,
+       "text": "The valley of Thor, a hidden birch woodland between three glaciers, and the end of the trail."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whw",
+   "name": "West Highland Way",
+   "subtitle": "Glasgow's edge to Fort William, through the Highlands",
+   "region": "Stirling, Argyll and Lochaber, Scotland",
+   "country": "United Kingdom",
+   "area": "Europe",
+   "accent": "#9cb98a",
+   "stats": {
+    "duration": "6 to 8 days",
+    "maxAlt": "about 550 m (Devil's Staircase)",
+    "distance": "about 154 km",
+    "difficulty": "Easy to moderate",
+    "season": "Apr to Oct"
+   },
+   "intro": "Scotland's first and most walked long-distance path. It leaves the suburbs of Glasgow for the shore of Loch Lomond, then climbs into the Highlands, crosses the empty bog of Rannoch Moor and passes Glen Coe before ending under Ben Nevis.",
+   "lesson": [
+    "Weather is not personal",
+    "Rain, sun, midges and wind in one afternoon. The Highlands teach you to dress for it, walk on, and not take it as a judgement."
+   ],
+   "biome": {
+    "snow": 1300,
+    "arid": 0.15,
+    "sun": 200,
+    "tree": 450
+   },
+   "peaks": [
+    [
+     "Ben Nevis",
+     56.7969,
+     -5.0036,
+     1345
+    ],
+    [
+     "Ben Lomond",
+     56.1903,
+     -4.6332,
+     974
+    ],
+    [
+     "Buachaille Etive Mòr",
+     56.6466,
+     -4.8984,
+     1022
+    ],
+    [
+     "Beinn Dòrain",
+     56.5025,
+     -4.7228,
+     1076
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Milngavie to Fort William",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Milngavie",
+       "lat": 55.9422,
+       "lon": -4.3172,
+       "alt": 40,
+       "landmark": true,
+       "text": "The start, an obelisk in a shopping street on the northern edge of Glasgow."
+      },
+      {
+       "name": "Drymen",
+       "lat": 56.0632,
+       "lon": -4.4522,
+       "alt": 60,
+       "landmark": true,
+       "text": "A village in farmland at the edge of the Highlands, before the climb over Conic Hill."
+      },
+      {
+       "name": "Conic Hill",
+       "lat": 56.0971,
+       "lon": -4.5242,
+       "alt": 361,
+       "landmark": true,
+       "text": "A small hill on the Highland Boundary Fault with the first big view, over Loch Lomond and its islands."
+      },
+      {
+       "name": "Rowardennan",
+       "lat": 56.153,
+       "lon": -4.6427,
+       "alt": 20,
+       "landmark": true,
+       "text": "On the east shore of Loch Lomond, at the foot of Ben Lomond."
+      },
+      {
+       "name": "Inverarnan",
+       "lat": 56.3297,
+       "lon": -4.7195,
+       "alt": 10,
+       "landmark": true,
+       "text": "Past the head of the loch, where the glens grow wilder."
+      },
+      {
+       "name": "Tyndrum",
+       "lat": 56.4354,
+       "lon": -4.7109,
+       "alt": 250,
+       "landmark": true,
+       "text": "A crossroads village of old lead mines, at about the halfway point."
+      },
+      {
+       "name": "Bridge of Orchy",
+       "lat": 56.5155,
+       "lon": -4.7671,
+       "alt": 170,
+       "landmark": true,
+       "text": "A stone bridge and hotel at the edge of Rannoch Moor."
+      },
+      {
+       "name": "Kingshouse",
+       "lat": 56.6513,
+       "lon": -4.841,
+       "alt": 250,
+       "landmark": true,
+       "text": "One of Scotland's oldest inns, after the crossing of Rannoch Moor, looking at the pyramid of Buachaille Etive Mòr."
+      },
+      {
+       "name": "Devil's Staircase",
+       "lat": 56.6812,
+       "lon": -4.9197,
+       "alt": 548,
+       "landmark": true,
+       "text": "A zigzag up out of Glen Coe, the highest point of the way, built by soldiers in the 1750s."
+      },
+      {
+       "name": "Kinlochleven",
+       "lat": 56.7132,
+       "lon": -4.963,
+       "alt": 10,
+       "landmark": true,
+       "text": "A village at the head of a sea loch, built around an aluminium smelter."
+      },
+      {
+       "name": "Fort William",
+       "lat": 56.8198,
+       "lon": -5.1052,
+       "alt": 10,
+       "landmark": true,
+       "text": "The end, in the shadow of Ben Nevis, the highest mountain in Britain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hauteroute",
+   "name": "Walker's Haute Route",
+   "subtitle": "Chamonix to Zermatt, from Mont Blanc to the Matterhorn",
+   "region": "Haute-Savoie and Valais",
+   "country": "France and Switzerland",
+   "area": "Europe",
+   "accent": "#b7a6e3",
+   "stats": {
+    "duration": "12 to 14 days",
+    "maxAlt": "2,965 m (Col de Prafleuri)",
+    "distance": "about 200 km",
+    "difficulty": "Hard",
+    "season": "Early Jul to mid Sep"
+   },
+   "intro": "A high walk across the grain of the Pennine Alps, linking the two great mountaineering towns of Europe. It crosses eleven passes, some of them nearly 3,000 m, and passes under more of the Alps' 4,000 m peaks than any other trail.",
+   "lesson": [
+    "One pass at a time",
+    "Every day is a climb to a col and a long descent to the next valley. The work never gets shorter, but you get steadier."
+   ],
+   "biome": {
+    "snow": 3100,
+    "arid": 0.05,
+    "sun": 200,
+    "tree": 2100
+   },
+   "peaks": [
+    [
+     "Matterhorn",
+     45.9763,
+     7.6586,
+     4478
+    ],
+    [
+     "Weisshorn",
+     46.1014,
+     7.7161,
+     4506
+    ],
+    [
+     "Grand Combin",
+     45.9375,
+     7.2994,
+     4314
+    ],
+    [
+     "Dent Blanche",
+     46.0342,
+     7.6119,
+     4357
+    ],
+    [
+     "Mont Blanc",
+     45.8326,
+     6.8652,
+     4808
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Chamonix to Zermatt",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Chamonix",
+       "lat": 45.9237,
+       "lon": 6.8694,
+       "alt": 1035,
+       "landmark": true,
+       "text": "The start, in the town under Mont Blanc."
+      },
+      {
+       "name": "Col de Balme",
+       "lat": 46.0283,
+       "lon": 6.9672,
+       "alt": 2191,
+       "landmark": true,
+       "text": "The French-Swiss border, with the whole Chamonix valley behind you."
+      },
+      {
+       "name": "Trient",
+       "lat": 46.0563,
+       "lon": 6.9938,
+       "alt": 1300,
+       "landmark": true,
+       "text": "A Swiss hamlet with a pink church, below the Trient glacier."
+      },
+      {
+       "name": "Fenêtre d'Arpette",
+       "lat": 46.0191,
+       "lon": 7.0399,
+       "alt": 2665,
+       "landmark": true,
+       "text": "A steep, rocky gap above the Trient glacier, the first big pass."
+      },
+      {
+       "name": "Champex",
+       "lat": 46.0318,
+       "lon": 7.1069,
+       "alt": 1470,
+       "landmark": true,
+       "text": "A resort village around a small lake."
+      },
+      {
+       "name": "Cabane du Mont Fort",
+       "lat": 46.0835,
+       "lon": 7.2809,
+       "alt": 2457,
+       "landmark": true,
+       "text": "A hut above Verbier, facing the Grand Combin."
+      },
+      {
+       "name": "Col de Prafleuri",
+       "lat": 46.0823,
+       "lon": 7.3639,
+       "alt": 2965,
+       "landmark": true,
+       "text": "The highest pass of the route, in a bare quarry of stone."
+      },
+      {
+       "name": "Arolla",
+       "lat": 46.0252,
+       "lon": 7.4834,
+       "alt": 2000,
+       "landmark": true,
+       "text": "A village at the head of the Val d'Hérens under Mont Collon and Pigne d'Arolla."
+      },
+      {
+       "name": "Col de Torrent",
+       "lat": 46.13,
+       "lon": 7.5326,
+       "alt": 2916,
+       "landmark": true,
+       "text": "A pass with views from Mont Blanc to the Matterhorn."
+      },
+      {
+       "name": "Zinal",
+       "lat": 46.134,
+       "lon": 7.625,
+       "alt": 1675,
+       "landmark": true,
+       "text": "A village at the head of the Val d'Anniviers under the five peaks of the Imperial Crown."
+      },
+      {
+       "name": "Augstbordpass",
+       "lat": 46.2088,
+       "lon": 7.7532,
+       "alt": 2894,
+       "landmark": true,
+       "text": "The last high pass, into the German-speaking Mattertal."
+      },
+      {
+       "name": "St. Niklaus",
+       "lat": 46.1772,
+       "lon": 7.8036,
+       "alt": 1127,
+       "landmark": true,
+       "text": "A village in the Mattertal, where the Europaweg balcony path begins."
+      },
+      {
+       "name": "Europahütte",
+       "lat": 46.1057,
+       "lon": 7.806,
+       "alt": 2220,
+       "landmark": true,
+       "text": "A hut on the Europaweg, high above the valley under the Dom."
+      },
+      {
+       "name": "Zermatt",
+       "lat": 46.0207,
+       "lon": 7.7491,
+       "alt": 1608,
+       "landmark": true,
+       "text": "The end, a car-free town under the Matterhorn."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "kilimanjaro",
    "name": "Kilimanjaro",
    "subtitle": "The Machame route to Uhuru Peak",
@@ -4750,6 +5469,797 @@
        "alt": 870,
        "landmark": true,
        "text": "The lake at the foot of the three granite towers, best at sunrise."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "salkantay",
+   "name": "Salkantay Trek",
+   "subtitle": "Over a glacier pass to Machu Picchu",
+   "region": "Cusco Region, Peru",
+   "country": "Peru",
+   "area": "South America",
+   "accent": "#e2c16b",
+   "stats": {
+    "duration": "5 days",
+    "maxAlt": "4,600 m (Salkantay Pass)",
+    "distance": "about 74 km",
+    "difficulty": "Moderate to hard",
+    "season": "Apr to Oct"
+   },
+   "intro": "The most popular alternative to the Inca Trail. It climbs past the turquoise lake of Humantay to a pass under the ice of Salkantay, the sacred mountain of the region, then drops more than 2,000 m into cloud forest, coffee farms and the valley below Machu Picchu.",
+   "lesson": [
+    "Climate in a day",
+    "Snow at breakfast, orchids by evening. The Salkantay shows how much can change in a single day of walking, and how little of it you control."
+   ],
+   "biome": {
+    "snow": 5000,
+    "arid": 0.2,
+    "sun": 25,
+    "tree": 3600
+   },
+   "peaks": [
+    [
+     "Salkantay",
+     -13.3336,
+     -72.545,
+     6271
+    ],
+    [
+     "Humantay",
+     -13.3644,
+     -72.5822,
+     5473
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Soraypampa to Machu Picchu",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Soraypampa",
+       "lat": -13.3877,
+       "lon": -72.5741,
+       "alt": 3870,
+       "landmark": true,
+       "text": "The road end above Mollepata, a camp in a wide valley under the ice of Humantay."
+      },
+      {
+       "name": "Humantay Lake",
+       "lat": -13.3805,
+       "lon": -72.582,
+       "alt": 4200,
+       "landmark": true,
+       "text": "A turquoise lake fed by the glacier of Humantay, an hour's climb from camp."
+      },
+      {
+       "name": "Salkantay Pass",
+       "lat": -13.3486,
+       "lon": -72.5634,
+       "alt": 4600,
+       "landmark": true,
+       "text": "The pass under Salkantay, the 'savage mountain', one of the Apus, the mountain spirits honoured around Cusco."
+      },
+      {
+       "name": "Huayraqmachay",
+       "lat": -13.328,
+       "lon": -72.6035,
+       "alt": 3800,
+       "landmark": true,
+       "text": "A camp on the descent, where the valley turns green."
+      },
+      {
+       "name": "Collpapampa",
+       "lat": -13.3185,
+       "lon": -72.6692,
+       "alt": 2850,
+       "landmark": true,
+       "text": "A village where the Salkantay river meets the cloud forest."
+      },
+      {
+       "name": "La Playa",
+       "lat": -13.2329,
+       "lon": -72.6317,
+       "alt": 2050,
+       "landmark": true,
+       "text": "A village of coffee, banana and passion fruit farms in the Santa Teresa valley."
+      },
+      {
+       "name": "Llactapata",
+       "lat": -13.1864,
+       "lon": -72.5848,
+       "alt": 2700,
+       "landmark": true,
+       "text": "An Inca site on a ridge with the first view of Machu Picchu across the valley."
+      },
+      {
+       "name": "Hidroeléctrica",
+       "lat": -13.1747,
+       "lon": -72.5596,
+       "alt": 1850
+      },
+      {
+       "name": "Aguas Calientes",
+       "lat": -13.1546,
+       "lon": -72.5252,
+       "alt": 2040,
+       "landmark": true,
+       "text": "The town below Machu Picchu, reached by a walk along the railway from Hidroeléctrica."
+      },
+      {
+       "name": "Machu Picchu",
+       "lat": -13.1631,
+       "lon": -72.545,
+       "alt": 2430,
+       "landmark": true,
+       "text": "The Inca citadel on its ridge above the Urubamba, the end of the trek."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "santacruz",
+   "name": "Santa Cruz Trek",
+   "subtitle": "Through the Cordillera Blanca, over Punta Unión",
+   "region": "Ancash Region, Peru",
+   "country": "Peru",
+   "area": "South America",
+   "accent": "#8ec9c0",
+   "stats": {
+    "duration": "4 days",
+    "maxAlt": "4,750 m (Punta Unión)",
+    "distance": "about 50 km",
+    "difficulty": "Moderate to hard",
+    "season": "May to Sep"
+   },
+   "intro": "The classic trek of the Cordillera Blanca, the highest tropical range on Earth. It walks up the Santa Cruz valley past turquoise lakes, with a side view of Alpamayo, crosses the pass of Punta Unión under the fluted ice of Taulliraju and comes down the Huaripampa valley to the village of Vaquería.",
+   "lesson": [
+    "Ice that is leaving",
+    "The glaciers of the Cordillera Blanca have lost a large part of their area in a few decades. You walk among them knowing they are not permanent, like everything else."
+   ],
+   "biome": {
+    "snow": 4900,
+    "arid": 0.3,
+    "sun": 15,
+    "tree": 3900
+   },
+   "peaks": [
+    [
+     "Alpamayo",
+     -8.8786,
+     -77.6539,
+     5947
+    ],
+    [
+     "Taulliraju",
+     -8.8938,
+     -77.5774,
+     5830
+    ],
+    [
+     "Artesonraju",
+     -8.9497,
+     -77.6267,
+     6025
+    ],
+    [
+     "Huascarán Sur",
+     -9.122,
+     -77.6047,
+     6768
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Cashapampa to Vaquería",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Cashapampa",
+       "lat": -8.9573,
+       "lon": -77.7777,
+       "alt": 2900,
+       "landmark": true,
+       "text": "A village above the Callejón de Huaylas, where the trek begins with a climb up a narrow gorge."
+      },
+      {
+       "name": "Llamacorral",
+       "lat": -8.946,
+       "lon": -77.7016,
+       "alt": 3760,
+       "landmark": true,
+       "text": "A meadow camp in the Santa Cruz valley under granite walls."
+      },
+      {
+       "name": "Laguna Ichiccocha",
+       "lat": -8.9374,
+       "lon": -77.6783,
+       "alt": 3850,
+       "landmark": true,
+       "text": "The first of the valley's lakes, its water coloured by glacial flour."
+      },
+      {
+       "name": "Taullipampa",
+       "lat": -8.9182,
+       "lon": -77.6048,
+       "alt": 4250,
+       "landmark": true,
+       "text": "A camp at the head of the valley, with Alpamayo, often called the most beautiful mountain in the world, up a side valley to the north."
+      },
+      {
+       "name": "Punta Unión",
+       "lat": -8.9126,
+       "lon": -77.5817,
+       "alt": 4750,
+       "landmark": true,
+       "text": "A notch in a wall of rock, with Taulliraju above and Laguna Taullicocha below."
+      },
+      {
+       "name": "Huaripampa",
+       "lat": -8.99,
+       "lon": -77.5484,
+       "alt": 3850,
+       "landmark": true,
+       "text": "Pasture and a camp on the descent, among quenual trees."
+      },
+      {
+       "name": "Vaquería",
+       "lat": -9.0106,
+       "lon": -77.531,
+       "alt": 3700,
+       "landmark": true,
+       "text": "A village on the road over the Portachuelo de Llanganuco, where the trek ends."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fitzroy",
+   "name": "Fitz Roy and Laguna Torre",
+   "subtitle": "Patagonia's granite spires from El Chaltén",
+   "region": "Santa Cruz Province, Argentina",
+   "country": "Argentina",
+   "area": "South America",
+   "accent": "#9fb4d8",
+   "stats": {
+    "duration": "2 to 3 days",
+    "maxAlt": "about 1,170 m (Laguna de los Tres)",
+    "distance": "about 40 km",
+    "difficulty": "Moderate",
+    "season": "Nov to Mar"
+   },
+   "intro": "From the small town of El Chaltén into the northern part of Los Glaciares National Park: first to the glacier lake below Cerro Torre, then along forest and lakes to a steep last climb to Laguna de los Tres, right at the foot of Fitz Roy.",
+   "lesson": [
+    "Show up and wait",
+    "The Tehuelche called Fitz Roy the smoking mountain, because it is so often wrapped in cloud. You can walk all day and see nothing, and come back tomorrow."
+   ],
+   "biome": {
+    "snow": 1500,
+    "arid": 0.1,
+    "sun": 340,
+    "tree": 1000
+   },
+   "peaks": [
+    [
+     "Fitz Roy",
+     -49.2714,
+     -73.0431,
+     3405
+    ],
+    [
+     "Cerro Torre",
+     -49.2928,
+     -73.0983,
+     3128
+    ],
+    [
+     "Aguja Poincenot",
+     -49.2756,
+     -73.0247,
+     3002
+    ]
+   ],
+   "segments": [
+    {
+     "name": "El Chaltén to Laguna de los Tres",
+     "type": "trek",
+     "points": [
+      {
+       "name": "El Chaltén",
+       "lat": -49.3315,
+       "lon": -72.886,
+       "alt": 400,
+       "landmark": true,
+       "text": "A small town founded in 1985, now Argentina's trekking capital."
+      },
+      {
+       "name": "Mirador del Torre",
+       "lat": -49.333,
+       "lon": -72.93,
+       "alt": 660,
+       "landmark": true,
+       "text": "The first view up the valley to the needle of Cerro Torre."
+      },
+      {
+       "name": "Laguna Torre",
+       "lat": -49.3245,
+       "lon": -73.003,
+       "alt": 630,
+       "landmark": true,
+       "text": "A glacier lake full of floating ice below Cerro Torre, one of the hardest summits in the world to climb."
+      },
+      {
+       "name": "Laguna Madre",
+       "lat": -49.2955,
+       "lon": -72.954,
+       "alt": 700,
+       "landmark": true,
+       "text": "One of two quiet lakes on the forest path that links the two valleys."
+      },
+      {
+       "name": "Campamento Poincenot",
+       "lat": -49.28,
+       "lon": -72.964,
+       "alt": 790,
+       "landmark": true,
+       "text": "A free camp in the beech forest beside the Río Blanco."
+      },
+      {
+       "name": "Laguna de los Tres",
+       "lat": -49.279,
+       "lon": -72.989,
+       "alt": 1170,
+       "landmark": true,
+       "text": "A glacier lake at the foot of Fitz Roy, after a steep last hour of scree."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rim2rim",
+   "name": "Grand Canyon Rim to Rim",
+   "subtitle": "North Rim to South Rim, across the canyon",
+   "region": "Arizona, USA",
+   "country": "United States",
+   "area": "North America",
+   "accent": "#e29a6b",
+   "stats": {
+    "duration": "1 to 3 days",
+    "maxAlt": "2,512 m (North Kaibab Trailhead)",
+    "distance": "about 38 km",
+    "difficulty": "Hard",
+    "season": "Mid May to mid Oct (North Rim)"
+   },
+   "intro": "Down the North Kaibab Trail, across the Colorado River and up the Bright Angel Trail: 1,700 m down and 1,350 m up through almost two billion years of rock. It is a walk upside down, the descent first and the climb at the end, with the heat at the bottom.",
+   "lesson": [
+    "The canyon is upside down",
+    "Going down feels easy; the climb out comes when you are tired and the day is hot. Plan for the hard part before you start the easy one."
+   ],
+   "biome": {
+    "snow": 4000,
+    "arid": 0.85,
+    "sun": 200,
+    "tree": 2500
+   },
+   "peaks": [
+    [
+     "Zoroaster Temple",
+     36.0948,
+     -112.0689,
+     2179
+    ],
+    [
+     "Brahma Temple",
+     36.1167,
+     -112.0583,
+     2309
+    ]
+   ],
+   "segments": [
+    {
+     "name": "North Kaibab to Bright Angel",
+     "type": "trek",
+     "points": [
+      {
+       "name": "North Kaibab Trailhead",
+       "lat": 36.2169,
+       "lon": -112.0567,
+       "alt": 2512,
+       "landmark": true,
+       "text": "The start, in pine and aspen forest on the Kaibab Plateau."
+      },
+      {
+       "name": "Supai Tunnel",
+       "lat": 36.2127,
+       "lon": -112.0489,
+       "alt": 2070,
+       "landmark": true,
+       "text": "A tunnel blasted through red Supai sandstone in the 1930s."
+      },
+      {
+       "name": "Roaring Springs",
+       "lat": 36.195,
+       "lon": -112.034,
+       "alt": 1580,
+       "landmark": true,
+       "text": "Springs gushing from the cliff, the water supply for both rims."
+      },
+      {
+       "name": "Cottonwood Campground",
+       "lat": 36.17,
+       "lon": -112.041,
+       "alt": 1240,
+       "landmark": true,
+       "text": "A campground in Bright Angel Canyon, near the side trail to Ribbon Falls."
+      },
+      {
+       "name": "Phantom Ranch",
+       "lat": 36.1053,
+       "lon": -112.095,
+       "alt": 780,
+       "landmark": true,
+       "text": "A ranch of stone cabins at the bottom of the canyon, beside Bright Angel Creek."
+      },
+      {
+       "name": "Colorado River",
+       "lat": 36.1005,
+       "lon": -112.0975,
+       "alt": 750,
+       "landmark": true,
+       "text": "The silver bridge over the Colorado, a kilometre and a half below the rims, among the oldest rocks of the canyon."
+      },
+      {
+       "name": "Havasupai Gardens",
+       "lat": 36.0777,
+       "lon": -112.1285,
+       "alt": 1160,
+       "landmark": true,
+       "text": "An oasis of cottonwoods halfway up, renamed in 2022 for the Havasupai people who farmed here."
+      },
+      {
+       "name": "Bright Angel Trailhead",
+       "lat": 36.0574,
+       "lon": -112.1437,
+       "alt": 2091,
+       "landmark": true,
+       "text": "The end, at Grand Canyon Village on the South Rim."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "halfdome",
+   "name": "Half Dome",
+   "subtitle": "Up the cables of Yosemite's granite dome",
+   "region": "California, USA",
+   "country": "United States",
+   "area": "North America",
+   "accent": "#c6b28a",
+   "stats": {
+    "duration": "1 to 2 days",
+    "maxAlt": "2,694 m (Half Dome)",
+    "distance": "about 26 km round trip",
+    "difficulty": "Hard",
+    "season": "Late May to mid Oct (cables up)"
+   },
+   "intro": "Yosemite's most famous hike. The Mist Trail climbs beside Vernal and Nevada Falls, then the route crosses Little Yosemite Valley and climbs Sub Dome to the cables, two steel lines up the last 120 m of bare granite to the flat summit.",
+   "lesson": [
+    "Hold on, keep moving",
+    "On the cables you grip, step and breathe. Fear is fine; stopping in the middle is not."
+   ],
+   "biome": {
+    "snow": 3800,
+    "arid": 0.2,
+    "sun": 200,
+    "tree": 3000
+   },
+   "peaks": [
+    [
+     "Clouds Rest",
+     37.7672,
+     -119.4893,
+     3025
+    ],
+    [
+     "Glacier Point",
+     37.7306,
+     -119.5734,
+     2199
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Happy Isles to the summit",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Happy Isles",
+       "lat": 37.7322,
+       "lon": -119.5577,
+       "alt": 1230,
+       "landmark": true,
+       "text": "The trailhead in Yosemite Valley, beside the Merced River."
+      },
+      {
+       "name": "Vernal Fall",
+       "lat": 37.7276,
+       "lon": -119.5441,
+       "alt": 1530,
+       "landmark": true,
+       "text": "A 97 m waterfall, climbed on the stone stairs of the Mist Trail, soaked by its spray."
+      },
+      {
+       "name": "Nevada Fall",
+       "lat": 37.7249,
+       "lon": -119.533,
+       "alt": 1820,
+       "landmark": true,
+       "text": "A 181 m fall pouring off the edge below Liberty Cap."
+      },
+      {
+       "name": "Little Yosemite Valley",
+       "lat": 37.7335,
+       "lon": -119.5019,
+       "alt": 1860,
+       "landmark": true,
+       "text": "A camp in the pines along the Merced, the usual overnight stop."
+      },
+      {
+       "name": "Sub Dome",
+       "lat": 37.7471,
+       "lon": -119.5288,
+       "alt": 2450,
+       "landmark": true,
+       "text": "Granite steps up the shoulder of the dome, to the foot of the cables."
+      },
+      {
+       "name": "Half Dome",
+       "lat": 37.7459,
+       "lon": -119.5332,
+       "alt": 2694,
+       "landmark": true,
+       "text": "The summit, a flat granite top with a sheer 1,400 m drop to the valley floor."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wonderland",
+   "name": "Wonderland Trail",
+   "subtitle": "All the way around Mount Rainier",
+   "region": "Washington, USA",
+   "country": "United States",
+   "area": "North America",
+   "accent": "#8fc2a1",
+   "stats": {
+    "duration": "10 to 14 days",
+    "maxAlt": "2,070 m (Panhandle Gap)",
+    "distance": "about 150 km",
+    "difficulty": "Hard",
+    "season": "Mid Jul to Sep"
+   },
+   "intro": "A loop around the volcano of Mount Rainier, never far from its 25 glaciers. It climbs in and out of deep valleys more than a dozen times, from old-growth forest of cedar and fir to wildflower meadows, with suspension bridges over the meltwater rivers.",
+   "lesson": [
+    "Around, not up",
+    "Most visitors want the summit. The Wonderland keeps the mountain in the middle and learns it from every side."
+   ],
+   "biome": {
+    "snow": 2100,
+    "arid": 0.0,
+    "sun": 200,
+    "tree": 1700
+   },
+   "peaks": [
+    [
+     "Mount Rainier",
+     46.8529,
+     -121.7604,
+     4392
+    ],
+    [
+     "Little Tahoma",
+     46.8494,
+     -121.7128,
+     3389
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Longmire round the mountain",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Longmire",
+       "lat": 46.75,
+       "lon": -121.8128,
+       "alt": 840,
+       "landmark": true,
+       "text": "The park's old headquarters, the usual start, with the trail heading clockwise."
+      },
+      {
+       "name": "Indian Henry's Hunting Ground",
+       "lat": 46.7924,
+       "lon": -121.8345,
+       "alt": 1650,
+       "landmark": true,
+       "text": "Meadows of lupine and paintbrush with a ranger cabin and a classic view of Rainier."
+      },
+      {
+       "name": "Klapatche Park",
+       "lat": 46.8353,
+       "lon": -121.8739,
+       "alt": 1690,
+       "landmark": true,
+       "text": "A small lake on a ridge, famous for sunsets on the mountain."
+      },
+      {
+       "name": "Mowich Lake",
+       "lat": 46.933,
+       "lon": -121.863,
+       "alt": 1490,
+       "landmark": true,
+       "text": "The largest lake in the park, on the quieter north-west side."
+      },
+      {
+       "name": "Carbon Glacier",
+       "lat": 46.945,
+       "lon": -121.788,
+       "alt": 1100,
+       "landmark": true,
+       "text": "The lowest-reaching glacier in the lower 48 states, beside a long suspension bridge."
+      },
+      {
+       "name": "Mystic Lake",
+       "lat": 46.9133,
+       "lon": -121.7543,
+       "alt": 1740,
+       "landmark": true,
+       "text": "A lake in meadows under the north face of the mountain."
+      },
+      {
+       "name": "Sunrise",
+       "lat": 46.9145,
+       "lon": -121.643,
+       "alt": 1950,
+       "landmark": true,
+       "text": "The highest point you can drive to in the park, with a lodge and a view of Emmons Glacier."
+      },
+      {
+       "name": "Summerland",
+       "lat": 46.8642,
+       "lon": -121.6593,
+       "alt": 1800,
+       "landmark": true,
+       "text": "Meadows where mountain goats graze, under Little Tahoma."
+      },
+      {
+       "name": "Panhandle Gap",
+       "lat": 46.855,
+       "lon": -121.6462,
+       "alt": 2070,
+       "landmark": true,
+       "text": "The highest point of the trail, often under snow until August."
+      },
+      {
+       "name": "Indian Bar",
+       "lat": 46.8264,
+       "lon": -121.6391,
+       "alt": 1530,
+       "landmark": true,
+       "text": "A stone shelter in a meadow by the Ohanapecosh River's waterfalls."
+      },
+      {
+       "name": "Reflection Lakes",
+       "lat": 46.769,
+       "lon": -121.731,
+       "alt": 1480,
+       "landmark": true,
+       "text": "Lakes that mirror the south face of Rainier on a still morning."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "berglake",
+   "name": "Berg Lake Trail",
+   "subtitle": "To the icefalls of Mount Robson",
+   "region": "Mount Robson Provincial Park, British Columbia",
+   "country": "Canada",
+   "area": "North America",
+   "accent": "#7fb7d3",
+   "stats": {
+    "duration": "3 to 4 days",
+    "maxAlt": "about 1,650 m (Robson Pass)",
+    "distance": "about 46 km round trip",
+    "difficulty": "Moderate",
+    "season": "Late May to Sep"
+   },
+   "intro": "The Canadian Rockies' best-known backpacking trail. It climbs the Robson River past the blue water of Kinney Lake, up the Valley of a Thousand Falls to Emperor Falls, and on to Berg Lake, where ice breaks off the Berg Glacier from the north face of Mount Robson, the highest peak in the Rockies. Rebuilt after the 2021 floods, it reopened in full in 2025.",
+   "lesson": [
+    "What the river takes",
+    "A flood in 2021 tore out bridges and long stretches of this trail, and it took years to rebuild. Mountains don't keep our paths for us; people do."
+   ],
+   "biome": {
+    "snow": 2500,
+    "arid": 0.05,
+    "sun": 200,
+    "tree": 2000
+   },
+   "peaks": [
+    [
+     "Mount Robson",
+     53.1105,
+     -119.1563,
+     3954
+    ],
+    [
+     "Whitehorn Mountain",
+     53.1369,
+     -119.2669,
+     3395
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Robson River to Robson Pass",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Berg Lake Trailhead",
+       "lat": 53.0435,
+       "lon": -119.227,
+       "alt": 850,
+       "landmark": true,
+       "text": "The start, in cedar and hemlock forest beside the milky Robson River."
+      },
+      {
+       "name": "Kinney Lake",
+       "lat": 53.08,
+       "lon": -119.19,
+       "alt": 985,
+       "landmark": true,
+       "text": "A long, bright blue lake under the south-west face of Mount Robson."
+      },
+      {
+       "name": "Whitehorn",
+       "lat": 53.1093,
+       "lon": -119.2116,
+       "alt": 1130,
+       "landmark": true,
+       "text": "A camp and shelter at the foot of the Valley of a Thousand Falls."
+      },
+      {
+       "name": "Emperor Falls",
+       "lat": 53.131,
+       "lon": -119.2055,
+       "alt": 1600,
+       "landmark": true,
+       "text": "A waterfall that hits a ledge and explodes into spray, after the steepest climb of the trail."
+      },
+      {
+       "name": "Berg Lake",
+       "lat": 53.1452,
+       "lon": -119.1579,
+       "alt": 1640,
+       "landmark": true,
+       "text": "A green lake where icebergs from the Berg Glacier float below Robson's 2,300 m north face."
+      },
+      {
+       "name": "Robson Pass",
+       "lat": 53.1643,
+       "lon": -119.1331,
+       "alt": 1650,
+       "landmark": true,
+       "text": "The pass on the Continental Divide, the border with Alberta's Jasper National Park."
       }
      ]
     }

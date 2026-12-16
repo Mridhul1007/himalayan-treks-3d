@@ -19,7 +19,9 @@ SKIP = {("bhrigu", "Bhrigu Lake"), ("mustang", "Ghami"), ("brahmatal", "Brahmata
         ("brahmatal", "Lohajung"), ("chembra", "Chembra trailhead"), ("dzukou", "Viswema trailhead"),
         ("mardi", "Mardi Himal Base Camp"), ("kilimanjaro", "Barranco Camp"), ("fuji", "7th Station"), ("fuji", "8th Station"),
         ("wtrek", "Refugio Grey"), ("wtrek", "Paine Grande"), ("inca", "Km 82"), ("inca", "Llactapata"),
-        ("goechala", "Goechala Viewpoint"), ("dayara", "Bakaria Top")}
+        ("goechala", "Goechala Viewpoint"), ("dayara", "Bakaria Top"),
+        ("altavia1", "Rifugio Biella"), ("salkantay", "Humantay Lake"), ("fitzroy", "Mirador del Torre"), ("rim2rim", "Colorado River"),
+        ("wonderland", "Carbon Glacier"), ("berglake", "Berg Lake Trailhead"), ("berglake", "Robson Pass")}
 CACHE = os.path.join(ROOT, ".tilecache", "osm")
 
 

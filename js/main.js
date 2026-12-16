@@ -928,6 +928,9 @@ function areasOf(list) {
   areas.sort((x, y) => rank(x) - rank(y));
   areas.forEach((a) => {
     a.group = COUNTRY_ORDER.includes(a.country) ? a.country : "Around the world";
+    // the countries a region spans, for its label abroad: "Peru, Chile and Argentina", or "5 countries" past three
+    const cs = [...new Set(a.treks.flatMap((t) => t.country.split(/, | and /)))];
+    a.countries = cs.length > 3 ? `${cs.length} countries` : cs.length > 1 ? `${cs.slice(0, -1).join(", ")} and ${cs.at(-1)}` : cs[0];
     const pts = a.treks.map((t) => t.segments[0].points[0]);
     a.lat = pts.reduce((s, p) => s + p.lat, 0) / pts.length; a.lon = pts.reduce((s, p) => s + p.lon, 0) / pts.length;
   });
@@ -992,7 +995,7 @@ async function init() {
   const altOf = (t) => t.stats.maxAlt.split(" (")[0].split(" /")[0];
   const renderAreas = () => areaDD.render([
     ...(filtering() ? [{ value: ALL, label: "All regions", meta: plural(inArea(ALL).length, "trail") }] : []),
-    ...visible.map((a) => ({ value: a.name, label: a.name, meta: `${a.group === "Around the world" ? a.country : a.group} · ${plural(a.m.length, "trail")}` }))], area);
+    ...visible.map((a) => ({ value: a.name, label: a.name, meta: `${a.group === "Around the world" ? a.countries : a.group} · ${plural(a.m.length, "trail")}` }))], area);
   const renderTreks = () => trekDD.render(inArea(area).map((t) => ({ value: t.id, label: t.name, meta: area === ALL ? `${t.area} · ${altOf(t)}` : altOf(t) })), chosen);
   let goTimer = 0;
   function updateGo(wait = 0) {
