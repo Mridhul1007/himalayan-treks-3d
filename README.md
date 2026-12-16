@@ -7,7 +7,7 @@ The page scrolls through:
 2. **The core idea**: who we are.
 3. **Six pillars**: what the mountain teaches.
 4. **The trails**: a minimal sphere with country outlines and a pin for every trail and the regions beside it. Pointing at a region turns the sphere to it; choosing one opens it in the picker.
-5. **Trail picker**: choose a region, then a trail. Moving through either dropdown swaps the background to a silhouette of that trail's start, seen at dusk.
+5. **Trail picker**: search (trail names, regions, countries and every stop on a route) or filter by where (India, Nepal, around the world) and difficulty, then choose a region and a trail. While a filter is on, the region list starts with All regions, listing every match. Moving through either dropdown swaps the background to a silhouette of that trail's start, seen at dusk.
 6. **The journey**: the chosen trek on 3D terrain from real elevation data. The camera flies camp to camp, the route draws itself in, and cards cascade in with each landmark and what the trail teaches. On a phone each note has a small Hide button (or swipe it sideways) to put the notes away and follow the route on the map alone, with a faint Show notes button to bring them back. Dragging sideways on the map turns the view around (and then up or down tilts it a little, toward the peaks or more overhead, never below the model), with every stop on the route still labelled, and Reset view straightens it. At the trail's end the camera rises over the whole route, and a card shows a static map of it with every stop numbered, plus a button to replay the walk.
 
 ## Before you go
@@ -52,6 +52,10 @@ It also writes `sitemap.xml` and `robots.txt`.
 - Africa: Kilimanjaro
 - South America: Inca Trail, Torres del Paine W Trek
 - East Asia: Mount Fuji
+
+## Room to grow
+
+About 1.5 MB per trail; the 1 GB GitHub Pages limit fits about 650 trails. `python3 tools/site_size.py` prints the current numbers, and [docs/SCALING.md](docs/SCALING.md) has the projection and the plan for moving terrain to separate storage when it's needed.
 
 ## Run it
 

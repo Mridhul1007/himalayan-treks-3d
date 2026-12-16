@@ -117,6 +117,12 @@
         <p class="kicker">Walk a trail</p>
         <h2>Where will you practise steadiness?</h2>
         <p class="picker-lede">Pick a region, then a trail. Move through the list and the mountains behind you change.</p>
+        <div class="pick-filters">
+          <input type="search" id="pick-q" placeholder="Search a trail, place or country" aria-label="Search trails" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+          <div class="chips" id="f-group" role="group" aria-label="Where"></div>
+          <div class="chips" id="f-tier" role="group" aria-label="Difficulty"></div>
+          <p id="pick-count" aria-live="polite"></p>
+        </div>
         <div class="picker-row">
           <div class="dd" id="dd-country">
             <span class="dd-label" id="dd-country-l">Region</span>

@@ -48,6 +48,9 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const smooth = (t) => t * t * (3 - 2 * t);
 
 /* ------------------------------------------------------------------ data */
+// where the heavy per-trail files (data/tex and data/terrain) are served from. Empty means this site itself;
+// set it to another origin's base URL, ending in "/", once those files move to separate storage (see docs/SCALING.md).
+const HEAVY_BASE = "";
 async function loadJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error(url); return r.json(); }
 async function loadBin(url) { const r = await fetch(url); if (!r.ok) throw new Error(url); return new Uint16Array(await r.arrayBuffer()); }
 
@@ -203,7 +206,7 @@ class Trek {
   loadTextures() {
     if (this.texLoading) return; this.texLoading = true;
     const L = new THREE.TextureLoader(), id = this.info.id, aniso = renderer.capabilities.getMaxAnisotropy();
-    Promise.all([L.loadAsync(`data/tex/${id}_color.jpg`), L.loadAsync(`data/tex/${id}_normal.jpg`)]).then(([col, nrm]) => {
+    Promise.all([L.loadAsync(`${HEAVY_BASE}data/tex/${id}_color.jpg`), L.loadAsync(`${HEAVY_BASE}data/tex/${id}_normal.jpg`)]).then(([col, nrm]) => {
       col.colorSpace = THREE.SRGBColorSpace; col.anisotropy = aniso; nrm.anisotropy = aniso;
       Object.assign(this.material, { map: col, normalMap: nrm, normalMapType: THREE.ObjectSpaceNormalMap, vertexColors: false });
       this.material.needsUpdate = true;
@@ -870,7 +873,7 @@ function liftOf(st) {
 // fetch a trek's heightmap, route and map detail, and build it (once)
 function loadTrek(id) {
   if (!loading[id]) {
-    loading[id] = Promise.all([loadBin(`data/terrain/${id}.bin`), loadJSON(`data/trek/${id}.json`)]).then(([bin, d]) => {
+    loading[id] = Promise.all([loadBin(`${HEAVY_BASE}data/terrain/${id}.bin`), loadJSON(`data/trek/${id}.json`)]).then(([bin, d]) => {
       const T = new Trek(INFO[id], MANIFEST[id], d.routes, bin, d.context);
       treks[id] = T; prune(); return T;
     });
@@ -931,6 +934,22 @@ function areasOf(list) {
   return areas;
 }
 
+// difficulty levels for the filter. A trek's free-text difficulty ("Easy to moderate", "Easy (Triund) / Hard (Indrahar)",
+// "Extreme (8,000 m expedition)") counts for every level it names, and for those in between in an "X to Y" range.
+const TIERS = ["Easy", "Moderate", "Hard", "Extreme"];
+function tiersOf(text) {
+  const t = String(text || "").toLowerCase(), out = new Set();
+  TIERS.forEach((x) => { if (t.includes(x.toLowerCase())) out.add(x); });
+  for (const m of t.matchAll(/(easy|moderate|hard|extreme) to (easy|moderate|hard|extreme)/g)) {
+    const a = TIERS.findIndex((x) => x.toLowerCase() === m[1]), b = TIERS.findIndex((x) => x.toLowerCase() === m[2]);
+    for (let i = Math.min(a, b); i <= Math.max(a, b); i++) out.add(TIERS[i]);
+  }
+  return [...out];
+}
+// lower case without accents, so "tour du mont blanc" finds "Tour du Mont Blanc" and "lukla" finds a stop on the route
+const fold = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const plural = (n, w) => `${n} ${n === 1 ? w : w + "s"}`;
+
 // count an event in GoatCounter (once its script has loaded; a blocked counter just counts nothing)
 function track(name) {
   const go = () => window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: name, title: name, event: true });
@@ -948,25 +967,89 @@ async function init() {
   await Promise.all([loadTrek(BRAND), loadTrek(chosen)]);
   GLOBE = new Globe(data.treks, areas);
 
-  // picker: region, then trail
-  const inArea = (a) => areas.find((x) => x.name === a).treks;
+  // picker: search and filters narrow the trails, then region, then trail
+  const ALL = "*";                                        // the "All regions" entry, shown while a filter is on
+  const groups = [...new Set(areas.map((a) => a.group))];
+  const filter = { q: "", group: "", tier: "" };
+  const filtering = () => !!(filter.q || filter.group || filter.tier);
+  const groupOf = {}; areas.forEach((a) => { groupOf[a.name] = a.group; });
+  const matches = (t) => (!filter.group || groupOf[t.area] === filter.group) && (!filter.tier || t._tiers.includes(filter.tier)) &&
+    (!filter.q || filter.q.split(" ").every((w) => t._hay.includes(w)));
+  data.treks.forEach((t) => {
+    t._tiers = tiersOf(t.stats.difficulty);
+    t._hay = fold([t.name, t.subtitle, t.area, t.country, t.region, ...t.segments.flatMap((s) => s.points.map((p) => p.name))].join(" "));
+  });
+  let visible = areas;                                    // regions with at least one matching trail, each with .m = its matches
+  const inArea = (a) => a === ALL ? visible.flatMap((x) => x.m) : (visible.find((x) => x.name === a) || { m: [] }).m;
   let area = INFO[chosen].area;
   const trekDD = dropdown($("#dd-trek"), (id, done) => setPreview(id ?? chosen), (id) => { chosen = id; setPreview(id); updateGo(); });
   const areaDD = dropdown($("#dd-country"),
-    (a, done) => { if (!done) setPreview(inArea(a)[0].id); else setPreview(trekDD.value || chosen); },
+    (a, done) => { if (!done) setPreview(inArea(a)[0]?.id); else setPreview(trekDD.value || chosen); },
     (a) => pickArea(a));
   function pickArea(a, trekId) {
     area = a; chosen = trekId || inArea(a)[0].id; renderAreas(); renderTreks(); setPreview(chosen); updateGo();
   }
-  const renderAreas = () => areaDD.render(areas.map((a) => ({ value: a.name, label: a.name, meta: `${a.group === "Around the world" ? a.country : a.group} · ${a.treks.length} ${a.treks.length === 1 ? "trail" : "trails"}` })), area);
-  const renderTreks = () => trekDD.render(inArea(area).map((t) => ({ value: t.id, label: t.name, meta: t.stats.maxAlt.split(" (")[0].split(" /")[0] })), chosen);
-  function updateGo() {
+  const altOf = (t) => t.stats.maxAlt.split(" (")[0].split(" /")[0];
+  const renderAreas = () => areaDD.render([
+    ...(filtering() ? [{ value: ALL, label: "All regions", meta: plural(inArea(ALL).length, "trail") }] : []),
+    ...visible.map((a) => ({ value: a.name, label: a.name, meta: `${a.group === "Around the world" ? a.country : a.group} · ${plural(a.m.length, "trail")}` }))], area);
+  const renderTreks = () => trekDD.render(inArea(area).map((t) => ({ value: t.id, label: t.name, meta: area === ALL ? `${t.area} · ${altOf(t)}` : altOf(t) })), chosen);
+  let goTimer = 0;
+  function updateGo(wait = 0) {
     const t = INFO[chosen];
     $("#pick-meta").innerHTML = `${esc(t.subtitle)} · ${esc(t.stats.duration)} · ${esc(t.stats.difficulty)}`;
     $("#trails").style.setProperty("--c", t.accent);
-    loadTrek(chosen).catch((e) => console.warn("trail", chosen, e));
+    clearTimeout(goTimer);
+    goTimer = setTimeout(() => loadTrek(chosen).catch((e) => console.warn("trail", chosen, e)), wait);
   }
-  renderAreas(); renderTreks(); updateGo();
+  // re-run the filters: keep the region and trail if they still match, otherwise move to the first that does
+  function applyFilters(fromSearch) {
+    visible = areas.map((a) => ({ ...a, m: a.treks.filter(matches) })).filter((a) => a.m.length);
+    const n = visible.reduce((s, a) => s + a.m.length, 0);
+    if (fromSearch && filter.q) area = ALL;
+    if (area === ALL && !filtering()) area = INFO[chosen].area;          // filters cleared: back to the chosen trail's region
+    else if (area !== ALL && !visible.some((a) => a.name === area)) area = ALL;
+    const none = n === 0;
+    $("#trails").classList.toggle("empty", none);
+    $("#go").disabled = none;
+    $$("#trails .dd > button").forEach((b) => { b.disabled = none; });
+    $("#pick-count").innerHTML = filtering()
+      ? (none ? "No trails match. " : `${n} of ${plural(data.treks.length, "trail")}. `) + `<button type="button" id="pick-clear">Clear filters</button>`
+      : "";
+    if (none) {
+      $("#pick-meta").textContent = "Try another word, or clear the filters.";
+      areaDD.render([], null); trekDD.render([], null);
+      return;
+    }
+    if (!inArea(area).some((t) => t.id === chosen)) chosen = inArea(area)[0].id;
+    renderAreas(); renderTreks(); setPreview(chosen); updateGo(fromSearch ? 400 : 0);
+  }
+  const chips = (el, opts, key) => {
+    el.innerHTML = opts.map(([v, l]) => `<button type="button" data-v="${esc(v)}" aria-pressed="${filter[key] === v}">${esc(l)}</button>`).join("");
+    el.onclick = (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      filter[key] = b.dataset.v; [...el.querySelectorAll("button")].forEach((x) => x.setAttribute("aria-pressed", x === b));
+      applyFilters(); track(`filter/${key}/${b.dataset.v || "all"}`);
+    };
+  };
+  const renderChips = () => {
+    chips($("#f-group"), [["", "Everywhere"], ...groups.map((g) => [g, g])], "group");
+    chips($("#f-tier"), [["", "Any level"], ...TIERS.map((x) => [x, x])], "tier");
+  };
+  renderChips();
+  const readQ = () => fold($("#pick-q").value).trim().replace(/\s+/g, " ");
+  let qTimer = 0;
+  $("#pick-q").addEventListener("input", () => {
+    clearTimeout(qTimer);
+    qTimer = setTimeout(() => { filter.q = readQ(); applyFilters(true); }, 120);
+  });
+  $("#pick-q").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); clearTimeout(qTimer); filter.q = readQ(); applyFilters(true); if (inArea(area).length) $("#dd-trek button").focus(); }
+    else if (e.key === "Escape" && e.target.value) { e.preventDefault(); e.target.value = ""; filter.q = ""; applyFilters(); }
+  });
+  function clearFilters() { filter.q = filter.group = filter.tier = ""; $("#pick-q").value = ""; renderChips(); applyFilters(); }
+  $("#pick-count").addEventListener("click", (e) => { if (e.target.closest("#pick-clear")) { clearFilters(); $("#pick-q").focus(); } });
+  applyFilters();
 
   // the sphere: region chips beside it
   $("#world-count").textContent = data.treks.length;
@@ -977,6 +1060,7 @@ async function init() {
   $("#world-regions").addEventListener("focusin", (e) => { const b = e.target.closest("button"); if (b) focusArea(b.dataset.area); });
   $("#world-regions").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
+    if (filtering()) clearFilters();
     pickArea(b.dataset.area);
     $("#trails").scrollIntoView({ behavior: "smooth", block: "center" });
   });
