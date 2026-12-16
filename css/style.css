@@ -161,7 +161,8 @@ a { color: inherit; }
 .divider h2 { font: 300 clamp(40px, 5vw, 64px)/1 var(--serif); }
 .divider p { font-size: 18px; max-width: 500px; }
 
-#credits { position: relative; z-index: 5; padding: 18vh max(5vw,24px) 12vh; background: linear-gradient(transparent, var(--night) 30%); }
+#credits { position: relative; z-index: 4;   /* under #story, so an open trail list can hang over it and still take taps and swipes */
+  padding: 18vh max(5vw,24px) 12vh; background: linear-gradient(transparent, var(--night) 30%); }
 .credits-inner { max-width: 640px; color: var(--muted); font-size: 14px; }
 #credits .fineprint { margin-top: 2.2em; font-size: 9px; letter-spacing: 0.04em; opacity: 0.45; }
 #credits .fineprint a { color: inherit; text-decoration: none; }
@@ -288,8 +289,8 @@ a { color: inherit; }
 .dd.open > button i { transform: rotate(-135deg) translateY(-2px); }
 .dd ul {
   position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20; margin: 0; padding: 6px; list-style: none;
-  max-height: 320px; overflow-y: auto; border-radius: 14px;
-  background: var(--card-solid); border: 1px solid var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  max-height: min(320px, var(--dd-max, 320px)); overflow-y: auto; overscroll-behavior: contain; border-radius: 14px;
+  background: #fafcfe; border: 1px solid var(--line);   /* solid, so the picker text never shows through; no backdrop blur: it can stop a list scrolling in iOS Safari, and the list is opaque anyway */
   box-shadow: 0 24px 60px rgba(19,38,59,.22);
   opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .18s, transform .18s;
 }
@@ -391,7 +392,7 @@ a { color: inherit; }
   #world-regions button { min-height: 36px; padding: 7px 12px; }
   #world-regions ul { gap: 8px; }
   .chips button { min-height: 34px; padding: 6px 12px; }
-  .dd ul { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .dd ul { -webkit-overflow-scrolling: touch; }
   .btn { min-height: 52px; }
 }
 #credits { padding-bottom: calc(12vh + env(safe-area-inset-bottom)); }
