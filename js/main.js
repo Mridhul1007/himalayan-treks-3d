@@ -799,10 +799,10 @@ const treks = {};              // built Trek objects, by id (loaded on demand)
 const loading = {};            // id -> Promise<Trek>
 let DATA = null, INFO = {}, MANIFEST = null, GLOBE = null;
 const BRAND = "everest";      // trek behind the brand sections
-let chosen = "annapurna";     // trek whose journey is loaded below the picker
+let chosen = "annapurna";     // trek picked in the picker (its journey is built only once "Begin the trail" is clicked)
 let preview = chosen;         // trek shown as a silhouette behind the picker
 let shown = chosen;           // last previewed trek that has finished loading
-let journeyId = chosen;       // trek the journey sections are currently built for
+let journeyId = null;         // trek the journey sections are currently built for (none until a trail is begun)
 let globeFocus = null;        // [lat, lon] the sphere turns towards
 let steps = [], current = null, pending = null, hudStep = null;
 const camPos = new THREE.Vector3(), camTgt = new THREE.Vector3();
@@ -963,11 +963,13 @@ async function init() {
     if (e.target.closest("#notes-show")) { setNotesHidden(false); return; }
     if (e.target.closest("#view-reset")) { wantYaw = wantTilt = 0; updateViewTools(); return; }
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
-    const el = $(a.getAttribute("href")); if (!el) return;
-    e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: a.getAttribute("href") === "#trails" ? "center" : "start" });
+    let href = a.getAttribute("href");
+    if (href === "#journey-start" && !$(href)) href = "#trails";   // no trail begun yet: go to the picker to choose one
+    const el = $(href); if (!el) return;
+    e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: href === "#trails" ? "center" : "start" });
   });
 
-  buildJourney(INFO[chosen]);
+  if (journeyId) buildJourney(INFO[journeyId]);   // only a shared link opens on a journey; otherwise it waits for "Begin the trail"
   collectSteps();
   applyViewOffset(); camera.updateProjectionMatrix();
   activate(treks[BRAND]);
