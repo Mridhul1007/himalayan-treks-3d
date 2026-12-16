@@ -898,13 +898,19 @@ function areasOf(list) {
   return areas;
 }
 
+// count an event in GoatCounter (once its script has loaded; a blocked counter just counts nothing)
+function track(name) {
+  const go = () => window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: name, title: name, event: true });
+  if (window.goatcounter && window.goatcounter.count) go(); else addEventListener("load", go, { once: true });
+}
+
 async function init() {
   const [data, manifest] = await Promise.all([loadJSON("data/treks.json"), loadJSON("data/terrain/manifest.json")]);
   DATA = data; MANIFEST = manifest;
   data.treks.forEach((t) => { INFO[t.id] = t; });
   // a shared link (?trek=<id>, as the trail pages use) opens straight on that trail's journey
   const linked = new URLSearchParams(location.search).get("trek");
-  if (linked && INFO[linked]) chosen = preview = shown = journeyId = linked;
+  if (linked && INFO[linked]) { chosen = preview = shown = journeyId = linked; track(`trail-link/${linked}`); }
   const areas = areasOf(data.treks);
   await Promise.all([loadTrek(BRAND), loadTrek(chosen)]);
   GLOBE = new Globe(data.treks, areas);
@@ -947,6 +953,7 @@ async function init() {
     try { await loadTrek(chosen); } finally { btn.disabled = false; }
     journeyId = chosen; buildJourney(INFO[chosen]); collectSteps(); onScroll();
     history.replaceState(null, "", `?trek=${encodeURIComponent(chosen)}`);
+    track(`begin/${chosen}`);
     $("#journey-start").scrollIntoView({ behavior: "smooth", block: "center" });
   });
   document.addEventListener("click", (e) => {
@@ -977,6 +984,7 @@ async function init() {
 
 // share the trail's own page, which carries a preview card for WhatsApp, Instagram, X and Reddit
 async function shareTrail(btn) {
+  track(`share/${journeyId}`);
   const t = INFO[journeyId], url = new URL(`treks/${journeyId}/`, location.href).href;
   try {
     if (navigator.share) { await navigator.share({ title: `${t.name} trek`, text: `${t.name}: ${t.subtitle}. Walk it in 3D.`, url }); return; }
