@@ -3,7 +3,7 @@
 
 Writes, for search engines and link previews:
   treks/index.html          every trail, grouped by region
-  treks/<id>/index.html     one plain page per trail: intro, stats, stops, and a link into the 3D view
+  treks/<id>/index.html     one plain page per trail: intro, stats, getting there, permits, gear, stops, and a link into the 3D view
   assets/og/<id>.jpg        a 1200x630 link-preview card per trail (top-down terrain, the route, the name)
   sitemap.xml, robots.txt
 
@@ -47,6 +47,45 @@ def lessons():
         for m in re.finditer(r'^\s*(\w+):\s*\["(.*?)",\s*"(.*?)"\],?\s*$', block.group(1), re.M):
             out[m.group(1)] = (m.group(2), m.group(3))
     return out
+
+
+def load_plan():
+    """getting there, permits and the gear bag per trail (data/plan.json), or None"""
+    f = ROOT / "data/plan.json"
+    return json.loads(f.read_text()) if f.exists() else None
+
+
+def gear_bag(P, kit):
+    """the shared kits stack up to a trail's level, each adding items and dropping the ones it replaces
+    (same rules as gearBag in js/main.js); the expedition kit stands alone"""
+    levels = P["order"][: P["order"].index(kit) + 1] if kit in P["order"] else [kit]
+    groups = {}
+    for k in levels:
+        K = P["kits"][k]
+        for d in K.get("drop", []):
+            for g in groups.values():
+                if d in g:
+                    g.remove(d)
+        for g, items in K["groups"].items():
+            groups.setdefault(g, []).extend(items)
+    return {**P["kits"][kit], "groups": groups}
+
+
+def plan_html(t, P):
+    p = P and P["treks"].get(t["id"])
+    if not p:
+        return ""
+    bag = gear_bag(P, p["kit"])
+    lst = lambda name, items, cls="": f'<div class="{cls}"><h3>{e(name)}</h3><ul>{"".join(f"<li>{e(i)}</li>" for i in items)}</ul></div>'
+    cols = (lst("For this trail", p["add"], "extra") if p["add"] else "") + "".join(lst(g, i) for g, i in bag["groups"].items())
+    return f"""<h2>Before you go</h2>
+  <dl class="plan">
+    <div><dt>Getting there</dt><dd>{e(p['reach'])}</dd></div>
+    <div><dt>Permits</dt><dd>{e(p['permits'])}</dd></div>
+  </dl>
+  <h3 class="gear-title">Gear bag <small>{e(bag['label'])} kit · {e(bag['pack'])} · {e(bag['weight'])}</small></h3>
+  <div class="gear">{cols}</div>
+  <p class="plan-note">{e(P['note'])}</p>"""
 
 
 def group_of(t):
@@ -119,7 +158,7 @@ def footer(R):
 </footer>"""
 
 
-def trek_page(t, L, by_area, has_img):
+def trek_page(t, L, by_area, has_img, P=None):
     st = t["stats"]
     url = f"{SITE}treks/{t['id']}/"
     img = f"{SITE}assets/og/{t['id']}.jpg" if has_img else f"{SITE}assets/og.jpg"
@@ -179,6 +218,7 @@ def trek_page(t, L, by_area, has_img):
     <div><dt>Best season</dt><dd>{e(st['season'])}</dd></div>
   </dl>
   {f'<aside class="lesson"><span>What this trail teaches{f" · <b>{VALUES[les[0]]}</b>" if les[0] in VALUES else ""}</span><strong>{e(les[0])}</strong><p>{e(les[1])}</p></aside>' if les else ''}
+  {plan_html(t, P)}
   <h2>The route, stop by stop</h2>
   <ol class="stops">{stop_html}</ol>
   {seg_notes}
@@ -325,6 +365,7 @@ def main():
     only = [a for a in sys.argv[1:] if not a.startswith("--")]
     treks = json.loads((ROOT / "data/treks.json").read_text())["treks"]
     L = lessons()
+    P = load_plan()
     by_area = {}
     for t in treks:
         by_area.setdefault(t["area"], []).append(t)
@@ -334,7 +375,7 @@ def main():
             card_image(t, img)
         page = ROOT / f"treks/{t['id']}/index.html"
         page.parent.mkdir(parents=True, exist_ok=True)
-        page.write_text(trek_page(t, L, by_area, img.exists()))
+        page.write_text(trek_page(t, L, by_area, img.exists(), P))
     (ROOT / "treks/index.html").write_text(index_page(treks, by_area))
     today = date.today().isoformat()
     urls = [SITE, f"{SITE}treks/"] + [f"{SITE}treks/{t['id']}/" for t in treks]

@@ -10,6 +10,10 @@ The page scrolls through:
 5. **Trail picker**: choose a region, then a trail. Moving through either dropdown swaps the background to a silhouette of that trail's start, seen at dusk.
 6. **The journey**: the chosen trek on 3D terrain from real elevation data. The camera flies camp to camp, the route draws itself in, and cards cascade in with each landmark and what the trail teaches. On a phone each note has a small Hide button (or swipe it sideways) to put the notes away and follow the route on the map alone, with a faint Show notes button to bring them back. Dragging sideways on the map turns the view around (and then up or down tilts it a little, toward the peaks or more overhead, never below the model), with every stop on the route still labelled, and Reset view straightens it. At the trail's end the camera rises over the whole route, and a card shows a static map of it with every stop numbered, plus a button to replay the walk.
 
+## Before you go
+
+Every trail has a *Plan the trip* card right after its overview (and a *Before you go* section on its trail page): how to reach the trailhead, the permits it needs, and a gear bag with a packing list. They come from `data/plan.json`. Gear is not written per trail: four shared kits stack up (day hike, then teahouse/hut, camping, high pass above about 5,000 m), each adding items and dropping the ones it replaces, with a separate expedition kit for the 8,000 m summits. Each trail names its kit and adds a few items of its own (microspikes for winter snow, leech socks in the monsoon). Permit rules change often, so re-check them now and then and update the note's date.
+
 ## Trail pages, links and previews
 
 Besides the 3D page, every trail has a plain page at `treks/<id>/` (intro, stats, each stop, nearby trails) and `treks/` lists them all. These are what search engines index and what a shared link shows: each has its own title, description, structured data and a 1200×630 preview card (`assets/og/<id>.jpg`: the route on top-down terrain). `?trek=<id>` on the 3D page opens straight on that trail's journey, and the end card has a Share button.
