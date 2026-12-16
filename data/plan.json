@@ -529,6 +529,49 @@
     "Euros and Swiss francs in cash"
    ]
   },
+  "altavia1": {
+   "reach": "Fly to Venice or Innsbruck, then train and bus via Dobbiaco to Lago di Braies. At the end, a bus from La Pissa to Belluno and a train to Venice.",
+   "permits": "No permit. Book rifugi months ahead for July and August; parking and road access to Lago di Braies are limited in summer.",
+   "kit": "lodge",
+   "add": [
+    "Euros in cash: not every rifugio takes cards"
+   ]
+  },
+  "gr20": {
+   "reach": "Fly or take the ferry to Calvi, then a taxi or shuttle to Calenzana. From Conca, a shuttle to Porto-Vecchio.",
+   "permits": "No permit, but every night must be booked online with the Parc naturel régional de Corse, bivouac pitches included. Wild camping is forbidden. Refuges are staffed from mid May to early October.",
+   "kit": "camp",
+   "add": [
+    "Gloves for the chains and slabs",
+    "Euros in cash"
+   ]
+  },
+  "laugavegur": {
+   "reach": "Fly to Keflavík, then a highland bus from Reykjavík to Landmannalaugar (about 4 h, summer only). Buses leave Þórsmörk for Reykjavík.",
+   "permits": "No permit. Huts and campsites are booked with Ferðafélag Íslands and sell out early, often in packages walked north to south.",
+   "kit": "lodge",
+   "add": [
+    "River-crossing sandals",
+    "Windproof and waterproof shell"
+   ]
+  },
+  "whw": {
+   "reach": "Train from Glasgow Queen Street to Milngavie (25 min). From Fort William, train or bus back to Glasgow.",
+   "permits": "No permit. From March to September, camping beside Loch Lomond needs a camping permit from the national park.",
+   "kit": "lodge",
+   "add": [
+    "Midge head net and repellent (Jun to Aug)"
+   ]
+  },
+  "hauteroute": {
+   "reach": "Fly to Geneva, then shuttle to Chamonix. From Zermatt, train to Visp and on to Geneva or Zurich.",
+   "permits": "No permit. Book huts and hotels well ahead for July and August, and carry a passport for France and Switzerland.",
+   "kit": "lodge",
+   "add": [
+    "Swiss francs in cash",
+    "Microspikes early in the season"
+   ]
+  },
   "kilimanjaro": {
    "reach": "Fly to Kilimanjaro International Airport, 1 h by road to Moshi; your operator drives you to Machame Gate.",
    "permits": "Park fees (a US$70 a day conservation fee plus camping and rescue fees, with VAT) are paid through a licensed operator: independent climbing is not allowed.",
@@ -549,6 +592,64 @@
    "kit": "lodge",
    "add": [
     "Windproof shell: gusts can top 100 km/h"
+   ]
+  },
+  "salkantay": {
+   "reach": "Fly to Cusco and rest two days; operators drive via Mollepata to Soraypampa (about 4 h). Back from Aguas Calientes by train to Ollantaytambo or Cusco.",
+   "permits": "No permit for the trek. Machu Picchu entry is timed and capped, so buy the ticket well ahead.",
+   "kit": "camp",
+   "add": [
+    "Rain shell for the cloud forest"
+   ]
+  },
+  "santacruz": {
+   "reach": "Bus from Lima to Huaraz (about 8 h) and rest there two days, then a colectivo via Caraz to Cashapampa.",
+   "permits": "Pay the Huascarán National Park entry (sold in Huaraz or at the checkpoints) and carry your passport. Park rules on licensed guides change, so check before going alone.",
+   "kit": "camp",
+   "add": [
+    "Warm sleeping bag: nights below freezing"
+   ]
+  },
+  "fitzroy": {
+   "reach": "Fly to El Calafate, then a bus to El Chaltén (about 3 h).",
+   "permits": "No permit and no booking for the free campsites. Los Glaciares National Park charges an entry fee; check current rates in El Chaltén.",
+   "kit": "camp",
+   "add": [
+    "Windproof shell: Patagonian gusts top 100 km/h"
+   ]
+  },
+  "rim2rim": {
+   "reach": "Fly to Las Vegas or Phoenix. A seasonal shuttle runs between the South and North Rims (about 4.5 h).",
+   "permits": "A day hike needs no permit. Any night below the rim needs a backcountry permit, applied for months ahead, or a lottery place at Phantom Ranch. The North Rim reopened in 2026 with limited services after the 2025 fire: check the park's status page first.",
+   "kit": "camp",
+   "add": [
+    "Water bottles for 3 to 4 L, and electrolytes",
+    "Sun hat: over 40 °C at the bottom in summer"
+   ]
+  },
+  "halfdome": {
+   "reach": "Fly to Fresno or San Francisco, then drive or take the YARTS bus to Yosemite Valley.",
+   "permits": "The cables need a permit, by preseason lottery in March or a daily lottery two days ahead, capped at 300 people a day. A night in the wilderness needs a wilderness permit, and summer park entry may need a reservation.",
+   "kit": "day",
+   "add": [
+    "Grippy gloves for the cables",
+    "Headlamp for the dawn start"
+   ]
+  },
+  "wonderland": {
+   "reach": "Fly to Seattle, then about 2.5 h by car to Longmire. Rent a car; there is no public transport.",
+   "permits": "A wilderness permit is required for every night, mostly by an early-access lottery in February and reservations from March. Walk-up permits are limited. Camps have bear poles for food.",
+   "kit": "camp",
+   "add": [
+    "Microspikes until mid July"
+   ]
+  },
+  "berglake": {
+   "reach": "Fly to Edmonton or Kamloops, then drive to Mount Robson Visitor Centre (about 4 h from Edmonton, near Valemount).",
+   "permits": "Reserve campsites with BC Parks for every night from late May to late September; booking opens in early winter and sells out quickly.",
+   "kit": "camp",
+   "add": [
+    "Bear spray"
    ]
   },
   "fuji": {
