@@ -2201,6 +2201,89 @@
    ]
   },
   {
+   "id": "miyar",
+   "name": "Miyar Valley",
+   "subtitle": "Through Lahaul's flower meadows to the Miyar glacier",
+   "region": "Lahaul and Spiti, Himachal Pradesh",
+   "country": "India",
+   "area": "Himachal Pradesh",
+   "accent": "#8fc4a4",
+   "stats": {
+    "duration": "6 to 8 days",
+    "maxAlt": "about 4,000 m (Miyar glacier snout)",
+    "distance": "about 30 km each way from Khanjar",
+    "difficulty": "Moderate",
+    "season": "Jun to Sep"
+   },
+   "intro": "A long, quiet valley in western Lahaul, between the Pir Panjal and the Great Himalaya. From Khanjar, the last village, the trail follows the Miyar Nala north through wide meadows of summer flowers and past granite walls to the snout of the Miyar glacier. Beyond it, the glacier leads on over Kang La into Zanskar.",
+   "lesson": [
+    "Walk it for its own sake",
+    "Miyar has no famous summit at its end and few trekkers on its trail. What it gives is the walk itself: the meadows, the granite and the slow rise to the ice."
+   ],
+   "biome": {
+    "snow": 5000,
+    "arid": 0.5,
+    "sun": 210,
+    "tree": 3500
+   },
+   "peaks": [
+    [
+     "Tharang II",
+     32.838,
+     76.9448,
+     6011
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Khanjar to the Miyar glacier",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Khanjar",
+       "lat": 32.8719,
+       "lon": 76.8585,
+       "alt": 3500,
+       "landmark": true,
+       "text": "The last village of the Miyar valley, where the road up from Udaipur ends. Khanjar and Shukto sit on terraces of barley and peas above the Miyar Nala."
+      },
+      {
+       "name": "Thanpattan",
+       "lat": 32.903,
+       "lon": 76.892,
+       "alt": 3700,
+       "landmark": true,
+       "text": "The valley floor opens into a long, flat meadow where Gaddi shepherds bring their flocks in summer, with granite walls rising on both sides."
+      },
+      {
+       "name": "Gumba",
+       "lat": 32.943,
+       "lon": 76.896,
+       "alt": 3850,
+       "landmark": true,
+       "text": "A camp where the Gumba Nala comes in from the east. In July and August the meadows here are thick with flowers, which is why Miyar is called the valley of flowers of Lahaul."
+      },
+      {
+       "name": "Zardung",
+       "lat": 32.98,
+       "lon": 76.853,
+       "alt": 3870,
+       "landmark": true,
+       "text": "A grassy camp beneath the granite towers that bring climbers to Miyar, a valley sometimes called the Yosemite of India."
+      },
+      {
+       "name": "Kesar Yon Chhap",
+       "lat": 33.038,
+       "lon": 76.797,
+       "alt": 4000,
+       "landmark": true,
+       "text": "Glacial lakes at the snout of the Miyar glacier, one of the longest in Lahaul. The ice runs on north for more than 20 km to Kang La (about 5,450 m), the pass to Zanskar."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "harkidun",
    "name": "Har Ki Dun",
    "subtitle": "The valley of the gods",

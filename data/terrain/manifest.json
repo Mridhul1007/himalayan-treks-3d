@@ -321,6 +321,20 @@
   "minAlt": 3951,
   "maxAlt": 6240
  },
+ "miyar": {
+  "id": "miyar",
+  "w": 347,
+  "h": 512,
+  "north": 33.08322022248349,
+  "south": 32.8266797775165,
+  "west": 76.74347165204372,
+  "east": 76.94952834795627,
+  "widthKm": 19.247,
+  "heightKm": 28.366,
+  "zoom": 12,
+  "minAlt": 3046,
+  "maxAlt": 6153
+ },
  "harkidun": {
   "id": "harkidun",
   "w": 512,
