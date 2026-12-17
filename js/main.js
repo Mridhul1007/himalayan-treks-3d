@@ -787,19 +787,35 @@ function dropdown(root, onPreview, onPick) {
     const cur = opts.find((o) => o.value === val);
     label.textContent = cur ? cur.label : "";
   }
-  function open() { root.classList.add("open"); btn.setAttribute("aria-expanded", "true"); setActive(Math.max(0, items.findIndex((o) => o.value === value))); list.focus(); }
+  function open() {
+    // on a short screen the page moves up to make room for the list (keeping the button clear of the brand bar),
+    // and the list is never taller than the room left, so all of it can be reached and scrolled
+    const want = Math.min(320, list.scrollHeight + 2), r = btn.getBoundingClientRect();
+    let room = innerHeight - r.bottom - 22;
+    if (room < want) {
+      const lift = Math.max(0, Math.min(want - room, r.top - 90));
+      if (lift) { scrollBy({ top: lift, behavior: "smooth" }); room += lift; }
+    }
+    root.style.setProperty("--dd-max", `${Math.max(150, Math.round(room))}px`);
+    root.classList.add("open"); btn.setAttribute("aria-expanded", "true");
+    setActive(Math.max(0, items.findIndex((o) => o.value === value)));
+    list.focus({ preventScroll: true });
+  }
   function close(revert = true) { root.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); if (revert) onPreview(value, true); btn.focus({ preventScroll: true }); }
   function setActive(i) {
     active = clamp(i, 0, items.length - 1);
     [...list.children].forEach((li, k) => li.classList.toggle("active", k === active));
     const li = list.children[active]; if (!li) return;
     list.setAttribute("aria-activedescendant", li.id);
-    li.scrollIntoView({ block: "nearest" });
+    // keep the row in view inside the list only (scrollIntoView would also move the page)
+    if (li.offsetTop < list.scrollTop) list.scrollTop = li.offsetTop;
+    else if (li.offsetTop + li.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = li.offsetTop + li.offsetHeight - list.clientHeight;
     onPreview(items[active].value, false);
   }
   function pick(i) { value = items[i].value; label.textContent = items[i].label; [...list.children].forEach((li, k) => li.setAttribute("aria-selected", k === i)); close(false); onPick(value); }
   btn.addEventListener("click", () => (root.classList.contains("open") ? close() : open()));
-  list.addEventListener("mousemove", (e) => { const li = e.target.closest("li"); if (li && +li.dataset.i !== active) setActive(+li.dataset.i); });
+  // hover follows a mouse only: on a phone a tap would otherwise count as a hover first, and need a second tap
+  list.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; const li = e.target.closest("li"); if (li && +li.dataset.i !== active) setActive(+li.dataset.i); });
   list.addEventListener("click", (e) => { const li = e.target.closest("li"); if (li) pick(+li.dataset.i); });
   list.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown") { e.preventDefault(); setActive(active + 1); }
@@ -1218,10 +1234,12 @@ function initLookAround() {
   };
   // while turning, a finger moving up or down tilts the map instead of scrolling the page
   // (a sideways start claims the whole gesture before the browser can begin scrolling; a vertical start scrolls as usual)
-  addEventListener("touchmove", (e) => {
+  // Only on the journey, so the rest of the page scrolls without waiting on this, and only for a clearly sideways
+  // start: a finger's first wobble is often a few pixels sideways, and cancelling it would freeze the scroll in iOS Safari.
+  $("#journey").addEventListener("touchmove", (e) => {
     if (!g || !e.cancelable) return;
     const t = e.touches[0], dx = Math.abs(t.clientX - g.x), dy = Math.abs(t.clientY - g.y);
-    if (g.mode || (dx > 3 && dx > dy * 1.3)) e.preventDefault();
+    if (g.mode || (dx > 8 && dx > dy * 1.3)) e.preventDefault();
   }, { passive: false });
   addEventListener("pointerup", end);
   addEventListener("pointercancel", end);
