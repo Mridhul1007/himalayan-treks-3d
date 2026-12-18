@@ -26,7 +26,8 @@
        "lon": 83.8059,
        "alt": 2012,
        "landmark": true,
-       "text": "A large Gurung village of slate-roofed stone houses facing Annapurna South and Machhapuchhre. The Gurung Museum tells the story of the region's famous Gurkha soldiers."
+       "text": "A large Gurung village of slate-roofed stone houses facing Annapurna South and Machhapuchhre. The Gurung Museum tells the story of the region's famous Gurkha soldiers.",
+       "day": 1
       },
       {
        "name": "Komrong Danda",
@@ -40,7 +41,8 @@
        "lon": 83.8167,
        "alt": 2170,
        "landmark": true,
-       "text": "Gateway to the Sanctuary, perched on a ridge above the Chhomrong Khola. Past here, the ACAP checkpoint keeps the upper valley meat-free and low-impact. Thousands of stone steps lead down, and back up."
+       "text": "Gateway to the Sanctuary, perched on a ridge above the Chhomrong Khola. Past here, the ACAP checkpoint keeps the upper valley meat-free and low-impact. Thousands of stone steps lead down, and back up.",
+       "day": 2
       },
       {
        "name": "Sinuwa",
@@ -54,7 +56,8 @@
        "lon": 83.8475,
        "alt": 2310,
        "landmark": true,
-       "text": "Deep inside the Modi Khola gorge, wrapped in bamboo and rhododendron. Langurs are common in the canopy. Sunlight reaches the valley floor for only a few hours a day."
+       "text": "Deep inside the Modi Khola gorge, wrapped in bamboo and rhododendron. Langurs are common in the canopy. Sunlight reaches the valley floor for only a few hours a day.",
+       "day": 3
       },
       {
        "name": "Dovan",
@@ -74,7 +77,8 @@
        "lon": 83.8794,
        "alt": 3230,
        "landmark": true,
-       "text": "The forest ends and the gorge narrows. This stretch is the avalanche zone of the route: in late winter and spring, trekkers cross early in the morning before the slopes warm up."
+       "text": "The forest ends and the gorge narrows. This stretch is the avalanche zone of the route: in late winter and spring, trekkers cross early in the morning before the slopes warm up.",
+       "day": 4
       },
       {
        "name": "Machhapuchhre Base Camp",
@@ -82,7 +86,8 @@
        "lon": 83.8839,
        "alt": 3700,
        "landmark": true,
-       "text": "MBC sits beneath the fishtail summit of Machhapuchhre (6,993 m), a sacred mountain to Shiva that has never been officially climbed. Climbing it has been banned since 1964."
+       "text": "MBC sits beneath the fishtail summit of Machhapuchhre (6,993 m), a sacred mountain to Shiva that has never been officially climbed. Climbing it has been banned since 1964.",
+       "day": 5
       },
       {
        "name": "Annapurna Base Camp",
@@ -90,7 +95,8 @@
        "lon": 83.878,
        "alt": 4130,
        "landmark": true,
-       "text": "The heart of the Sanctuary. At sunrise the 3,000 m south face of Annapurna I glows gold, with Annapurna South, Hiunchuli, Gangapurna and Machhapuchhre forming a full circle of ice."
+       "text": "The heart of the Sanctuary. At sunrise the 3,000 m south face of Annapurna I glows gold, with Annapurna South, Hiunchuli, Gangapurna and Machhapuchhre forming a full circle of ice.",
+       "day": 5
       }
      ]
     }
@@ -134,7 +140,8 @@
        "lon": 83.809,
        "alt": 4190,
        "landmark": true,
-       "text": "Reached by helicopter or a long approach from the Kali Gandaki. Expeditions spend weeks here acclimatising and fixing ropes up the north face."
+       "text": "Reached by helicopter or a long approach from the Kali Gandaki. Expeditions spend weeks here acclimatising and fixing ropes up the north face.",
+       "day": 1
       },
       {
        "name": "Camp 1",
@@ -148,7 +155,8 @@
        "lon": 83.817,
        "alt": 5600,
        "landmark": true,
-       "text": "The 'Dutch Rib' and the seracs above Camp 2 are the most dangerous ground on the route. Avalanches off the sickle-shaped ice cliffs sweep the face."
+       "text": "The 'Dutch Rib' and the seracs above Camp 2 are the most dangerous ground on the route. Avalanches off the sickle-shaped ice cliffs sweep the face.",
+       "day": 2
       },
       {
        "name": "Camp 3",
@@ -168,7 +176,8 @@
        "lon": 83.8203,
        "alt": 8091,
        "landmark": true,
-       "text": "The tenth-highest mountain on Earth, and the first 8,000er ever climbed, on 3 June 1950 by Maurice Herzog and Louis Lachenal."
+       "text": "The tenth-highest mountain on Earth, and the first 8,000er ever climbed, on 3 June 1950 by Maurice Herzog and Louis Lachenal.",
+       "day": 5
       }
      ]
     }
@@ -180,7 +189,8 @@
      83.8203,
      8091
     ]
-   ]
+   ],
+   "dayOf": "the summit push"
   },
   {
    "id": "everest",
@@ -208,7 +218,8 @@
        "lon": 86.7314,
        "alt": 2860,
        "landmark": true,
-       "text": "Tenzing-Hillary Airport has a 527 m runway on a 12% slope, ending at a mountain wall. Almost every Everest trek starts with this flight from Kathmandu or Ramechhap."
+       "text": "Tenzing-Hillary Airport has a 527 m runway on a 12% slope, ending at a mountain wall. Almost every Everest trek starts with this flight from Kathmandu or Ramechhap.",
+       "day": 1
       },
       {
        "name": "Phakding",
@@ -228,7 +239,8 @@
        "lon": 86.7144,
        "alt": 3440,
        "landmark": true,
-       "text": "The Sherpa capital, a horseshoe of lodges and shops cut into a hillside. Trekkers spend an acclimatisation day here and hike to the Everest View Hotel for a first look at Everest and Ama Dablam."
+       "text": "The Sherpa capital, a horseshoe of lodges and shops cut into a hillside. Trekkers spend an acclimatisation day here and hike to the Everest View Hotel for a first look at Everest and Ama Dablam.",
+       "day": 2
       },
       {
        "name": "Kyangjuma",
@@ -242,7 +254,8 @@
        "lon": 86.7643,
        "alt": 3867,
        "landmark": true,
-       "text": "The largest monastery in the Khumbu, set on a ridge facing Ama Dablam (6,812 m). Expeditions stop here for blessings before heading to the mountain."
+       "text": "The largest monastery in the Khumbu, set on a ridge facing Ama Dablam (6,812 m). Expeditions stop here for blessings before heading to the mountain.",
+       "day": 4
       },
       {
        "name": "Pangboche",
@@ -256,7 +269,8 @@
        "lon": 86.8312,
        "alt": 4410,
        "landmark": true,
-       "text": "A patchwork of stone-walled barley fields at the mouth of the Imja valley. The second acclimatisation stop, with views up to Island Peak and Lhotse's south face."
+       "text": "A patchwork of stone-walled barley fields at the mouth of the Imja valley. The second acclimatisation stop, with views up to Island Peak and Lhotse's south face.",
+       "day": 5
       },
       {
        "name": "Thukla",
@@ -276,7 +290,8 @@
        "lon": 86.8292,
        "alt": 5164,
        "landmark": true,
-       "text": "The last lodges, on a frozen sandy lakebed. The original 1953 British expedition used it as their base camp."
+       "text": "The last lodges, on a frozen sandy lakebed. The original 1953 British expedition used it as their base camp.",
+       "day": 8
       },
       {
        "name": "Everest Base Camp",
@@ -284,7 +299,8 @@
        "lon": 86.8528,
        "alt": 5364,
        "landmark": true,
-       "text": "A tent city on the Khumbu Glacier in spring. The summit itself is hidden from here; the view is of the Khumbu Icefall tumbling out of the Western Cwm."
+       "text": "A tent city on the Khumbu Glacier in spring. The summit itself is hidden from here; the view is of the Khumbu Icefall tumbling out of the Western Cwm.",
+       "day": 8
       },
       {
        "name": "Kala Patthar",
@@ -292,7 +308,8 @@
        "lon": 86.8285,
        "alt": 5644,
        "landmark": true,
-       "text": "'Black rock', a dark hill above Gorak Shep. The classic sunrise viewpoint for Everest, Nuptse and Changtse, and the highest point of the trek."
+       "text": "'Black rock', a dark hill above Gorak Shep. The classic sunrise viewpoint for Everest, Nuptse and Changtse, and the highest point of the trek.",
+       "day": 9
       }
      ]
     }
@@ -366,7 +383,8 @@
        "lon": 86.8528,
        "alt": 5364,
        "landmark": true,
-       "text": "Home for about two months in spring. Climbers acclimatise with rotations up to Camps 2 and 3, sleeping a little higher each time, before waiting for the weather window for the summit push."
+       "text": "Home for about two months in spring. Climbers acclimatise with rotations up to Camps 2 and 3, sleeping a little higher each time, before waiting for the weather window for the summit push.",
+       "day": 1
       },
       {
        "name": "Khumbu Icefall",
@@ -374,7 +392,8 @@
        "lon": 86.868,
        "alt": 5700,
        "landmark": true,
-       "text": "A moving maze of seracs and crevasses crossed on ladders fixed by the 'Icefall Doctors'. Climbers move through before dawn, when the ice is most stable."
+       "text": "A moving maze of seracs and crevasses crossed on ladders fixed by the 'Icefall Doctors'. Climbers move through before dawn, when the ice is most stable.",
+       "day": 1
       },
       {
        "name": "Camp 1",
@@ -388,7 +407,8 @@
        "lon": 86.901,
        "alt": 6400,
        "landmark": true,
-       "text": "Advanced base camp in the 'Valley of Silence', a glacial valley that can be brutally hot on clear days, walled by Everest, Lhotse and Nuptse."
+       "text": "Advanced base camp in the 'Valley of Silence', a glacial valley that can be brutally hot on clear days, walled by Everest, Lhotse and Nuptse.",
+       "day": 1
       },
       {
        "name": "Camp 3 (Lhotse Face)",
@@ -402,7 +422,8 @@
        "lon": 86.9295,
        "alt": 7906,
        "landmark": true,
-       "text": "A windswept saddle between Everest and Lhotse, well inside the 'death zone'. Summit pushes leave here around midnight."
+       "text": "A windswept saddle between Everest and Lhotse, well inside the 'death zone'. Summit pushes leave here around midnight.",
+       "day": 4
       },
       {
        "name": "The Balcony",
@@ -422,11 +443,13 @@
        "lon": 86.925,
        "alt": 8849,
        "landmark": true,
-       "text": "Sagarmatha in Nepali, Chomolungma in Tibetan. The highest point on Earth, remeasured jointly by Nepal and China in 2020 at 8,848.86 m."
+       "text": "Sagarmatha in Nepali, Chomolungma in Tibetan. The highest point on Earth, remeasured jointly by Nepal and China in 2020 at 8,848.86 m.",
+       "day": 5
       }
      ]
     }
-   ]
+   ],
+   "dayOf": "the summit push"
   },
   {
    "id": "dolpo",
@@ -454,7 +477,8 @@
        "lon": 82.8167,
        "alt": 2475,
        "landmark": true,
-       "text": "A small airstrip reached by flights from Nepalgunj, the starting point for almost every Dolpo trek."
+       "text": "A small airstrip reached by flights from Nepalgunj, the starting point for almost every Dolpo trek.",
+       "day": 1
       },
       {
        "name": "Dunai",
@@ -462,7 +486,8 @@
        "lon": 82.9,
        "alt": 2140,
        "landmark": true,
-       "text": "The district headquarters of Dolpa, on the Thuli Bheri river. Permits are checked here before entering Shey Phoksundo National Park."
+       "text": "The district headquarters of Dolpa, on the Thuli Bheri river. Permits are checked here before entering Shey Phoksundo National Park.",
+       "day": 1
       },
       {
        "name": "Sulighat",
@@ -488,7 +513,8 @@
        "lon": 82.9447,
        "alt": 3640,
        "landmark": true,
-       "text": "A Bön village of flat-roofed stone houses at the lake's outlet, just above Nepal's highest waterfall (about 167 m)."
+       "text": "A Bön village of flat-roofed stone houses at the lake's outlet, just above Nepal's highest waterfall (about 167 m).",
+       "day": 4
       },
       {
        "name": "Phoksundo Lake",
@@ -496,7 +522,8 @@
        "lon": 82.95,
        "alt": 3611,
        "landmark": true,
-       "text": "Formed by an ancient landslide dam, about 145 m deep and turquoise from glacial minerals. There are no aquatic animals, and the lake is sacred to the Bön faith. The Tshowa gompa on the shore is about 900 years old."
+       "text": "Formed by an ancient landslide dam, about 145 m deep and turquoise from glacial minerals. There are no aquatic animals, and the lake is sacred to the Bön faith. The Tshowa gompa on the shore is about 900 years old.",
+       "day": 4
       }
      ]
     },
@@ -511,7 +538,8 @@
        "lon": 82.935,
        "alt": 3720,
        "landmark": true,
-       "text": "The 'Devil's trail' from Snow Leopard: a narrow ledge cut into the cliffs high above the western shore, too narrow for yaks."
+       "text": "The 'Devil's trail' from Snow Leopard: a narrow ledge cut into the cliffs high above the western shore, too narrow for yaks.",
+       "day": 6
       },
       {
        "name": "Phoksundo Khola camp",
@@ -525,7 +553,8 @@
        "lon": 83.015,
        "alt": 5360,
        "landmark": true,
-       "text": "The highest pass of the circuit, a steep scree climb to a prayer-flag col with views across the brown, wind-carved plateau of Upper Dolpo."
+       "text": "The highest pass of the circuit, a steep scree climb to a prayer-flag col with views across the brown, wind-carved plateau of Upper Dolpo.",
+       "day": 8
       },
       {
        "name": "Shey Gompa",
@@ -533,7 +562,8 @@
        "lon": 83.06,
        "alt": 4390,
        "landmark": true,
-       "text": "A Kagyu monastery beneath Crystal Mountain, a peak pilgrims circle during the full-moon festival held every twelve years. This is the 'Shey' in Shey Phoksundo."
+       "text": "A Kagyu monastery beneath Crystal Mountain, a peak pilgrims circle during the full-moon festival held every twelve years. This is the 'Shey' in Shey Phoksundo.",
+       "day": 8
       },
       {
        "name": "Saldang La",
@@ -547,7 +577,8 @@
        "lon": 83.16,
        "alt": 4430,
        "landmark": true,
-       "text": "A red-walled gompa built into the cliff face above the Namgung Khola."
+       "text": "A red-walled gompa built into the cliff face above the Namgung Khola.",
+       "day": 10
       },
       {
        "name": "Saldang",
@@ -555,7 +586,8 @@
        "lon": 83.21,
        "alt": 3770,
        "landmark": true,
-       "text": "The largest village of Upper Dolpo, spread across a terraced slope above the Nagon Khola. Its people live by barley farming and salt-for-grain yak caravans to Tibet."
+       "text": "The largest village of Upper Dolpo, spread across a terraced slope above the Nagon Khola. Its people live by barley farming and salt-for-grain yak caravans to Tibet.",
+       "day": 11
       },
       {
        "name": "Sibu",
@@ -581,7 +613,8 @@
        "lon": 83.165,
        "alt": 4040,
        "landmark": true,
-       "text": "A wide valley of Bön and Nyingma villages with some of the highest permanent settlements in Nepal, and a school run by a French NGO."
+       "text": "A wide valley of Bön and Nyingma villages with some of the highest permanent settlements in Nepal, and a school run by a French NGO.",
+       "day": 15
       },
       {
        "name": "Numa La",
@@ -589,7 +622,8 @@
        "lon": 83.03,
        "alt": 5190,
        "landmark": true,
-       "text": "Numa La and Baga La, two high passes on the way back to Phoksundo, give the best views of Dhaulagiri's northern ranges."
+       "text": "Numa La and Baga La, two high passes on the way back to Phoksundo, give the best views of Dhaulagiri's northern ranges.",
+       "day": 18
       },
       {
        "name": "Baga La",
@@ -634,7 +668,8 @@
        "lon": 78.1832,
        "alt": 1950,
        "landmark": true,
-       "text": "A small village in Govind Wildlife Sanctuary, a long day's drive from Dehradun. Base for Kedarkantha, Har Ki Dun and Phulara Ridge."
+       "text": "A small village in Govind Wildlife Sanctuary, a long day's drive from Dehradun. Base for Kedarkantha, Har Ki Dun and Phulara Ridge.",
+       "day": 1
       },
       {
        "name": "Juda ka Talab",
@@ -642,7 +677,8 @@
        "lon": 78.172,
        "alt": 2700,
        "landmark": true,
-       "text": "A small lake in a forest clearing that freezes over in winter. Legend says it formed from Shiva's matted locks."
+       "text": "A small lake in a forest clearing that freezes over in winter. Legend says it formed from Shiva's matted locks.",
+       "day": 2
       },
       {
        "name": "Kedarkantha Base",
@@ -650,7 +686,8 @@
        "lon": 78.17,
        "alt": 3400,
        "landmark": true,
-       "text": "Open meadows ringed by tall pines, with the summit ridge directly above. Camp for the night before the summit push."
+       "text": "Open meadows ringed by tall pines, with the summit ridge directly above. Camp for the night before the summit push.",
+       "day": 3
       },
       {
        "name": "Kedarkantha summit",
@@ -658,7 +695,8 @@
        "lon": 78.1784,
        "alt": 3810,
        "landmark": true,
-       "text": "Reached at sunrise after a 3 to 4 hour climb up a snowy ridge. A small Shiva shrine marks the top."
+       "text": "Reached at sunrise after a 3 to 4 hour climb up a snowy ridge. A small Shiva shrine marks the top.",
+       "day": 4
       },
       {
        "name": "Hargaon",
@@ -703,7 +741,8 @@
        "lon": 77.239,
        "alt": 3050,
        "landmark": true,
-       "text": "A short drive above Manali through hairpin bends. The trail starts among maple and birch forest beside the Rani Nallah."
+       "text": "A short drive above Manali through hairpin bends. The trail starts among maple and birch forest beside the Rani Nallah.",
+       "day": 1
       },
       {
        "name": "Chika",
@@ -717,7 +756,8 @@
        "lon": 77.33,
        "alt": 3600,
        "landmark": true,
-       "text": "'Heap of sand': a wide, flat riverbed at the foot of the pass, with Indrasan and Deo Tibba in view."
+       "text": "'Heap of sand': a wide, flat riverbed at the foot of the pass, with Indrasan and Deo Tibba in view.",
+       "day": 2
       },
       {
        "name": "Hampta Pass",
@@ -725,7 +765,8 @@
        "lon": 77.37,
        "alt": 4270,
        "landmark": true,
-       "text": "Standing on the pass, the green Kullu valley lies behind you and the brown, barren mountains of Lahaul spread out ahead."
+       "text": "Standing on the pass, the green Kullu valley lies behind you and the brown, barren mountains of Lahaul spread out ahead.",
+       "day": 3
       },
       {
        "name": "Shea Goru",
@@ -739,7 +780,8 @@
        "lon": 77.44,
        "alt": 3360,
        "landmark": true,
-       "text": "A camp at the meeting of the Chandra river and the road to Spiti. Here the trek ends and the drive to Chandratal begins."
+       "text": "A camp at the meeting of the Chandra river and the road to Spiti. Here the trek ends and the drive to Chandratal begins.",
+       "day": 4
       }
      ]
     }
@@ -772,7 +814,8 @@
        "lon": 79.628,
        "alt": 2300,
        "landmark": true,
-       "text": "A small hill town and the base for Roopkund and Brahmatal, with views of Nanda Ghunti."
+       "text": "A small hill town and the base for Roopkund and Brahmatal, with views of Nanda Ghunti.",
+       "day": 1
       },
       {
        "name": "Didna",
@@ -786,7 +829,8 @@
        "lon": 79.685,
        "alt": 3400,
        "landmark": true,
-       "text": "Rolling alpine meadows stretching for kilometres, among the largest in Asia. Shepherds graze sheep and horses here in summer."
+       "text": "Rolling alpine meadows stretching for kilometres, among the largest in Asia. Shepherds graze sheep and horses here in summer.",
+       "day": 3
       },
       {
        "name": "Bedni Bugyal",
@@ -794,7 +838,8 @@
        "lon": 79.705,
        "alt": 3550,
        "landmark": true,
-       "text": "A meadow with a small lake, Bedni Kund, reflecting Trishul (7,120 m) and Nanda Ghunti. Every twelve years the Nanda Devi Raj Jat pilgrimage passes through."
+       "text": "A meadow with a small lake, Bedni Kund, reflecting Trishul (7,120 m) and Nanda Ghunti. Every twelve years the Nanda Devi Raj Jat pilgrimage passes through.",
+       "day": 3
       },
       {
        "name": "Patar Nachauni",
@@ -808,7 +853,8 @@
        "lon": 79.729,
        "alt": 4300,
        "landmark": true,
-       "text": "A rocky, Mars-like camp beneath the lake. Stone cairns and a small Kalu Vinayak temple mark the approach."
+       "text": "A rocky, Mars-like camp beneath the lake. Stone cairns and a small Kalu Vinayak temple mark the approach.",
+       "day": 5
       },
       {
        "name": "Roopkund",
@@ -816,7 +862,8 @@
        "lon": 79.7314,
        "alt": 5029,
        "landmark": true,
-       "text": "The 'skeleton lake'. Human bones are visible around the shore when the snow melts. Above it, the ridge of Junargali looks out on Trishul."
+       "text": "The 'skeleton lake'. Human bones are visible around the shore when the snow melts. Above it, the ridge of Junargali looks out on Trishul.",
+       "day": 6
       }
      ]
     }
@@ -849,7 +896,8 @@
        "lon": 79.5603,
        "alt": 1830,
        "landmark": true,
-       "text": "Where the Lakshman Ganga meets the Alaknanda, on the road to Badrinath. Pilgrims and trekkers start walking here."
+       "text": "Where the Lakshman Ganga meets the Alaknanda, on the road to Badrinath. Pilgrims and trekkers start walking here.",
+       "day": 1
       },
       {
        "name": "Pulna",
@@ -869,7 +917,8 @@
        "lon": 79.5926,
        "alt": 3050,
        "landmark": true,
-       "text": "The only settlement in the upper valley, a cluster of lodges where the trail splits: left to the Valley of Flowers, right to Hemkund."
+       "text": "The only settlement in the upper valley, a cluster of lodges where the trail splits: left to the Valley of Flowers, right to Hemkund.",
+       "day": 1
       },
       {
        "name": "Valley of Flowers",
@@ -877,7 +926,8 @@
        "lon": 79.605,
        "alt": 3500,
        "landmark": true,
-       "text": "Discovered for the outside world by mountaineer Frank Smythe in 1931. A 10 km long valley carpeted with flowers, with the Pushpawati river running through it."
+       "text": "Discovered for the outside world by mountaineer Frank Smythe in 1931. A 10 km long valley carpeted with flowers, with the Pushpawati river running through it.",
+       "day": 2
       },
       {
        "name": "Ghangaria",
@@ -891,7 +941,8 @@
        "lon": 79.6198,
        "alt": 4329,
        "landmark": true,
-       "text": "A star-shaped gurudwara beside the glacial Hemkund lake, where Guru Gobind Singh is said to have meditated in a former life. The lake is also home to a Lakshman temple."
+       "text": "A star-shaped gurudwara beside the glacial Hemkund lake, where Guru Gobind Singh is said to have meditated in a former life. The lake is also home to a Lakshman temple.",
+       "day": 3
       }
      ]
     }
@@ -924,7 +975,8 @@
        "lon": 75.293,
        "alt": 2730,
        "landmark": true,
-       "text": "Sonamarg, the 'meadow of gold', on the Sindh river. The trail climbs through maple and birch forest to the Nichnai valley."
+       "text": "Sonamarg, the 'meadow of gold', on the Sindh river. The trail climbs through maple and birch forest to the Nichnai valley.",
+       "day": 1
       },
       {
        "name": "Nichnai",
@@ -944,7 +996,8 @@
        "lon": 75.13,
        "alt": 3710,
        "landmark": true,
-       "text": "The first of the great lakes, with its twin Kishansar a short climb above, under the Kishansar peaks. Snow trout swim in the cold water."
+       "text": "The first of the great lakes, with its twin Kishansar a short climb above, under the Kishansar peaks. Snow trout swim in the cold water.",
+       "day": 3
       },
       {
        "name": "Gadsar Pass",
@@ -952,7 +1005,8 @@
        "lon": 75.105,
        "alt": 4200,
        "landmark": true,
-       "text": "The highest point of the trek. Both Vishansar and Kishansar are visible together from the climb up."
+       "text": "The highest point of the trek. Both Vishansar and Kishansar are visible together from the climb up.",
+       "day": 4
       },
       {
        "name": "Gadsar Lake",
@@ -966,7 +1020,8 @@
        "lon": 75.02,
        "alt": 3600,
        "landmark": true,
-       "text": "A chain of seven small lakes ('sat sar') in a boulder-strewn basin near the Line of Control. Army checkpoints check IDs here."
+       "text": "A chain of seven small lakes ('sat sar') in a boulder-strewn basin near the Line of Control. Army checkpoints check IDs here.",
+       "day": 5
       },
       {
        "name": "Zajibal Pass",
@@ -980,7 +1035,8 @@
        "lon": 74.94,
        "alt": 3570,
        "landmark": true,
-       "text": "Twin lakes at the foot of Mount Harmukh (5,142 m), sacred to Kashmiri Pandits. Gangabal is the largest lake of the trek."
+       "text": "Twin lakes at the foot of Mount Harmukh (5,142 m), sacred to Kashmiri Pandits. Gangabal is the largest lake of the trek.",
+       "day": 6
       },
       {
        "name": "Naranag",
@@ -988,7 +1044,8 @@
        "lon": 74.98,
        "alt": 2270,
        "landmark": true,
-       "text": "The trek ends at a group of 8th-century stone temples to Shiva, built in the Kashmiri style."
+       "text": "The trek ends at a group of 8th-century stone temples to Shiva, built in the Kashmiri style.",
+       "day": 7
       }
      ]
     }
@@ -1058,7 +1115,8 @@
        "lon": 84.2423,
        "alt": 2670,
        "landmark": true,
-       "text": "District headquarters of Manang, with hot springs by the river and the first big view of Annapurna II."
+       "text": "District headquarters of Manang, with hot springs by the river and the first big view of Annapurna II.",
+       "day": 2
       },
       {
        "name": "Upper Pisang",
@@ -1066,7 +1124,8 @@
        "lon": 84.153,
        "alt": 3310,
        "landmark": true,
-       "text": "A stone village with a gompa above the valley floor. The landscape turns from pine forest to high, dry country here."
+       "text": "A stone village with a gompa above the valley floor. The landscape turns from pine forest to high, dry country here.",
+       "day": 3
       },
       {
        "name": "Manang",
@@ -1074,7 +1133,8 @@
        "lon": 84.0231,
        "alt": 3540,
        "landmark": true,
-       "text": "The acclimatisation stop: bakeries, a cinema in a yak-hair tent and the Gangapurna glacier lake just outside the village."
+       "text": "The acclimatisation stop: bakeries, a cinema in a yak-hair tent and the Gangapurna glacier lake just outside the village.",
+       "day": 4
       },
       {
        "name": "Yak Kharka",
@@ -1088,7 +1148,8 @@
        "lon": 83.9726,
        "alt": 4450,
        "landmark": true,
-       "text": "The last lodges below the pass. Most people leave around 4 am to cross before the afternoon wind."
+       "text": "The last lodges below the pass. Most people leave around 4 am to cross before the afternoon wind.",
+       "day": 7
       },
       {
        "name": "Thorong La",
@@ -1096,7 +1157,8 @@
        "lon": 83.9388,
        "alt": 5416,
        "landmark": true,
-       "text": "A wide, cold saddle draped in prayer flags between Thorung Peak and Yakawa Kang. The descent is 1,600 m to Muktinath."
+       "text": "A wide, cold saddle draped in prayer flags between Thorung Peak and Yakawa Kang. The descent is 1,600 m to Muktinath.",
+       "day": 8
       },
       {
        "name": "Muktinath",
@@ -1104,7 +1166,8 @@
        "lon": 83.8716,
        "alt": 3760,
        "landmark": true,
-       "text": "A temple sacred to both Hindus and Buddhists, with 108 water spouts and a natural gas flame that burns beside a spring."
+       "text": "A temple sacred to both Hindus and Buddhists, with 108 water spouts and a natural gas flame that burns beside a spring.",
+       "day": 8
       },
       {
        "name": "Jomsom",
@@ -1112,7 +1175,8 @@
        "lon": 83.7305,
        "alt": 2720,
        "landmark": true,
-       "text": "The windy Thakali town in the Kali Gandaki gorge, with an airstrip and apple brandy from Marpha down the valley."
+       "text": "The windy Thakali town in the Kali Gandaki gorge, with an airstrip and apple brandy from Marpha down the valley.",
+       "day": 9
       }
      ]
     }
@@ -1175,7 +1239,8 @@
        "lon": 83.7679,
        "alt": 1070,
        "landmark": true,
-       "text": "Trailhead on the road from Pokhara, where the path follows the Modi Khola upstream."
+       "text": "Trailhead on the road from Pokhara, where the path follows the Modi Khola upstream.",
+       "day": 1
       },
       {
        "name": "Ulleri",
@@ -1183,7 +1248,8 @@
        "lon": 83.7357,
        "alt": 2050,
        "landmark": true,
-       "text": "A Magar village at the top of a famous staircase of about 3,300 stone steps."
+       "text": "A Magar village at the top of a famous staircase of about 3,300 stone steps.",
+       "day": 1
       },
       {
        "name": "Ghorepani",
@@ -1191,7 +1257,8 @@
        "lon": 83.7006,
        "alt": 2860,
        "landmark": true,
-       "text": "A ridge-top village of lodges inside rhododendron forest, which blazes red in spring."
+       "text": "A ridge-top village of lodges inside rhododendron forest, which blazes red in spring.",
+       "day": 2
       },
       {
        "name": "Poon Hill",
@@ -1199,7 +1266,8 @@
        "lon": 83.6894,
        "alt": 3210,
        "landmark": true,
-       "text": "A viewing tower above Ghorepani. At sunrise Dhaulagiri, Annapurna South and Machhapuchhre light up in turn."
+       "text": "A viewing tower above Ghorepani. At sunrise Dhaulagiri, Annapurna South and Machhapuchhre light up in turn.",
+       "day": 3
       },
       {
        "name": "Deurali",
@@ -1213,7 +1281,8 @@
        "lon": 83.7653,
        "alt": 2630,
        "landmark": true,
-       "text": "A clearing in the forest with a close, direct view of Machhapuchhre's fishtail."
+       "text": "A clearing in the forest with a close, direct view of Machhapuchhre's fishtail.",
+       "day": 3
       },
       {
        "name": "Ghandruk",
@@ -1221,7 +1290,8 @@
        "lon": 83.8064,
        "alt": 1940,
        "landmark": true,
-       "text": "One of the largest Gurung villages in Nepal: slate roofs, terraced fields and a small museum of Gurung life."
+       "text": "One of the largest Gurung villages in Nepal: slate roofs, terraced fields and a small museum of Gurung life.",
+       "day": 4
       },
       {
        "name": "Nayapul",
@@ -1290,7 +1360,8 @@
        "lon": 83.8233,
        "alt": 1770,
        "landmark": true,
-       "text": "A roadside start an hour from Pokhara, with Phewa Lake below and the Annapurnas ahead."
+       "text": "A roadside start an hour from Pokhara, with Phewa Lake below and the Annapurnas ahead.",
+       "day": 1
       },
       {
        "name": "Australian Camp",
@@ -1298,7 +1369,8 @@
        "lon": 83.8283,
        "alt": 2060,
        "landmark": true,
-       "text": "A grassy shoulder with tea houses and one of the best low-altitude views of the range."
+       "text": "A grassy shoulder with tea houses and one of the best low-altitude views of the range.",
+       "day": 1
       },
       {
        "name": "Forest Camp",
@@ -1306,7 +1378,8 @@
        "lon": 83.8434,
        "alt": 2520,
        "landmark": true,
-       "text": "A camp deep in moss-hung rhododendron and oak forest on the crest of the ridge."
+       "text": "A camp deep in moss-hung rhododendron and oak forest on the crest of the ridge.",
+       "day": 2
       },
       {
        "name": "Low Camp",
@@ -1320,7 +1393,8 @@
        "lon": 83.8678,
        "alt": 3580,
        "landmark": true,
-       "text": "Above the treeline at last, with Machhapuchhre filling the view and Mardi Himal behind it."
+       "text": "Above the treeline at last, with Machhapuchhre filling the view and Mardi Himal behind it.",
+       "day": 4
       },
       {
        "name": "Mardi Himal Base Camp",
@@ -1328,7 +1402,8 @@
        "lon": 83.885,
        "alt": 4500,
        "landmark": true,
-       "text": "The end of the ridge, beneath the 5,587 m Mardi Himal and the south face of Machhapuchhre."
+       "text": "The end of the ridge, beneath the 5,587 m Mardi Himal and the south face of Machhapuchhre.",
+       "day": 5
       }
      ]
     }
@@ -1391,7 +1466,8 @@
        "lon": 85.3456,
        "alt": 1460,
        "landmark": true,
-       "text": "The roadhead on the Bhote Koshi, a day's drive from Kathmandu."
+       "text": "The roadhead on the Bhote Koshi, a day's drive from Kathmandu.",
+       "day": 1
       },
       {
        "name": "Lama Hotel",
@@ -1399,7 +1475,8 @@
        "lon": 85.4317,
        "alt": 2470,
        "landmark": true,
-       "text": "A cluster of lodges in a mossy forest where red pandas and langur monkeys live."
+       "text": "A cluster of lodges in a mossy forest where red pandas and langur monkeys live.",
+       "day": 2
       },
       {
        "name": "Ghodatabela",
@@ -1413,7 +1490,8 @@
        "lon": 85.509,
        "alt": 3430,
        "landmark": true,
-       "text": "The rebuilt village. A long mani wall and a memorial chorten stand at the edge of the 2015 avalanche debris."
+       "text": "The rebuilt village. A long mani wall and a memorial chorten stand at the edge of the 2015 avalanche debris.",
+       "day": 3
       },
       {
        "name": "Kyanjin Gompa",
@@ -1421,7 +1499,8 @@
        "lon": 85.5666,
        "alt": 3870,
        "landmark": true,
-       "text": "A small monastery and cheese factory at the head of the valley, surrounded by glaciers."
+       "text": "A small monastery and cheese factory at the head of the valley, surrounded by glaciers.",
+       "day": 4
       },
       {
        "name": "Kyanjin Ri",
@@ -1429,7 +1508,8 @@
        "lon": 85.5735,
        "alt": 4773,
        "landmark": true,
-       "text": "A steep side hike above Kyanjin with prayer flags and a close-up view of Langtang Lirung's icefall."
+       "text": "A steep side hike above Kyanjin with prayer flags and a close-up view of Langtang Lirung's icefall.",
+       "day": 5
       }
      ]
     }
@@ -1492,7 +1572,8 @@
        "lon": 84.7679,
        "alt": 2630,
        "landmark": true,
-       "text": "Gateway to the Nubri region, where the culture turns Tibetan: stone houses, prayer wheels and barley fields."
+       "text": "Gateway to the Nubri region, where the culture turns Tibetan: stone houses, prayer wheels and barley fields.",
+       "day": 4
       },
       {
        "name": "Lho",
@@ -1500,7 +1581,8 @@
        "lon": 84.702,
        "alt": 3180,
        "landmark": true,
-       "text": "A village with a gompa and the first full view of Manaslu's twin summits."
+       "text": "A village with a gompa and the first full view of Manaslu's twin summits.",
+       "day": 5
       },
       {
        "name": "Samagaun",
@@ -1508,7 +1590,8 @@
        "lon": 84.637,
        "alt": 3530,
        "landmark": true,
-       "text": "The main Nubri village, with a rest day hike to Manaslu Base Camp or Birendra Tal."
+       "text": "The main Nubri village, with a rest day hike to Manaslu Base Camp or Birendra Tal.",
+       "day": 6
       },
       {
        "name": "Samdo",
@@ -1516,7 +1599,8 @@
        "lon": 84.6341,
        "alt": 3875,
        "landmark": true,
-       "text": "The last village before the pass, a day's walk from the Tibetan border."
+       "text": "The last village before the pass, a day's walk from the Tibetan border.",
+       "day": 8
       },
       {
        "name": "Dharamsala",
@@ -1530,7 +1614,8 @@
        "lon": 84.5203,
        "alt": 5106,
        "landmark": true,
-       "text": "A long glacial pass with views of Himlung, Cheo Himal and Annapurna II."
+       "text": "A long glacial pass with views of Himlung, Cheo Himal and Annapurna II.",
+       "day": 10
       },
       {
        "name": "Bimthang",
@@ -1538,7 +1623,8 @@
        "lon": 84.4601,
        "alt": 3720,
        "landmark": true,
-       "text": "A wide meadow beneath the Manaslu glacier's moraine, one of the most beautiful camps in Nepal."
+       "text": "A wide meadow beneath the Manaslu glacier's moraine, one of the most beautiful camps in Nepal.",
+       "day": 10
       },
       {
        "name": "Dharapani",
@@ -1546,7 +1632,8 @@
        "lon": 84.3584,
        "alt": 1860,
        "landmark": true,
-       "text": "Where the circuit meets the Annapurna Circuit trail on the Marsyangdi river."
+       "text": "Where the circuit meets the Annapurna Circuit trail on the Marsyangdi river.",
+       "day": 11
       }
      ]
     }
@@ -1615,7 +1702,8 @@
        "lon": 86.7098,
        "alt": 3440,
        "landmark": true,
-       "text": "The Sherpa capital, where the Gokyo trail splits off the main Everest route."
+       "text": "The Sherpa capital, where the Gokyo trail splits off the main Everest route.",
+       "day": 2
       },
       {
        "name": "Mong La",
@@ -1623,7 +1711,8 @@
        "lon": 86.7372,
        "alt": 3970,
        "landmark": true,
-       "text": "A ridge-top teahouse with a chorten and views of Ama Dablam, Thamserku and Khumbila."
+       "text": "A ridge-top teahouse with a chorten and views of Ama Dablam, Thamserku and Khumbila.",
+       "day": 4
       },
       {
        "name": "Dole",
@@ -1637,7 +1726,8 @@
        "lon": 86.7167,
        "alt": 4470,
        "landmark": true,
-       "text": "A small settlement with an altitude-sickness clinic run by the Himalayan Rescue Association."
+       "text": "A small settlement with an altitude-sickness clinic run by the Himalayan Rescue Association.",
+       "day": 5
       },
       {
        "name": "Gokyo",
@@ -1645,7 +1735,8 @@
        "lon": 86.694,
        "alt": 4790,
        "landmark": true,
-       "text": "Lodges on the shore of the third lake, Dudh Pokhari, with the Ngozumpa glacier rubble just beyond the moraine."
+       "text": "Lodges on the shore of the third lake, Dudh Pokhari, with the Ngozumpa glacier rubble just beyond the moraine.",
+       "day": 6
       },
       {
        "name": "Gokyo Ri",
@@ -1653,7 +1744,8 @@
        "lon": 86.683,
        "alt": 5357,
        "landmark": true,
-       "text": "A steep hill above the lake with Everest, Lhotse, Makalu and Cho Oyu all in view."
+       "text": "A steep hill above the lake with Everest, Lhotse, Makalu and Cho Oyu all in view.",
+       "day": 7
       }
      ]
     }
@@ -1704,7 +1796,8 @@
        "lon": 83.7834,
        "alt": 2810,
        "landmark": true,
-       "text": "A medieval village at the gate of the restricted area, with a red gompa and a permit check."
+       "text": "A medieval village at the gate of the restricted area, with a red gompa and a permit check.",
+       "day": 1
       },
       {
        "name": "Chele",
@@ -1718,7 +1811,8 @@
        "lon": 83.8015,
        "alt": 3660,
        "landmark": true,
-       "text": "A green oasis of poplars and barley among bare, eroded hills."
+       "text": "A green oasis of poplars and barley among bare, eroded hills.",
+       "day": 3
       },
       {
        "name": "Ghami",
@@ -1726,7 +1820,8 @@
        "lon": 83.8925,
        "alt": 3520,
        "landmark": true,
-       "text": "Known for the longest mani wall in Mustang, painted in bands of red, grey and white."
+       "text": "Known for the longest mani wall in Mustang, painted in bands of red, grey and white.",
+       "day": 4
       },
       {
        "name": "Tsarang",
@@ -1734,7 +1829,8 @@
        "lon": 83.9411,
        "alt": 3560,
        "landmark": true,
-       "text": "A large village with a five-storey dzong and a monastery holding old thangkas."
+       "text": "A large village with a five-storey dzong and a monastery holding old thangkas.",
+       "day": 5
       },
       {
        "name": "Lo Manthang",
@@ -1742,7 +1838,8 @@
        "lon": 83.9561,
        "alt": 3840,
        "landmark": true,
-       "text": "The walled capital of Lo, with its royal palace and three monasteries famous for their 15th-century murals."
+       "text": "The walled capital of Lo, with its royal palace and three monasteries famous for their 15th-century murals.",
+       "day": 6
       }
      ]
     }
@@ -1799,7 +1896,8 @@
        "lon": 76.3263,
        "alt": 2080,
        "landmark": true,
-       "text": "Home of the Dalai Lama and the Tibetan government in exile, with the Tsuglagkhang temple complex."
+       "text": "Home of the Dalai Lama and the Tibetan government in exile, with the Tsuglagkhang temple complex.",
+       "day": 1
       },
       {
        "name": "Galu Devi Temple",
@@ -1813,7 +1911,8 @@
        "lon": 76.356,
        "alt": 2850,
        "landmark": true,
-       "text": "A broad, grassy ridge for camping, with the Dhauladhar close enough to touch and the Kangra valley below."
+       "text": "A broad, grassy ridge for camping, with the Dhauladhar close enough to touch and the Kangra valley below.",
+       "day": 1
       }
      ]
     },
@@ -1839,7 +1938,8 @@
        "lon": 76.3742,
        "alt": 3550,
        "landmark": true,
-       "text": "A rock shelter used by shepherds, and the last camp before the pass."
+       "text": "A rock shelter used by shepherds, and the last camp before the pass.",
+       "day": 2
       },
       {
        "name": "Indrahar Pass",
@@ -1847,7 +1947,8 @@
        "lon": 76.3813,
        "alt": 4342,
        "landmark": true,
-       "text": "A rocky notch on the Dhauladhar crest looking north across the Chamba valley to the Pir Panjal."
+       "text": "A rocky notch on the Dhauladhar crest looking north across the Chamba valley to the Pir Panjal.",
+       "day": 3
       }
      ]
     }
@@ -1904,7 +2005,8 @@
        "lon": 77.201,
        "alt": 2850,
        "landmark": true,
-       "text": "A forest check post on the road to Rohtang, and the trailhead."
+       "text": "A forest check post on the road to Rohtang, and the trailhead.",
+       "day": 1
       },
       {
        "name": "Jonker Thatch",
@@ -1912,7 +2014,8 @@
        "lon": 77.2176,
        "alt": 3350,
        "landmark": true,
-       "text": "A meadow camp with views back towards Manali."
+       "text": "A meadow camp with views back towards Manali.",
+       "day": 1
       },
       {
        "name": "Rola Kholi",
@@ -1920,7 +2023,8 @@
        "lon": 77.232,
        "alt": 3800,
        "landmark": true,
-       "text": "A high meadow beside a stream, used by Gaddi shepherds in summer."
+       "text": "A high meadow beside a stream, used by Gaddi shepherds in summer.",
+       "day": 2
       },
       {
        "name": "Bhrigu Lake",
@@ -1928,7 +2032,8 @@
        "lon": 77.2402,
        "alt": 4300,
        "landmark": true,
-       "text": "A small lake in a bowl of scree. It holds ice well into June and is said never to freeze over completely."
+       "text": "A small lake in a bowl of scree. It holds ice well into June and is said never to freeze over completely.",
+       "day": 3
       }
      ]
     }
@@ -1985,7 +2090,8 @@
        "lon": 77.1567,
        "alt": 2480,
        "landmark": true,
-       "text": "A ski and paragliding slope above Manali, and the trailhead."
+       "text": "A ski and paragliding slope above Manali, and the trailhead.",
+       "day": 1
       },
       {
        "name": "Dhundi",
@@ -1993,7 +2099,8 @@
        "lon": 77.1265,
        "alt": 2850,
        "landmark": true,
-       "text": "A meadow at the end of the road where the valley narrows."
+       "text": "A meadow at the end of the road where the valley narrows.",
+       "day": 1
       },
       {
        "name": "Bakarthach",
@@ -2001,7 +2108,8 @@
        "lon": 77.101,
        "alt": 3300,
        "landmark": true,
-       "text": "A wide pasture below the moraine, with Friendship Peak above."
+       "text": "A wide pasture below the moraine, with Friendship Peak above.",
+       "day": 2
       },
       {
        "name": "Beas Kund",
@@ -2009,7 +2117,8 @@
        "lon": 77.0856,
        "alt": 3700,
        "landmark": true,
-       "text": "A small glacial lake ringed by moraine, the traditional source of the Beas."
+       "text": "A small glacial lake ringed by moraine, the traditional source of the Beas.",
+       "day": 3
       }
      ]
     }
@@ -2053,7 +2162,8 @@
        "lon": 77.4402,
        "alt": 2200,
        "landmark": true,
-       "text": "The road's end in the Parvati valley, beyond Kasol and Manikaran."
+       "text": "The road's end in the Parvati valley, beyond Kasol and Manikaran.",
+       "day": 1
       },
       {
        "name": "Nakthan",
@@ -2061,7 +2171,8 @@
        "lon": 77.4706,
        "alt": 2350,
        "landmark": true,
-       "text": "A small village of wooden houses on the trail."
+       "text": "A small village of wooden houses on the trail.",
+       "day": 1
       },
       {
        "name": "Rudra Nag",
@@ -2069,7 +2180,8 @@
        "lon": 77.4893,
        "alt": 2500,
        "landmark": true,
-       "text": "A waterfall said to look like a coiled serpent, with a small temple."
+       "text": "A waterfall said to look like a coiled serpent, with a small temple.",
+       "day": 1
       },
       {
        "name": "Kheerganga",
@@ -2077,7 +2189,8 @@
        "lon": 77.51,
        "alt": 2960,
        "landmark": true,
-       "text": "A grassy meadow with a hot spring pool and a Shiva shrine."
+       "text": "A grassy meadow with a hot spring pool and a Shiva shrine.",
+       "day": 1
       }
      ]
     }
@@ -2121,7 +2234,8 @@
        "lon": 77.066,
        "alt": 2000,
        "landmark": true,
-       "text": "A village on the road from Mandi, and the trailhead."
+       "text": "A village on the road from Mandi, and the trailhead.",
+       "day": 1
       },
       {
        "name": "Prashar Lake",
@@ -2129,7 +2243,8 @@
        "lon": 77.1012,
        "alt": 2730,
        "landmark": true,
-       "text": "A small lake with a 13th-century pagoda temple and a floating island, facing the Dhauladhar and Pir Panjal."
+       "text": "A small lake with a 13th-century pagoda temple and a floating island, facing the Dhauladhar and Pir Panjal.",
+       "day": 1
       }
      ]
     }
@@ -2180,7 +2295,8 @@
        "lon": 77.6201,
        "alt": 3960,
        "landmark": true,
-       "text": "A tiny roadside stop famous for the Chacha-Chachi dhaba, on the road over Kunzum La."
+       "text": "A tiny roadside stop famous for the Chacha-Chachi dhaba, on the road over Kunzum La.",
+       "day": 1
       },
       {
        "name": "Chandratal campsites",
@@ -2194,7 +2310,8 @@
        "lon": 77.617,
        "alt": 4300,
        "landmark": true,
-       "text": "A lake that changes colour from blue to green through the day, in a wide bowl of summer meadow."
+       "text": "A lake that changes colour from blue to green through the day, in a wide bowl of summer meadow.",
+       "day": 1
       }
      ]
     }
@@ -2245,7 +2362,8 @@
        "lon": 76.8585,
        "alt": 3500,
        "landmark": true,
-       "text": "The last village of the Miyar valley, where the road up from Udaipur ends. Khanjar and Shukto sit on terraces of barley and peas above the Miyar Nala."
+       "text": "The last village of the Miyar valley, where the road up from Udaipur ends. Khanjar and Shukto sit on terraces of barley and peas above the Miyar Nala.",
+       "day": 1
       },
       {
        "name": "Thanpattan",
@@ -2253,7 +2371,8 @@
        "lon": 76.892,
        "alt": 3700,
        "landmark": true,
-       "text": "The valley floor opens into a long, flat meadow where Gaddi shepherds bring their flocks in summer, with granite walls rising on both sides."
+       "text": "The valley floor opens into a long, flat meadow where Gaddi shepherds bring their flocks in summer, with granite walls rising on both sides.",
+       "day": 2
       },
       {
        "name": "Gumba",
@@ -2261,7 +2380,8 @@
        "lon": 76.896,
        "alt": 3850,
        "landmark": true,
-       "text": "A camp where the Gumba Nala comes in from the east. In July and August the meadows here are thick with flowers, which is why Miyar is called the valley of flowers of Lahaul."
+       "text": "A camp where the Gumba Nala comes in from the east. In July and August the meadows here are thick with flowers, which is why Miyar is called the valley of flowers of Lahaul.",
+       "day": 3
       },
       {
        "name": "Zardung",
@@ -2269,7 +2389,8 @@
        "lon": 76.853,
        "alt": 3870,
        "landmark": true,
-       "text": "A grassy camp beneath the granite towers that bring climbers to Miyar, a valley sometimes called the Yosemite of India."
+       "text": "A grassy camp beneath the granite towers that bring climbers to Miyar, a valley sometimes called the Yosemite of India.",
+       "day": 4
       },
       {
        "name": "Kesar Yon Chhap",
@@ -2277,7 +2398,8 @@
        "lon": 76.797,
        "alt": 4000,
        "landmark": true,
-       "text": "Glacial lakes at the snout of the Miyar glacier, one of the longest in Lahaul. The ice runs on north for more than 20 km to Kang La (about 5,450 m), the pass to Zanskar."
+       "text": "Glacial lakes at the snout of the Miyar glacier, one of the longest in Lahaul. The ice runs on north for more than 20 km to Kang La (about 5,450 m), the pass to Zanskar.",
+       "day": 5
       }
      ]
     }
@@ -2334,7 +2456,8 @@
        "lon": 78.1832,
        "alt": 1950,
        "landmark": true,
-       "text": "The roadhead village in Govind Pashu Vihar national park, shared with Kedarkantha."
+       "text": "The roadhead village in Govind Pashu Vihar national park, shared with Kedarkantha.",
+       "day": 1
       },
       {
        "name": "Taluka",
@@ -2348,7 +2471,8 @@
        "lon": 78.3428,
        "alt": 2560,
        "landmark": true,
-       "text": "An old village of carved wooden houses with a temple to Duryodhana."
+       "text": "An old village of carved wooden houses with a temple to Duryodhana.",
+       "day": 3
       },
       {
        "name": "Kalkatiyadhar",
@@ -2362,7 +2486,8 @@
        "lon": 78.415,
        "alt": 3566,
        "landmark": true,
-       "text": "A wide valley meadow ringed by Swargarohini, Bandarpoonch and Black Peak."
+       "text": "A wide valley meadow ringed by Swargarohini, Bandarpoonch and Black Peak.",
+       "day": 4
       }
      ]
     }
@@ -2419,7 +2544,8 @@
        "lon": 79.5651,
        "alt": 2300,
        "landmark": true,
-       "text": "A small village on a pass between two valleys, and the base for Roopkund and Brahmatal."
+       "text": "A small village on a pass between two valleys, and the base for Roopkund and Brahmatal.",
+       "day": 1
       },
       {
        "name": "Bekaltal",
@@ -2427,7 +2553,8 @@
        "lon": 79.5804,
        "alt": 2900,
        "landmark": true,
-       "text": "A forest lake in a clearing of tall oaks."
+       "text": "A forest lake in a clearing of tall oaks.",
+       "day": 2
       },
       {
        "name": "Brahmatal",
@@ -2435,7 +2562,8 @@
        "lon": 79.6064,
        "alt": 3200,
        "landmark": true,
-       "text": "A small lake below the ridge that freezes solid in winter."
+       "text": "A small lake below the ridge that freezes solid in winter.",
+       "day": 3
       },
       {
        "name": "Brahmatal Top",
@@ -2443,7 +2571,8 @@
        "lon": 79.584,
        "alt": 3734,
        "landmark": true,
-       "text": "The high point of the ridge, with Trishul and Nanda Ghunti directly ahead."
+       "text": "The high point of the ridge, with Trishul and Nanda Ghunti directly ahead.",
+       "day": 4
       }
      ]
     }
@@ -2500,7 +2629,8 @@
        "lon": 79.6113,
        "alt": 2100,
        "landmark": true,
-       "text": "A village near Joshimath where the road ends."
+       "text": "A village near Joshimath where the road ends.",
+       "day": 1
       },
       {
        "name": "Gulling",
@@ -2514,7 +2644,8 @@
        "lon": 79.5875,
        "alt": 3300,
        "landmark": true,
-       "text": "A meadow camp at the treeline with views east to Dronagiri."
+       "text": "A meadow camp at the treeline with views east to Dronagiri.",
+       "day": 2
       },
       {
        "name": "Kuari Pass",
@@ -2522,7 +2653,8 @@
        "lon": 79.5668,
        "alt": 3640,
        "landmark": true,
-       "text": "A grassy saddle with Nanda Devi, Kamet and Dronagiri in a single view."
+       "text": "A grassy saddle with Nanda Devi, Kamet and Dronagiri in a single view.",
+       "day": 3
       }
      ]
     }
@@ -2579,7 +2711,8 @@
        "lon": 79.0275,
        "alt": 1980,
        "landmark": true,
-       "text": "A pilgrim town with a hot spring, and the end of the road."
+       "text": "A pilgrim town with a hot spring, and the end of the road.",
+       "day": 1
       },
       {
        "name": "Jungle Chatti",
@@ -2593,7 +2726,8 @@
        "lon": 79.056,
        "alt": 3000,
        "landmark": true,
-       "text": "A rest stop on the new route, built after the 2013 flood destroyed the old trail."
+       "text": "A rest stop on the new route, built after the 2013 flood destroyed the old trail.",
+       "day": 1
       },
       {
        "name": "Kedarnath",
@@ -2601,7 +2735,8 @@
        "lon": 79.0669,
        "alt": 3583,
        "landmark": true,
-       "text": "An ancient stone temple beneath Kedarnath peak. A huge boulder behind it shielded the temple from the 2013 flood."
+       "text": "An ancient stone temple beneath Kedarnath peak. A huge boulder behind it shielded the temple from the 2013 flood.",
+       "day": 1
       },
       {
        "name": "Vasuki Tal",
@@ -2609,7 +2744,8 @@
        "lon": 79.0369,
        "alt": 4135,
        "landmark": true,
-       "text": "A high lake beyond the temple, ringed by snow and Brahma Kamal flowers in summer."
+       "text": "A high lake beyond the temple, ringed by snow and Brahma Kamal flowers in summer.",
+       "day": 2
       }
      ]
     }
@@ -2672,7 +2808,8 @@
        "lon": 79.2003,
        "alt": 2680,
        "landmark": true,
-       "text": "A meadow on the Ukhimath to Gopeshwar road, called the Switzerland of Uttarakhand."
+       "text": "A meadow on the Ukhimath to Gopeshwar road, called the Switzerland of Uttarakhand.",
+       "day": 1
       },
       {
        "name": "Tungnath",
@@ -2680,7 +2817,8 @@
        "lon": 79.2155,
        "alt": 3470,
        "landmark": true,
-       "text": "A small stone temple to Shiva, the highest of the Panch Kedar, said to be over a thousand years old."
+       "text": "A small stone temple to Shiva, the highest of the Panch Kedar, said to be over a thousand years old.",
+       "day": 1
       },
       {
        "name": "Chandrashila",
@@ -2688,7 +2826,8 @@
        "lon": 79.2212,
        "alt": 3690,
        "landmark": true,
-       "text": "A rocky summit with a tiny temple and the whole Garhwal range around you."
+       "text": "A rocky summit with a tiny temple and the whole Garhwal range around you.",
+       "day": 1
       }
      ]
     }
@@ -2751,7 +2890,8 @@
        "lon": 78.9398,
        "alt": 3100,
        "landmark": true,
-       "text": "The temple of the goddess Ganga, on the banks of the Bhagirathi."
+       "text": "The temple of the goddess Ganga, on the banks of the Bhagirathi.",
+       "day": 1
       },
       {
        "name": "Chirbasa",
@@ -2759,7 +2899,8 @@
        "lon": 78.989,
        "alt": 3600,
        "landmark": true,
-       "text": "A camp in a grove of chir pine, the last trees of the valley."
+       "text": "A camp in a grove of chir pine, the last trees of the valley.",
+       "day": 1
       },
       {
        "name": "Bhojbasa",
@@ -2767,7 +2908,8 @@
        "lon": 79.0023,
        "alt": 3790,
        "landmark": true,
-       "text": "An ashram and camp beneath the three Bhagirathi peaks."
+       "text": "An ashram and camp beneath the three Bhagirathi peaks.",
+       "day": 1
       },
       {
        "name": "Gaumukh",
@@ -2775,7 +2917,8 @@
        "lon": 79.0507,
        "alt": 3890,
        "landmark": true,
-       "text": "The 'cow's mouth', the snout of the Gangotri glacier and the source of the Bhagirathi."
+       "text": "The 'cow's mouth', the snout of the Gangotri glacier and the source of the Bhagirathi.",
+       "day": 2
       },
       {
        "name": "Tapovan",
@@ -2783,7 +2926,8 @@
        "lon": 79.0744,
        "alt": 4460,
        "landmark": true,
-       "text": "A high meadow above the glacier where sadhus spend the summer, at the foot of Shivling."
+       "text": "A high meadow above the glacier where sadhus spend the summer, at the foot of Shivling.",
+       "day": 2
       }
      ]
     }
@@ -2840,7 +2984,8 @@
        "lon": 79.9401,
        "alt": 2210,
        "landmark": true,
-       "text": "The last village on the trail, with slate roofs and wheat fields."
+       "text": "The last village on the trail, with slate roofs and wheat fields.",
+       "day": 1
       },
       {
        "name": "Dwali",
@@ -2848,7 +2993,8 @@
        "lon": 79.9841,
        "alt": 2580,
        "landmark": true,
-       "text": "A rest house where the Pindar and Kafni rivers meet."
+       "text": "A rest house where the Pindar and Kafni rivers meet.",
+       "day": 2
       },
       {
        "name": "Phurkia",
@@ -2862,7 +3008,8 @@
        "lon": 80.009,
        "alt": 3660,
        "landmark": true,
-       "text": "The viewpoint above the Pindari glacier's snout, at the head of the valley."
+       "text": "The viewpoint above the Pindari glacier's snout, at the head of the valley.",
+       "day": 4
       }
      ]
     }
@@ -2937,7 +3084,8 @@
        "lon": 80.585,
        "alt": 1670,
        "landmark": true,
-       "text": "The gateway to the valley, where the road from Dharchula turns up the Dhauliganga. Darma is inside the Inner Line, so trekkers carry a permit from Dharchula."
+       "text": "The gateway to the valley, where the road from Dharchula turns up the Dhauliganga. Darma is inside the Inner Line, so trekkers carry a permit from Dharchula.",
+       "day": 1
       },
       {
        "name": "Dar",
@@ -2945,7 +3093,8 @@
        "lon": 80.6029,
        "alt": 2134,
        "landmark": true,
-       "text": "The first village of Darma, on a shelf above the river, with terraced fields and slate-roofed houses."
+       "text": "The first village of Darma, on a shelf above the river, with terraced fields and slate-roofed houses.",
+       "day": 1
       },
       {
        "name": "Sela",
@@ -2953,7 +3102,8 @@
        "lon": 80.6057,
        "alt": 2440,
        "landmark": true,
-       "text": "A small village above a narrow stretch of the gorge, where the trail climbs high on the slope to get around the cliffs."
+       "text": "A small village above a narrow stretch of the gorge, where the trail climbs high on the slope to get around the cliffs.",
+       "day": 2
       },
       {
        "name": "Baling",
@@ -2961,7 +3111,8 @@
        "lon": 80.548,
        "alt": 2740,
        "landmark": true,
-       "text": "The valley opens out here into wide fields of buckwheat and potato, with the first views of the Panchachuli peaks to the west."
+       "text": "The valley opens out here into wide fields of buckwheat and potato, with the first views of the Panchachuli peaks to the west.",
+       "day": 2
       },
       {
        "name": "Dugtu",
@@ -2969,7 +3120,8 @@
        "lon": 80.5365,
        "alt": 3210,
        "landmark": true,
-       "text": "Dugtu and Dantu, facing each other across the river, are the highest villages on the route. Their carved wooden doors and windows are a Rung tradition."
+       "text": "Dugtu and Dantu, facing each other across the river, are the highest villages on the route. Their carved wooden doors and windows are a Rung tradition.",
+       "day": 3
       },
       {
        "name": "Panchachuli Base Camp",
@@ -2977,7 +3129,8 @@
        "lon": 80.49,
        "alt": 3800,
        "landmark": true,
-       "text": "A meadow at the snout of the Meola glacier, with Panchachuli II (6,904 m), the highest of the five peaks, straight ahead."
+       "text": "A meadow at the snout of the Meola glacier, with Panchachuli II (6,904 m), the highest of the five peaks, straight ahead.",
+       "day": 4
       },
       {
        "name": "Panchachuli glacier",
@@ -2985,7 +3138,8 @@
        "lon": 80.473,
        "alt": 4200,
        "landmark": true,
-       "text": "The viewpoint on the moraine beneath the five peaks. Local legend says the Pandavas cooked their last meal here, on five hearths, before their final journey."
+       "text": "The viewpoint on the moraine beneath the five peaks. Local legend says the Pandavas cooked their last meal here, on five hearths, before their final journey.",
+       "day": 4
       }
      ]
     }
@@ -3042,7 +3196,8 @@
        "lon": 78.6038,
        "alt": 2150,
        "landmark": true,
-       "text": "A village of wooden houses above the Bhagirathi valley, and the trailhead."
+       "text": "A village of wooden houses above the Bhagirathi valley, and the trailhead.",
+       "day": 1
       },
       {
        "name": "Gui",
@@ -3050,7 +3205,8 @@
        "lon": 78.5743,
        "alt": 2700,
        "landmark": true,
-       "text": "A forest camp in a clearing of oak and maple."
+       "text": "A forest camp in a clearing of oak and maple.",
+       "day": 2
       },
       {
        "name": "Dayara Bugyal",
@@ -3058,7 +3214,8 @@
        "lon": 78.6187,
        "alt": 3400,
        "landmark": true,
-       "text": "Miles of rolling meadow, green in summer and a ski slope of snow in winter."
+       "text": "Miles of rolling meadow, green in summer and a ski slope of snow in winter.",
+       "day": 3
       },
       {
        "name": "Bakaria Top",
@@ -3066,7 +3223,8 @@
        "lon": 78.6297,
        "alt": 3700,
        "landmark": true,
-       "text": "A high point above the meadows with views of Bandarpoonch and Black Peak."
+       "text": "A high point above the meadows with views of Bandarpoonch and Black Peak.",
+       "day": 4
       }
      ]
     }
@@ -3117,7 +3275,8 @@
        "lon": 75.2622,
        "alt": 2400,
        "landmark": true,
-       "text": "A village in a meadow above Pahalgam, at the start of the Lidder valley treks."
+       "text": "A village in a meadow above Pahalgam, at the start of the Lidder valley treks.",
+       "day": 1
       },
       {
        "name": "Lidderwat",
@@ -3125,7 +3284,8 @@
        "lon": 75.2429,
        "alt": 2800,
        "landmark": true,
-       "text": "A river meadow where the Kolahoi and Tarsar trails split."
+       "text": "A river meadow where the Kolahoi and Tarsar trails split.",
+       "day": 1
       },
       {
        "name": "Shekwas",
@@ -3133,7 +3293,8 @@
        "lon": 75.2001,
        "alt": 3300,
        "landmark": true,
-       "text": "A wide meadow ringed by birch and pine."
+       "text": "A wide meadow ringed by birch and pine.",
+       "day": 2
       },
       {
        "name": "Tarsar Lake",
@@ -3141,7 +3302,8 @@
        "lon": 75.1472,
        "alt": 3800,
        "landmark": true,
-       "text": "A deep blue, almond-shaped lake under the granite walls of the Kolahoi range."
+       "text": "A deep blue, almond-shaped lake under the granite walls of the Kolahoi range.",
+       "day": 3
       },
       {
        "name": "Sundarsar",
@@ -3155,7 +3317,8 @@
        "lon": 75.1109,
        "alt": 3800,
        "landmark": true,
-       "text": "Tarsar's twin, often in cloud, that feeds the Dachigam valley."
+       "text": "Tarsar's twin, often in cloud, that feeds the Dachigam valley.",
+       "day": 4
       }
      ]
     }
@@ -3212,7 +3375,8 @@
        "lon": 77.2029,
        "alt": 3200,
        "landmark": true,
-       "text": "A village of coppersmiths on the Zanskar river, where you cross by cable car or bridge."
+       "text": "A village of coppersmiths on the Zanskar river, where you cross by cable car or bridge.",
+       "day": 1
       },
       {
        "name": "Skiu",
@@ -3220,7 +3384,8 @@
        "lon": 77.2696,
        "alt": 3400,
        "landmark": true,
-       "text": "A village of willows and apricots with a small gompa."
+       "text": "A village of willows and apricots with a small gompa.",
+       "day": 1
       },
       {
        "name": "Markha",
@@ -3228,7 +3393,8 @@
        "lon": 77.4234,
        "alt": 3700,
        "landmark": true,
-       "text": "The valley's main village, with a gompa perched on a rock above the fields."
+       "text": "The valley's main village, with a gompa perched on a rock above the fields.",
+       "day": 2
       },
       {
        "name": "Hankar",
@@ -3236,7 +3402,8 @@
        "lon": 77.5059,
        "alt": 3950,
        "landmark": true,
-       "text": "The last village, with the ruins of a fort on a ridge."
+       "text": "The last village, with the ruins of a fort on a ridge.",
+       "day": 3
       },
       {
        "name": "Nimaling",
@@ -3244,7 +3411,8 @@
        "lon": 77.5941,
        "alt": 4730,
        "landmark": true,
-       "text": "A high summer pasture of yaks and goats beneath Kang Yatse (6,400 m)."
+       "text": "A high summer pasture of yaks and goats beneath Kang Yatse (6,400 m).",
+       "day": 4
       },
       {
        "name": "Kongmaru La",
@@ -3252,7 +3420,8 @@
        "lon": 77.6378,
        "alt": 5260,
        "landmark": true,
-       "text": "The pass out of the valley, with the Indus valley and the Karakoram beyond."
+       "text": "The pass out of the valley, with the Indus valley and the Karakoram beyond.",
+       "day": 5
       },
       {
        "name": "Shang Sumdo",
@@ -3260,7 +3429,8 @@
        "lon": 77.7076,
        "alt": 3700,
        "landmark": true,
-       "text": "The trail's end at the road, near Hemis monastery."
+       "text": "The trail's end at the road, near Hemis monastery.",
+       "day": 5
       }
      ]
     }
@@ -3323,7 +3493,8 @@
        "lon": 88.2234,
        "alt": 1780,
        "landmark": true,
-       "text": "Where the first Chogyal of Sikkim was crowned in 1642, and the base for the trek."
+       "text": "Where the first Chogyal of Sikkim was crowned in 1642, and the base for the trek.",
+       "day": 1
       },
       {
        "name": "Sachen",
@@ -3337,7 +3508,8 @@
        "lon": 88.1823,
        "alt": 2960,
        "landmark": true,
-       "text": "A small Tibetan refugee settlement with a monastery and a pond."
+       "text": "A small Tibetan refugee settlement with a monastery and a pond.",
+       "day": 2
       },
       {
        "name": "Dzongri",
@@ -3345,7 +3517,8 @@
        "lon": 88.1602,
        "alt": 4020,
        "landmark": true,
-       "text": "A high meadow and prayer-flag hilltop with a sunrise view of Kanchenjunga, Kabru and Pandim."
+       "text": "A high meadow and prayer-flag hilltop with a sunrise view of Kanchenjunga, Kabru and Pandim.",
+       "day": 3
       },
       {
        "name": "Thansing",
@@ -3359,7 +3532,8 @@
        "lon": 88.1867,
        "alt": 4200,
        "landmark": true,
-       "text": "A glacial lake beneath Pandim, the last camp before the pass."
+       "text": "A glacial lake beneath Pandim, the last camp before the pass.",
+       "day": 6
       },
       {
        "name": "Goechala Viewpoint",
@@ -3367,7 +3541,8 @@
        "lon": 88.1807,
        "alt": 4600,
        "landmark": true,
-       "text": "The view of Kanchenjunga's east face across the Talung glacier."
+       "text": "The view of Kanchenjunga's east face across the Talung glacier.",
+       "day": 7
       }
      ]
     }
@@ -3411,7 +3586,8 @@
        "lon": 88.075,
        "alt": 2150,
        "landmark": true,
-       "text": "A small town near Darjeeling where the Land Rovers and trekkers start up the ridge."
+       "text": "A small town near Darjeeling where the Land Rovers and trekkers start up the ridge.",
+       "day": 1
       },
       {
        "name": "Tumling",
@@ -3419,7 +3595,8 @@
        "lon": 88.069,
        "alt": 2970,
        "landmark": true,
-       "text": "A hamlet straddling the border, with a view of Kanchenjunga on clear mornings."
+       "text": "A hamlet straddling the border, with a view of Kanchenjunga on clear mornings.",
+       "day": 1
       },
       {
        "name": "Kalipokhri",
@@ -3427,7 +3604,8 @@
        "lon": 88.0385,
        "alt": 3170,
        "landmark": true,
-       "text": "A small, dark sacred lake on the ridge."
+       "text": "A small, dark sacred lake on the ridge.",
+       "day": 2
       },
       {
        "name": "Sandakphu",
@@ -3435,7 +3613,8 @@
        "lon": 88.0011,
        "alt": 3636,
        "landmark": true,
-       "text": "The highest point of West Bengal, with Everest, Lhotse, Makalu and Kanchenjunga on the horizon."
+       "text": "The highest point of West Bengal, with Everest, Lhotse, Makalu and Kanchenjunga on the horizon.",
+       "day": 3
       },
       {
        "name": "Sabargram",
@@ -3449,7 +3628,8 @@
        "lon": 88.0137,
        "alt": 3600,
        "landmark": true,
-       "text": "A grassy top at the corner of Nepal, Sikkim and West Bengal, closest to Kanchenjunga."
+       "text": "A grassy top at the corner of Nepal, Sikkim and West Bengal, closest to Kanchenjunga.",
+       "day": 4
       }
      ]
     }
@@ -3493,7 +3673,8 @@
        "lon": 94.1466,
        "alt": 1780,
        "landmark": true,
-       "text": "A Southern Angami village south of Kohima, and the trailhead."
+       "text": "A Southern Angami village south of Kohima, and the trailhead.",
+       "day": 1
       },
       {
        "name": "Viswema trailhead",
@@ -3507,7 +3688,8 @@
        "lon": 94.0774,
        "alt": 2450,
        "landmark": true,
-       "text": "A wide valley of green bamboo hills with a rest house and a winding stream."
+       "text": "A wide valley of green bamboo hills with a rest house and a winding stream.",
+       "day": 1
       }
      ]
     }
@@ -3551,7 +3733,8 @@
        "lon": 75.3343,
        "alt": 900,
        "landmark": true,
-       "text": "A village near Kalasa and the forest department check post where permits are issued."
+       "text": "A village near Kalasa and the forest department check post where permits are issued.",
+       "day": 1
       },
       {
        "name": "Shola forest",
@@ -3559,7 +3742,8 @@
        "lon": 75.318,
        "alt": 1150,
        "landmark": true,
-       "text": "A patch of dense evergreen shola forest on the climb."
+       "text": "A patch of dense evergreen shola forest on the climb.",
+       "day": 1
       },
       {
        "name": "Netravati Peak",
@@ -3567,7 +3751,8 @@
        "lon": 75.3,
        "alt": 1520,
        "landmark": true,
-       "text": "The top of a long grass ridge with the forests of Kudremukh National Park below and the Netravati river's source nearby."
+       "text": "The top of a long grass ridge with the forests of Kudremukh National Park below and the Netravati river's source nearby.",
+       "day": 1
       }
      ]
     }
@@ -3611,7 +3796,8 @@
        "lon": 75.645,
        "alt": 950,
        "landmark": true,
-       "text": "A small town of coffee estates and honey sellers at the base of the hill."
+       "text": "A small town of coffee estates and honey sellers at the base of the hill.",
+       "day": 1
       },
       {
        "name": "Nalknad Palace",
@@ -3619,7 +3805,8 @@
        "lon": 75.6409,
        "alt": 1050,
        "landmark": true,
-       "text": "A two-storey palace built in 1792 as a hideout for the kings of Kodagu."
+       "text": "A two-storey palace built in 1792 as a hideout for the kings of Kodagu.",
+       "day": 1
       },
       {
        "name": "Shola forest",
@@ -3633,7 +3820,8 @@
        "lon": 75.6126,
        "alt": 1748,
        "landmark": true,
-       "text": "A grassy summit with the Western Ghats rolling away towards Kerala and the Arabian Sea haze to the west."
+       "text": "A grassy summit with the Western Ghats rolling away towards Kerala and the Arabian Sea haze to the west.",
+       "day": 1
       }
      ]
     }
@@ -3677,7 +3865,8 @@
        "lon": 75.2904,
        "alt": 850,
        "landmark": true,
-       "text": "A village of farmhouses at the start of the trail, inside Kudremukh National Park."
+       "text": "A village of farmhouses at the start of the trail, inside Kudremukh National Park.",
+       "day": 1
       },
       {
        "name": "Ontimara",
@@ -3685,7 +3874,8 @@
        "lon": 75.2844,
        "alt": 1250,
        "landmark": true,
-       "text": "A lone tree on the grass slope, the classic halfway rest."
+       "text": "A lone tree on the grass slope, the classic halfway rest.",
+       "day": 1
       },
       {
        "name": "Lobo's Place",
@@ -3699,7 +3889,8 @@
        "lon": 75.2686,
        "alt": 1894,
        "landmark": true,
-       "text": "The summit, with grass ridges and forest falling away to the Arabian Sea coast."
+       "text": "The summit, with grass ridges and forest falling away to the Arabian Sea coast.",
+       "day": 1
       }
      ]
     }
@@ -3743,7 +3934,8 @@
        "lon": 75.6153,
        "alt": 120,
        "landmark": true,
-       "text": "A temple town to the serpent god Subramanya, and the trailhead."
+       "text": "A temple town to the serpent god Subramanya, and the trailhead.",
+       "day": 1
       },
       {
        "name": "Bhattara Mane",
@@ -3751,7 +3943,8 @@
        "lon": 75.6525,
        "alt": 1200,
        "landmark": true,
-       "text": "A farmhouse serving rice meals to trekkers, near the forest check post."
+       "text": "A farmhouse serving rice meals to trekkers, near the forest check post.",
+       "day": 1
       },
       {
        "name": "Kallu Mantapa",
@@ -3765,7 +3958,8 @@
        "lon": 75.6781,
        "alt": 1600,
        "landmark": true,
-       "text": "A rocky false summit shaped like a serpent's hood."
+       "text": "A rocky false summit shaped like a serpent's hood.",
+       "day": 2
       },
       {
        "name": "Kumara Parvatha",
@@ -3773,7 +3967,8 @@
        "lon": 75.6871,
        "alt": 1712,
        "landmark": true,
-       "text": "A rocky summit with a small shrine and views over the Pushpagiri forests."
+       "text": "A rocky summit with a small shrine and views over the Pushpagiri forests.",
+       "day": 2
       }
      ]
     }
@@ -3817,7 +4012,8 @@
        "lon": 75.7089,
        "alt": 1500,
        "landmark": true,
-       "text": "A small shrine at the start of the 'serpent path' up the ridge."
+       "text": "A small shrine at the start of the 'serpent path' up the ridge.",
+       "day": 1
       },
       {
        "name": "Mullayanagiri",
@@ -3825,7 +4021,8 @@
        "lon": 75.7187,
        "alt": 1930,
        "landmark": true,
-       "text": "A summit temple to Mallikarjuna, reached by stone steps, with the Baba Budan range all around."
+       "text": "A summit temple to Mallikarjuna, reached by stone steps, with the Baba Budan range all around.",
+       "day": 1
       },
       {
        "name": "Seethalayanagiri",
@@ -3833,7 +4030,8 @@
        "lon": 75.7389,
        "alt": 1750,
        "landmark": true,
-       "text": "A small temple further along the ridge with views over the coffee country."
+       "text": "A small temple further along the ridge with views over the coffee country.",
+       "day": 1
       }
      ]
     }
@@ -3877,7 +4075,8 @@
        "lon": 76.085,
        "alt": 1100,
        "landmark": true,
-       "text": "The forest office above the tea estates of Meppadi, where entry is capped each day."
+       "text": "The forest office above the tea estates of Meppadi, where entry is capped each day.",
+       "day": 1
       },
       {
        "name": "Watchtower",
@@ -3891,7 +4090,8 @@
        "lon": 76.0886,
        "alt": 1800,
        "landmark": true,
-       "text": "A heart-shaped lake on the shoulder of the ridge."
+       "text": "A heart-shaped lake on the shoulder of the ridge.",
+       "day": 1
       },
       {
        "name": "Chembra Peak",
@@ -3899,7 +4099,8 @@
        "lon": 76.0896,
        "alt": 2100,
        "landmark": true,
-       "text": "The summit, with Wayanad, the Nilgiris and Kozhikode's coast haze in view."
+       "text": "The summit, with Wayanad, the Nilgiris and Kozhikode's coast haze in view.",
+       "day": 1
       }
      ]
     }
@@ -3950,7 +4151,8 @@
        "lon": 77.155,
        "alt": 1800,
        "landmark": true,
-       "text": "A tea estate near Munnar where the guided treks start."
+       "text": "A tea estate near Munnar where the guided treks start.",
+       "day": 1
       },
       {
        "name": "Rhodo Valley",
@@ -3958,7 +4160,8 @@
        "lon": 77.1917,
        "alt": 2200,
        "landmark": true,
-       "text": "A camp in a valley of wild rhododendron and grassland."
+       "text": "A camp in a valley of wild rhododendron and grassland.",
+       "day": 1
       },
       {
        "name": "Meesapulimala",
@@ -3966,7 +4169,8 @@
        "lon": 77.2034,
        "alt": 2640,
        "landmark": true,
-       "text": "The summit, a grassy dome above a sea of cloud, with Anamudi to the north."
+       "text": "The summit, a grassy dome above a sea of cloud, with Anamudi to the north.",
+       "day": 1
       }
      ]
     }
@@ -4010,7 +4214,8 @@
        "lon": 77.1682,
        "alt": 600,
        "landmark": true,
-       "text": "A former tea estate and the forest office where the permit-only trek begins."
+       "text": "A former tea estate and the forest office where the permit-only trek begins.",
+       "day": 1
       },
       {
        "name": "Lathimotta",
@@ -4024,7 +4229,8 @@
        "lon": 77.2297,
        "alt": 1300,
        "landmark": true,
-       "text": "The base camp, in grassland below the final rock climb."
+       "text": "The base camp, in grassland below the final rock climb.",
+       "day": 1
       },
       {
        "name": "Agasthyarkoodam",
@@ -4032,7 +4238,8 @@
        "lon": 77.245,
        "alt": 1868,
        "landmark": true,
-       "text": "A rocky summit holding a statue of Agastya, looking out over Kerala and Tamil Nadu."
+       "text": "A rocky summit holding a statue of Agastya, looking out over Kerala and Tamil Nadu.",
+       "day": 2
       }
      ]
     }
@@ -4076,7 +4283,8 @@
        "lon": 73.7304,
        "alt": 650,
        "landmark": true,
-       "text": "A Koli village at the foot of the mountain, with a Hanuman temple at the start."
+       "text": "A Koli village at the foot of the mountain, with a Hanuman temple at the start.",
+       "day": 1
       },
       {
        "name": "Iron ladders",
@@ -4084,7 +4292,8 @@
        "lon": 73.7182,
        "alt": 1200,
        "landmark": true,
-       "text": "A series of steel ladders up the rock bands."
+       "text": "A series of steel ladders up the rock bands.",
+       "day": 1
       },
       {
        "name": "Kalsubai",
@@ -4092,7 +4301,8 @@
        "lon": 73.7092,
        "alt": 1646,
        "landmark": true,
-       "text": "A tiny temple on the summit with Bhandardara lake and the forts of the Sahyadri spread below."
+       "text": "A tiny temple on the summit with Bhandardara lake and the forts of the Sahyadri spread below.",
+       "day": 1
       }
      ]
     }
@@ -4136,7 +4346,8 @@
        "lon": 73.7822,
        "alt": 800,
        "landmark": true,
-       "text": "The shortest approach, from a small village near Malshej Ghat."
+       "text": "The shortest approach, from a small village near Malshej Ghat.",
+       "day": 1
       },
       {
        "name": "Harishchandreshwar Temple",
@@ -4144,7 +4355,8 @@
        "lon": 73.7797,
        "alt": 1200,
        "landmark": true,
-       "text": "A 6th-century temple and Kedareshwar cave, with a lingam standing in water."
+       "text": "A 6th-century temple and Kedareshwar cave, with a lingam standing in water.",
+       "day": 1
       },
       {
        "name": "Taramati",
@@ -4152,7 +4364,8 @@
        "lon": 73.7792,
        "alt": 1424,
        "landmark": true,
-       "text": "The highest point of the fort."
+       "text": "The highest point of the fort.",
+       "day": 1
       },
       {
        "name": "Kokankada",
@@ -4160,7 +4373,8 @@
        "lon": 73.77,
        "alt": 1200,
        "landmark": true,
-       "text": "A semi-circular cliff that overhangs the Konkan, famous for its sunset and rare circular rainbows."
+       "text": "A semi-circular cliff that overhangs the Konkan, famous for its sunset and rare circular rainbows.",
+       "day": 1
       }
      ]
     }
@@ -4211,7 +4425,8 @@
        "lon": 89.417,
        "alt": 2470,
        "landmark": true,
-       "text": "The watchtower above Paro Dzong, now the National Museum, where the trek begins."
+       "text": "The watchtower above Paro Dzong, now the National Museum, where the trek begins.",
+       "day": 1
       },
       {
        "name": "Jili Dzong",
@@ -4219,7 +4434,8 @@
        "lon": 89.457,
        "alt": 3480,
        "landmark": true,
-       "text": "A small fortress-monastery on a ridge above the Paro valley."
+       "text": "A small fortress-monastery on a ridge above the Paro valley.",
+       "day": 1
       },
       {
        "name": "Jangchulakha",
@@ -4227,7 +4443,8 @@
        "lon": 89.4688,
        "alt": 3780,
        "landmark": true,
-       "text": "A yak herders' pasture on the crest of the ridge."
+       "text": "A yak herders' pasture on the crest of the ridge.",
+       "day": 2
       },
       {
        "name": "Jimilang Tsho",
@@ -4235,7 +4452,8 @@
        "lon": 89.5058,
        "alt": 3880,
        "landmark": true,
-       "text": "A lake known for its giant trout, and a legend of a bull that rose from it."
+       "text": "A lake known for its giant trout, and a legend of a bull that rose from it.",
+       "day": 3
       },
       {
        "name": "Simkotra Tsho",
@@ -4249,7 +4467,8 @@
        "lon": 89.6,
        "alt": 3640,
        "landmark": true,
-       "text": "A monastery complex of retreat houses high above Thimphu."
+       "text": "A monastery complex of retreat houses high above Thimphu.",
+       "day": 5
       },
       {
        "name": "Thimphu",
@@ -4257,7 +4476,8 @@
        "lon": 89.6337,
        "alt": 2330,
        "landmark": true,
-       "text": "The capital, with Tashichho Dzong at the end of the trail."
+       "text": "The capital, with Tashichho Dzong at the end of the trail.",
+       "day": 6
       }
      ]
     }
@@ -4326,7 +4546,8 @@
        "lon": 6.7992,
        "alt": 1000,
        "landmark": true,
-       "text": "The traditional start, at the foot of the Chamonix valley."
+       "text": "The traditional start, at the foot of the Chamonix valley.",
+       "day": 1
       },
       {
        "name": "Les Contamines",
@@ -4334,7 +4555,8 @@
        "lon": 6.7268,
        "alt": 1160,
        "landmark": true,
-       "text": "A village on the far side of the Col de Voza, under the Dômes de Miage."
+       "text": "A village on the far side of the Col de Voza, under the Dômes de Miage.",
+       "day": 1
       },
       {
        "name": "Col de la Croix du Bonhomme",
@@ -4348,7 +4570,8 @@
        "lon": 6.7338,
        "alt": 1550,
        "landmark": true,
-       "text": "A tiny hamlet known for its cheese, before the climb into Italy."
+       "text": "A tiny hamlet known for its cheese, before the climb into Italy.",
+       "day": 2
       },
       {
        "name": "Col de la Seigne",
@@ -4356,7 +4579,8 @@
        "lon": 6.8072,
        "alt": 2516,
        "landmark": true,
-       "text": "The French-Italian border, with the Italian side of Mont Blanc opening up ahead."
+       "text": "The French-Italian border, with the Italian side of Mont Blanc opening up ahead.",
+       "day": 3
       },
       {
        "name": "Courmayeur",
@@ -4364,7 +4588,8 @@
        "lon": 6.9649,
        "alt": 1220,
        "landmark": true,
-       "text": "Italy's Mont Blanc town, at the halfway point."
+       "text": "Italy's Mont Blanc town, at the halfway point.",
+       "day": 4
       },
       {
        "name": "Grand Col Ferret",
@@ -4372,7 +4597,8 @@
        "lon": 7.0778,
        "alt": 2537,
        "landmark": true,
-       "text": "The highest pass of the tour, on the Italian-Swiss border."
+       "text": "The highest pass of the tour, on the Italian-Swiss border.",
+       "day": 6
       },
       {
        "name": "La Fouly",
@@ -4380,7 +4606,8 @@
        "lon": 7.0956,
        "alt": 1600,
        "landmark": true,
-       "text": "A Swiss village in the Val Ferret under the Mont Dolent glacier."
+       "text": "A Swiss village in the Val Ferret under the Mont Dolent glacier.",
+       "day": 6
       },
       {
        "name": "Champex",
@@ -4388,7 +4615,8 @@
        "lon": 7.1069,
        "alt": 1470,
        "landmark": true,
-       "text": "A Swiss lakeside resort, the eastern corner of the loop."
+       "text": "A Swiss lakeside resort, the eastern corner of the loop.",
+       "day": 7
       },
       {
        "name": "Col de Balme",
@@ -4396,7 +4624,8 @@
        "lon": 6.9672,
        "alt": 2191,
        "landmark": true,
-       "text": "The Swiss-French border, with the whole Chamonix valley laid out ahead."
+       "text": "The Swiss-French border, with the whole Chamonix valley laid out ahead.",
+       "day": 9
       },
       {
        "name": "Lac Blanc",
@@ -4404,7 +4633,8 @@
        "lon": 6.89,
        "alt": 2352,
        "landmark": true,
-       "text": "A lake on the Aiguilles Rouges that perfectly reflects the Mont Blanc massif."
+       "text": "A lake on the Aiguilles Rouges that perfectly reflects the Mont Blanc massif.",
+       "day": 10
       },
       {
        "name": "Chamonix",
@@ -4412,7 +4642,8 @@
        "lon": 6.8694,
        "alt": 1035,
        "landmark": true,
-       "text": "The mountaineering capital, with the tour's end in sight."
+       "text": "The mountaineering capital, with the tour's end in sight.",
+       "day": 11
       }
      ]
     }
@@ -4481,7 +4712,8 @@
        "lon": 12.0857,
        "alt": 1496,
        "landmark": true,
-       "text": "The start, on the shore of an emerald lake under the north face of the Croda del Becco."
+       "text": "The start, on the shore of an emerald lake under the north face of the Croda del Becco.",
+       "day": 1
       },
       {
        "name": "Rifugio Biella",
@@ -4489,7 +4721,8 @@
        "lon": 12.0847,
        "alt": 2327,
        "landmark": true,
-       "text": "A small hut on a stony col behind the Croda del Becco, where the long climb from the lake ends."
+       "text": "A small hut on a stony col behind the Croda del Becco, where the long climb from the lake ends.",
+       "day": 1
       },
       {
        "name": "Rifugio Fanes",
@@ -4497,7 +4730,8 @@
        "lon": 12.0142,
        "alt": 2060,
        "landmark": true,
-       "text": "A hut on the high Fanes plateau, a karst country of meadows, marmots and the legends of the Ladin people."
+       "text": "A hut on the high Fanes plateau, a karst country of meadows, marmots and the legends of the Ladin people.",
+       "day": 2
       },
       {
        "name": "Rifugio Lagazuoi",
@@ -4505,7 +4739,8 @@
        "lon": 12.0083,
        "alt": 2752,
        "landmark": true,
-       "text": "The highest hut on the route, on a summit riddled with tunnels dug by Austrian and Italian soldiers in the First World War. The sunset reaches all the way to the Marmolada."
+       "text": "The highest hut on the route, on a summit riddled with tunnels dug by Austrian and Italian soldiers in the First World War. The sunset reaches all the way to the Marmolada.",
+       "day": 3
       },
       {
        "name": "Rifugio Nuvolau",
@@ -4513,7 +4748,8 @@
        "lon": 12.0458,
        "alt": 2575,
        "landmark": true,
-       "text": "One of the oldest huts in the Dolomites, perched on a rock summit with a view over Cortina and the Cinque Torri."
+       "text": "One of the oldest huts in the Dolomites, perched on a rock summit with a view over Cortina and the Cinque Torri.",
+       "day": 4
       },
       {
        "name": "Rifugio Coldai",
@@ -4521,7 +4757,8 @@
        "lon": 12.0688,
        "alt": 2135,
        "landmark": true,
-       "text": "Above Lago Coldai, at the start of the walk along the foot of the Civetta."
+       "text": "Above Lago Coldai, at the start of the walk along the foot of the Civetta.",
+       "day": 5
       },
       {
        "name": "Rifugio Tissi",
@@ -4529,7 +4766,8 @@
        "lon": 12.0332,
        "alt": 2250,
        "landmark": true,
-       "text": "Facing the north-west wall of the Civetta, more than a kilometre of sheer rock, one of the great walls of the Alps."
+       "text": "Facing the north-west wall of the Civetta, more than a kilometre of sheer rock, one of the great walls of the Alps.",
+       "day": 6
       },
       {
        "name": "Rifugio Vazzoler",
@@ -4537,7 +4775,8 @@
        "lon": 12.0315,
        "alt": 1714,
        "landmark": true,
-       "text": "A hut in the larches under the Torre Venezia and Torre Trieste, as the route turns south-east."
+       "text": "A hut in the larches under the Torre Venezia and Torre Trieste, as the route turns south-east.",
+       "day": 7
       },
       {
        "name": "Rifugio Pramperet",
@@ -4545,7 +4784,8 @@
        "lon": 12.1638,
        "alt": 1857,
        "landmark": true,
-       "text": "A quiet hut in the Dolomiti Bellunesi, the wildest part of the route, with few people and long empty valleys."
+       "text": "A quiet hut in the Dolomiti Bellunesi, the wildest part of the route, with few people and long empty valleys.",
+       "day": 8
       },
       {
        "name": "La Pissa",
@@ -4553,7 +4793,8 @@
        "lon": 12.1139,
        "alt": 450,
        "landmark": true,
-       "text": "The end, at a bus stop in the Piave valley a short ride from Belluno."
+       "text": "The end, at a bus stop in the Piave valley a short ride from Belluno.",
+       "day": 9
       }
      ]
     }
@@ -4628,7 +4869,8 @@
        "lon": 8.8553,
        "alt": 275,
        "landmark": true,
-       "text": "A village in the hills behind Calvi, where the GR20 begins with a long, hot climb of 1,300 m."
+       "text": "A village in the hills behind Calvi, where the GR20 begins with a long, hot climb of 1,300 m.",
+       "day": 1
       },
       {
        "name": "Refuge d'Ortu di u Piobbu",
@@ -4636,7 +4878,8 @@
        "lon": 8.9072,
        "alt": 1520,
        "landmark": true,
-       "text": "The first refuge, on a balcony with the sea far below."
+       "text": "The first refuge, on a balcony with the sea far below.",
+       "day": 1
       },
       {
        "name": "Haut Asco",
@@ -4644,7 +4887,8 @@
        "lon": 8.9236,
        "alt": 1422,
        "landmark": true,
-       "text": "An old ski station at the head of the Asco valley, the start of the route's hardest day."
+       "text": "An old ski station at the head of the Asco valley, the start of the route's hardest day.",
+       "day": 3
       },
       {
        "name": "Pointe des Éboulis",
@@ -4652,7 +4896,8 @@
        "lon": 8.9368,
        "alt": 2607,
        "landmark": true,
-       "text": "The highest point of the GR20, on the shoulder of Monte Cinto, the island's highest summit."
+       "text": "The highest point of the GR20, on the shoulder of Monte Cinto, the island's highest summit.",
+       "day": 4
       },
       {
        "name": "Castel di Vergio",
@@ -4660,7 +4905,8 @@
        "lon": 8.8928,
        "alt": 1404,
        "landmark": true,
-       "text": "A pass and hotel among tall laricio pines, near the end of the northern half."
+       "text": "A pass and hotel among tall laricio pines, near the end of the northern half.",
+       "day": 5
       },
       {
        "name": "Lac de Ninu",
@@ -4668,7 +4914,8 @@
        "lon": 8.9349,
        "alt": 1743,
        "landmark": true,
-       "text": "A lake in soft pozzines, wet meadows grazed by half-wild horses and pigs."
+       "text": "A lake in soft pozzines, wet meadows grazed by half-wild horses and pigs.",
+       "day": 6
       },
       {
        "name": "Refuge de Petra Piana",
@@ -4676,7 +4923,8 @@
        "lon": 9.0523,
        "alt": 1842,
        "landmark": true,
-       "text": "Under Monte Rotondo, with a choice of the high ridge or the valley route."
+       "text": "Under Monte Rotondo, with a choice of the high ridge or the valley route.",
+       "day": 7
       },
       {
        "name": "Vizzavona",
@@ -4684,7 +4932,8 @@
        "lon": 9.1352,
        "alt": 920,
        "landmark": true,
-       "text": "A station on the mountain railway in a beech forest: the halfway point, and where many walkers stop."
+       "text": "A station on the mountain railway in a beech forest: the halfway point, and where many walkers stop.",
+       "day": 9
       },
       {
        "name": "Refuge d'Usciolu",
@@ -4692,7 +4941,8 @@
        "lon": 9.206,
        "alt": 1750,
        "landmark": true,
-       "text": "A refuge on a ridge of granite towers in the quieter southern half."
+       "text": "A refuge on a ridge of granite towers in the quieter southern half.",
+       "day": 12
       },
       {
        "name": "Bavella",
@@ -4700,7 +4950,8 @@
        "lon": 9.2264,
        "alt": 1218,
        "landmark": true,
-       "text": "A pass under the red needles of Bavella, with pines bent by the wind."
+       "text": "A pass under the red needles of Bavella, with pines bent by the wind.",
+       "day": 14
       },
       {
        "name": "Conca",
@@ -4708,7 +4959,8 @@
        "lon": 9.3358,
        "alt": 252,
        "landmark": true,
-       "text": "A village near the east coast where the trail ends."
+       "text": "A village near the east coast where the trail ends.",
+       "day": 15
       }
      ]
     }
@@ -4771,7 +5023,8 @@
        "lon": -19.0603,
        "alt": 590,
        "landmark": true,
-       "text": "A hut and a natural hot spring at the edge of the Laugahraun lava field, ringed by coloured rhyolite mountains."
+       "text": "A hut and a natural hot spring at the edge of the Laugahraun lava field, ringed by coloured rhyolite mountains.",
+       "day": 1
       },
       {
        "name": "Hrafntinnusker",
@@ -4779,7 +5032,8 @@
        "lon": -19.1808,
        "alt": 1100,
        "landmark": true,
-       "text": "The highest hut, among steam vents and snowfields that last all summer, and slopes of black obsidian glass."
+       "text": "The highest hut, among steam vents and snowfields that last all summer, and slopes of black obsidian glass.",
+       "day": 1
       },
       {
        "name": "Álftavatn",
@@ -4787,7 +5041,8 @@
        "lon": -19.2474,
        "alt": 540,
        "landmark": true,
-       "text": "A green lake in a wide valley, after the steep descent off the plateau."
+       "text": "A green lake in a wide valley, after the steep descent off the plateau.",
+       "day": 2
       },
       {
        "name": "Emstrur",
@@ -4795,7 +5050,8 @@
        "lon": -19.3236,
        "alt": 500,
        "landmark": true,
-       "text": "Huts on the edge of a black sand desert, near the deep canyon of the Markarfljót."
+       "text": "Huts on the edge of a black sand desert, near the deep canyon of the Markarfljót.",
+       "day": 3
       },
       {
        "name": "Þórsmörk",
@@ -4803,7 +5059,8 @@
        "lon": -19.5405,
        "alt": 230,
        "landmark": true,
-       "text": "The valley of Thor, a hidden birch woodland between three glaciers, and the end of the trail."
+       "text": "The valley of Thor, a hidden birch woodland between three glaciers, and the end of the trail.",
+       "day": 4
       }
      ]
     }
@@ -4872,7 +5129,8 @@
        "lon": -4.3172,
        "alt": 40,
        "landmark": true,
-       "text": "The start, an obelisk in a shopping street on the northern edge of Glasgow."
+       "text": "The start, an obelisk in a shopping street on the northern edge of Glasgow.",
+       "day": 1
       },
       {
        "name": "Drymen",
@@ -4880,7 +5138,8 @@
        "lon": -4.4522,
        "alt": 60,
        "landmark": true,
-       "text": "A village in farmland at the edge of the Highlands, before the climb over Conic Hill."
+       "text": "A village in farmland at the edge of the Highlands, before the climb over Conic Hill.",
+       "day": 1
       },
       {
        "name": "Conic Hill",
@@ -4888,7 +5147,8 @@
        "lon": -4.5242,
        "alt": 361,
        "landmark": true,
-       "text": "A small hill on the Highland Boundary Fault with the first big view, over Loch Lomond and its islands."
+       "text": "A small hill on the Highland Boundary Fault with the first big view, over Loch Lomond and its islands.",
+       "day": 2
       },
       {
        "name": "Rowardennan",
@@ -4896,7 +5156,8 @@
        "lon": -4.6427,
        "alt": 20,
        "landmark": true,
-       "text": "On the east shore of Loch Lomond, at the foot of Ben Lomond."
+       "text": "On the east shore of Loch Lomond, at the foot of Ben Lomond.",
+       "day": 2
       },
       {
        "name": "Inverarnan",
@@ -4904,7 +5165,8 @@
        "lon": -4.7195,
        "alt": 10,
        "landmark": true,
-       "text": "Past the head of the loch, where the glens grow wilder."
+       "text": "Past the head of the loch, where the glens grow wilder.",
+       "day": 3
       },
       {
        "name": "Tyndrum",
@@ -4912,7 +5174,8 @@
        "lon": -4.7109,
        "alt": 250,
        "landmark": true,
-       "text": "A crossroads village of old lead mines, at about the halfway point."
+       "text": "A crossroads village of old lead mines, at about the halfway point.",
+       "day": 4
       },
       {
        "name": "Bridge of Orchy",
@@ -4920,7 +5183,8 @@
        "lon": -4.7671,
        "alt": 170,
        "landmark": true,
-       "text": "A stone bridge and hotel at the edge of Rannoch Moor."
+       "text": "A stone bridge and hotel at the edge of Rannoch Moor.",
+       "day": 5
       },
       {
        "name": "Kingshouse",
@@ -4928,7 +5192,8 @@
        "lon": -4.841,
        "alt": 250,
        "landmark": true,
-       "text": "One of Scotland's oldest inns, after the crossing of Rannoch Moor, looking at the pyramid of Buachaille Etive Mòr."
+       "text": "One of Scotland's oldest inns, after the crossing of Rannoch Moor, looking at the pyramid of Buachaille Etive Mòr.",
+       "day": 5
       },
       {
        "name": "Devil's Staircase",
@@ -4936,7 +5201,8 @@
        "lon": -4.9197,
        "alt": 548,
        "landmark": true,
-       "text": "A zigzag up out of Glen Coe, the highest point of the way, built by soldiers in the 1750s."
+       "text": "A zigzag up out of Glen Coe, the highest point of the way, built by soldiers in the 1750s.",
+       "day": 6
       },
       {
        "name": "Kinlochleven",
@@ -4944,7 +5210,8 @@
        "lon": -4.963,
        "alt": 10,
        "landmark": true,
-       "text": "A village at the head of a sea loch, built around an aluminium smelter."
+       "text": "A village at the head of a sea loch, built around an aluminium smelter.",
+       "day": 6
       },
       {
        "name": "Fort William",
@@ -4952,7 +5219,8 @@
        "lon": -5.1052,
        "alt": 10,
        "landmark": true,
-       "text": "The end, in the shadow of Ben Nevis, the highest mountain in Britain."
+       "text": "The end, in the shadow of Ben Nevis, the highest mountain in Britain.",
+       "day": 7
       }
      ]
     }
@@ -5027,7 +5295,8 @@
        "lon": 6.8694,
        "alt": 1035,
        "landmark": true,
-       "text": "The start, in the town under Mont Blanc."
+       "text": "The start, in the town under Mont Blanc.",
+       "day": 1
       },
       {
        "name": "Col de Balme",
@@ -5035,7 +5304,8 @@
        "lon": 6.9672,
        "alt": 2191,
        "landmark": true,
-       "text": "The French-Swiss border, with the whole Chamonix valley behind you."
+       "text": "The French-Swiss border, with the whole Chamonix valley behind you.",
+       "day": 1
       },
       {
        "name": "Trient",
@@ -5043,7 +5313,8 @@
        "lon": 6.9938,
        "alt": 1300,
        "landmark": true,
-       "text": "A Swiss hamlet with a pink church, below the Trient glacier."
+       "text": "A Swiss hamlet with a pink church, below the Trient glacier.",
+       "day": 1
       },
       {
        "name": "Fenêtre d'Arpette",
@@ -5051,7 +5322,8 @@
        "lon": 7.0399,
        "alt": 2665,
        "landmark": true,
-       "text": "A steep, rocky gap above the Trient glacier, the first big pass."
+       "text": "A steep, rocky gap above the Trient glacier, the first big pass.",
+       "day": 2
       },
       {
        "name": "Champex",
@@ -5059,7 +5331,8 @@
        "lon": 7.1069,
        "alt": 1470,
        "landmark": true,
-       "text": "A resort village around a small lake."
+       "text": "A resort village around a small lake.",
+       "day": 2
       },
       {
        "name": "Cabane du Mont Fort",
@@ -5067,7 +5340,8 @@
        "lon": 7.2809,
        "alt": 2457,
        "landmark": true,
-       "text": "A hut above Verbier, facing the Grand Combin."
+       "text": "A hut above Verbier, facing the Grand Combin.",
+       "day": 4
       },
       {
        "name": "Col de Prafleuri",
@@ -5075,7 +5349,8 @@
        "lon": 7.3639,
        "alt": 2965,
        "landmark": true,
-       "text": "The highest pass of the route, in a bare quarry of stone."
+       "text": "The highest pass of the route, in a bare quarry of stone.",
+       "day": 5
       },
       {
        "name": "Arolla",
@@ -5083,7 +5358,8 @@
        "lon": 7.4834,
        "alt": 2000,
        "landmark": true,
-       "text": "A village at the head of the Val d'Hérens under Mont Collon and Pigne d'Arolla."
+       "text": "A village at the head of the Val d'Hérens under Mont Collon and Pigne d'Arolla.",
+       "day": 6
       },
       {
        "name": "Col de Torrent",
@@ -5091,7 +5367,8 @@
        "lon": 7.5326,
        "alt": 2916,
        "landmark": true,
-       "text": "A pass with views from Mont Blanc to the Matterhorn."
+       "text": "A pass with views from Mont Blanc to the Matterhorn.",
+       "day": 7
       },
       {
        "name": "Zinal",
@@ -5099,7 +5376,8 @@
        "lon": 7.625,
        "alt": 1675,
        "landmark": true,
-       "text": "A village at the head of the Val d'Anniviers under the five peaks of the Imperial Crown."
+       "text": "A village at the head of the Val d'Anniviers under the five peaks of the Imperial Crown.",
+       "day": 8
       },
       {
        "name": "Augstbordpass",
@@ -5107,7 +5385,8 @@
        "lon": 7.7532,
        "alt": 2894,
        "landmark": true,
-       "text": "The last high pass, into the German-speaking Mattertal."
+       "text": "The last high pass, into the German-speaking Mattertal.",
+       "day": 10
       },
       {
        "name": "St. Niklaus",
@@ -5115,7 +5394,8 @@
        "lon": 7.8036,
        "alt": 1127,
        "landmark": true,
-       "text": "A village in the Mattertal, where the Europaweg balcony path begins."
+       "text": "A village in the Mattertal, where the Europaweg balcony path begins.",
+       "day": 10
       },
       {
        "name": "Europahütte",
@@ -5123,7 +5403,8 @@
        "lon": 7.806,
        "alt": 2220,
        "landmark": true,
-       "text": "A hut on the Europaweg, high above the valley under the Dom."
+       "text": "A hut on the Europaweg, high above the valley under the Dom.",
+       "day": 11
       },
       {
        "name": "Zermatt",
@@ -5131,7 +5412,8 @@
        "lon": 7.7491,
        "alt": 1608,
        "landmark": true,
-       "text": "The end, a car-free town under the Matterhorn."
+       "text": "The end, a car-free town under the Matterhorn.",
+       "day": 12
       }
      ]
     }
@@ -5182,7 +5464,8 @@
        "lon": 37.2392,
        "alt": 1800,
        "landmark": true,
-       "text": "The park gate in montane rainforest, with colobus monkeys in the canopy."
+       "text": "The park gate in montane rainforest, with colobus monkeys in the canopy.",
+       "day": 1
       },
       {
        "name": "Machame Camp",
@@ -5190,7 +5473,8 @@
        "lon": 37.2662,
        "alt": 3000,
        "landmark": true,
-       "text": "The first camp, at the top edge of the forest."
+       "text": "The first camp, at the top edge of the forest.",
+       "day": 1
       },
       {
        "name": "Shira Cave Camp",
@@ -5198,7 +5482,8 @@
        "lon": 37.2766,
        "alt": 3750,
        "landmark": true,
-       "text": "A camp on the Shira plateau of heather and volcanic rock."
+       "text": "A camp on the Shira plateau of heather and volcanic rock.",
+       "day": 2
       },
       {
        "name": "Lava Tower",
@@ -5206,7 +5491,8 @@
        "lon": 37.3266,
        "alt": 4630,
        "landmark": true,
-       "text": "A 90 m volcanic plug, where you climb high and sleep low."
+       "text": "A 90 m volcanic plug, where you climb high and sleep low.",
+       "day": 3
       },
       {
        "name": "Barranco Camp",
@@ -5214,7 +5500,8 @@
        "lon": 37.3316,
        "alt": 3960,
        "landmark": true,
-       "text": "A valley of giant groundsels below the Barranco Wall."
+       "text": "A valley of giant groundsels below the Barranco Wall.",
+       "day": 3
       },
       {
        "name": "Karanga Camp",
@@ -5228,7 +5515,8 @@
        "lon": 37.378,
        "alt": 4640,
        "landmark": true,
-       "text": "A rocky ridge camp, where the summit push starts at midnight."
+       "text": "A rocky ridge camp, where the summit push starts at midnight.",
+       "day": 5
       },
       {
        "name": "Uhuru Peak summit",
@@ -5236,7 +5524,8 @@
        "lon": 37.3533,
        "alt": 5895,
        "landmark": true,
-       "text": "The highest point in Africa, on the crater rim of Kibo, with glaciers still clinging to the summit."
+       "text": "The highest point in Africa, on the crater rim of Kibo, with glaciers still clinging to the summit.",
+       "day": 6
       },
       {
        "name": "Mweka Gate",
@@ -5244,7 +5533,8 @@
        "lon": 37.3416,
        "alt": 1640,
        "landmark": true,
-       "text": "The descent route's end, back in the rainforest."
+       "text": "The descent route's end, back in the rainforest.",
+       "day": 7
       }
      ]
     }
@@ -5301,7 +5591,8 @@
        "lon": -72.389,
        "alt": 2720,
        "landmark": true,
-       "text": "The trailhead and checkpoint at Piscacucho, on the railway to Aguas Calientes."
+       "text": "The trailhead and checkpoint at Piscacucho, on the railway to Aguas Calientes.",
+       "day": 1
       },
       {
        "name": "Llactapata",
@@ -5309,7 +5600,8 @@
        "lon": -72.411,
        "alt": 2750,
        "landmark": true,
-       "text": "A large Inca site of terraces at the mouth of the Cusichaca valley."
+       "text": "A large Inca site of terraces at the mouth of the Cusichaca valley.",
+       "day": 1
       },
       {
        "name": "Wayllabamba",
@@ -5317,7 +5609,8 @@
        "lon": -72.432,
        "alt": 3000,
        "landmark": true,
-       "text": "The last village on the trail."
+       "text": "The last village on the trail.",
+       "day": 1
       },
       {
        "name": "Dead Woman's Pass",
@@ -5325,7 +5618,8 @@
        "lon": -72.484,
        "alt": 4215,
        "landmark": true,
-       "text": "Warmiwañusca, the highest and hardest pass, named for its silhouette."
+       "text": "Warmiwañusca, the highest and hardest pass, named for its silhouette.",
+       "day": 2
       },
       {
        "name": "Runkurakay",
@@ -5333,7 +5627,8 @@
        "lon": -72.5054,
        "alt": 3760,
        "landmark": true,
-       "text": "A round Inca lookout below the second pass."
+       "text": "A round Inca lookout below the second pass.",
+       "day": 3
       },
       {
        "name": "Phuyupatamarca",
@@ -5341,7 +5636,8 @@
        "lon": -72.5294,
        "alt": 3680,
        "landmark": true,
-       "text": "'Town above the clouds', with ritual baths and a view of Salkantay."
+       "text": "'Town above the clouds', with ritual baths and a view of Salkantay.",
+       "day": 3
       },
       {
        "name": "Wiñay Wayna",
@@ -5349,7 +5645,8 @@
        "lon": -72.5363,
        "alt": 2650,
        "landmark": true,
-       "text": "Terraces stepping down a cliff into the cloud forest."
+       "text": "Terraces stepping down a cliff into the cloud forest.",
+       "day": 3
       },
       {
        "name": "Sun Gate",
@@ -5357,7 +5654,8 @@
        "lon": -72.5341,
        "alt": 2720,
        "landmark": true,
-       "text": "Inti Punku, where the first view of Machu Picchu opens at sunrise."
+       "text": "Inti Punku, where the first view of Machu Picchu opens at sunrise.",
+       "day": 4
       },
       {
        "name": "Machu Picchu",
@@ -5365,7 +5663,8 @@
        "lon": -72.545,
        "alt": 2430,
        "landmark": true,
-       "text": "The Inca citadel on its saddle above the Urubamba."
+       "text": "The Inca citadel on its saddle above the Urubamba.",
+       "day": 4
       }
      ]
     }
@@ -5422,7 +5721,8 @@
        "lon": -73.205,
        "alt": 100,
        "landmark": true,
-       "text": "A refuge beside Lago Grey, close to the glacier's face."
+       "text": "A refuge beside Lago Grey, close to the glacier's face.",
+       "day": 1
       },
       {
        "name": "Paine Grande",
@@ -5430,7 +5730,8 @@
        "lon": -73.1234,
        "alt": 50,
        "landmark": true,
-       "text": "A refuge on the shore of Lago Pehoé, where the catamaran lands."
+       "text": "A refuge on the shore of Lago Pehoé, where the catamaran lands.",
+       "day": 2
       },
       {
        "name": "Campamento Italiano",
@@ -5438,7 +5739,8 @@
        "lon": -73.0404,
        "alt": 200,
        "landmark": true,
-       "text": "The camp at the entrance to the French Valley."
+       "text": "The camp at the entrance to the French Valley.",
+       "day": 3
       },
       {
        "name": "Mirador Británico",
@@ -5446,7 +5748,8 @@
        "lon": -73.0538,
        "alt": 1000,
        "landmark": true,
-       "text": "A viewpoint at the head of the French Valley, ringed by granite towers and hanging glaciers."
+       "text": "A viewpoint at the head of the French Valley, ringed by granite towers and hanging glaciers.",
+       "day": 3
       },
       {
        "name": "Los Cuernos",
@@ -5454,7 +5757,8 @@
        "lon": -72.9855,
        "alt": 100,
        "landmark": true,
-       "text": "A refuge on Lago Nordenskjöld beneath the dark-capped Cuernos del Paine."
+       "text": "A refuge on Lago Nordenskjöld beneath the dark-capped Cuernos del Paine.",
+       "day": 3
       },
       {
        "name": "Refugio Chileno",
@@ -5468,7 +5772,8 @@
        "lon": -72.9408,
        "alt": 870,
        "landmark": true,
-       "text": "The lake at the foot of the three granite towers, best at sunrise."
+       "text": "The lake at the foot of the three granite towers, best at sunrise.",
+       "day": 4
       }
      ]
     }
@@ -5525,7 +5830,8 @@
        "lon": -72.5741,
        "alt": 3870,
        "landmark": true,
-       "text": "The road end above Mollepata, a camp in a wide valley under the ice of Humantay."
+       "text": "The road end above Mollepata, a camp in a wide valley under the ice of Humantay.",
+       "day": 1
       },
       {
        "name": "Humantay Lake",
@@ -5533,7 +5839,8 @@
        "lon": -72.582,
        "alt": 4200,
        "landmark": true,
-       "text": "A turquoise lake fed by the glacier of Humantay, an hour's climb from camp."
+       "text": "A turquoise lake fed by the glacier of Humantay, an hour's climb from camp.",
+       "day": 1
       },
       {
        "name": "Salkantay Pass",
@@ -5541,7 +5848,8 @@
        "lon": -72.5634,
        "alt": 4600,
        "landmark": true,
-       "text": "The pass under Salkantay, the 'savage mountain', one of the Apus, the mountain spirits honoured around Cusco."
+       "text": "The pass under Salkantay, the 'savage mountain', one of the Apus, the mountain spirits honoured around Cusco.",
+       "day": 2
       },
       {
        "name": "Huayraqmachay",
@@ -5549,7 +5857,8 @@
        "lon": -72.6035,
        "alt": 3800,
        "landmark": true,
-       "text": "A camp on the descent, where the valley turns green."
+       "text": "A camp on the descent, where the valley turns green.",
+       "day": 2
       },
       {
        "name": "Collpapampa",
@@ -5557,7 +5866,8 @@
        "lon": -72.6692,
        "alt": 2850,
        "landmark": true,
-       "text": "A village where the Salkantay river meets the cloud forest."
+       "text": "A village where the Salkantay river meets the cloud forest.",
+       "day": 2
       },
       {
        "name": "La Playa",
@@ -5565,7 +5875,8 @@
        "lon": -72.6317,
        "alt": 2050,
        "landmark": true,
-       "text": "A village of coffee, banana and passion fruit farms in the Santa Teresa valley."
+       "text": "A village of coffee, banana and passion fruit farms in the Santa Teresa valley.",
+       "day": 3
       },
       {
        "name": "Llactapata",
@@ -5573,7 +5884,8 @@
        "lon": -72.5848,
        "alt": 2700,
        "landmark": true,
-       "text": "An Inca site on a ridge with the first view of Machu Picchu across the valley."
+       "text": "An Inca site on a ridge with the first view of Machu Picchu across the valley.",
+       "day": 4
       },
       {
        "name": "Hidroeléctrica",
@@ -5587,7 +5899,8 @@
        "lon": -72.5252,
        "alt": 2040,
        "landmark": true,
-       "text": "The town below Machu Picchu, reached by a walk along the railway from Hidroeléctrica."
+       "text": "The town below Machu Picchu, reached by a walk along the railway from Hidroeléctrica.",
+       "day": 4
       },
       {
        "name": "Machu Picchu",
@@ -5595,7 +5908,8 @@
        "lon": -72.545,
        "alt": 2430,
        "landmark": true,
-       "text": "The Inca citadel on its ridge above the Urubamba, the end of the trek."
+       "text": "The Inca citadel on its ridge above the Urubamba, the end of the trek.",
+       "day": 5
       }
      ]
     }
@@ -5664,7 +5978,8 @@
        "lon": -77.7777,
        "alt": 2900,
        "landmark": true,
-       "text": "A village above the Callejón de Huaylas, where the trek begins with a climb up a narrow gorge."
+       "text": "A village above the Callejón de Huaylas, where the trek begins with a climb up a narrow gorge.",
+       "day": 1
       },
       {
        "name": "Llamacorral",
@@ -5672,7 +5987,8 @@
        "lon": -77.7016,
        "alt": 3760,
        "landmark": true,
-       "text": "A meadow camp in the Santa Cruz valley under granite walls."
+       "text": "A meadow camp in the Santa Cruz valley under granite walls.",
+       "day": 1
       },
       {
        "name": "Laguna Ichiccocha",
@@ -5680,7 +5996,8 @@
        "lon": -77.6783,
        "alt": 3850,
        "landmark": true,
-       "text": "The first of the valley's lakes, its water coloured by glacial flour."
+       "text": "The first of the valley's lakes, its water coloured by glacial flour.",
+       "day": 2
       },
       {
        "name": "Taullipampa",
@@ -5688,7 +6005,8 @@
        "lon": -77.6048,
        "alt": 4250,
        "landmark": true,
-       "text": "A camp at the head of the valley, with Alpamayo, often called the most beautiful mountain in the world, up a side valley to the north."
+       "text": "A camp at the head of the valley, with Alpamayo, often called the most beautiful mountain in the world, up a side valley to the north.",
+       "day": 2
       },
       {
        "name": "Punta Unión",
@@ -5696,7 +6014,8 @@
        "lon": -77.5817,
        "alt": 4750,
        "landmark": true,
-       "text": "A notch in a wall of rock, with Taulliraju above and Laguna Taullicocha below."
+       "text": "A notch in a wall of rock, with Taulliraju above and Laguna Taullicocha below.",
+       "day": 3
       },
       {
        "name": "Huaripampa",
@@ -5704,7 +6023,8 @@
        "lon": -77.5484,
        "alt": 3850,
        "landmark": true,
-       "text": "Pasture and a camp on the descent, among quenual trees."
+       "text": "Pasture and a camp on the descent, among quenual trees.",
+       "day": 3
       },
       {
        "name": "Vaquería",
@@ -5712,7 +6032,8 @@
        "lon": -77.531,
        "alt": 3700,
        "landmark": true,
-       "text": "A village on the road over the Portachuelo de Llanganuco, where the trek ends."
+       "text": "A village on the road over the Portachuelo de Llanganuco, where the trek ends.",
+       "day": 4
       }
      ]
     }
@@ -5775,7 +6096,8 @@
        "lon": -72.886,
        "alt": 400,
        "landmark": true,
-       "text": "A small town founded in 1985, now Argentina's trekking capital."
+       "text": "A small town founded in 1985, now Argentina's trekking capital.",
+       "day": 1
       },
       {
        "name": "Mirador del Torre",
@@ -5783,7 +6105,8 @@
        "lon": -72.93,
        "alt": 660,
        "landmark": true,
-       "text": "The first view up the valley to the needle of Cerro Torre."
+       "text": "The first view up the valley to the needle of Cerro Torre.",
+       "day": 1
       },
       {
        "name": "Laguna Torre",
@@ -5791,7 +6114,8 @@
        "lon": -73.003,
        "alt": 630,
        "landmark": true,
-       "text": "A glacier lake full of floating ice below Cerro Torre, one of the hardest summits in the world to climb."
+       "text": "A glacier lake full of floating ice below Cerro Torre, one of the hardest summits in the world to climb.",
+       "day": 1
       },
       {
        "name": "Laguna Madre",
@@ -5799,7 +6123,8 @@
        "lon": -72.954,
        "alt": 700,
        "landmark": true,
-       "text": "One of two quiet lakes on the forest path that links the two valleys."
+       "text": "One of two quiet lakes on the forest path that links the two valleys.",
+       "day": 2
       },
       {
        "name": "Campamento Poincenot",
@@ -5807,7 +6132,8 @@
        "lon": -72.964,
        "alt": 790,
        "landmark": true,
-       "text": "A free camp in the beech forest beside the Río Blanco."
+       "text": "A free camp in the beech forest beside the Río Blanco.",
+       "day": 2
       },
       {
        "name": "Laguna de los Tres",
@@ -5815,7 +6141,8 @@
        "lon": -72.989,
        "alt": 1170,
        "landmark": true,
-       "text": "A glacier lake at the foot of Fitz Roy, after a steep last hour of scree."
+       "text": "A glacier lake at the foot of Fitz Roy, after a steep last hour of scree.",
+       "day": 3
       }
      ]
     }
@@ -5872,7 +6199,8 @@
        "lon": -112.0567,
        "alt": 2512,
        "landmark": true,
-       "text": "The start, in pine and aspen forest on the Kaibab Plateau."
+       "text": "The start, in pine and aspen forest on the Kaibab Plateau.",
+       "day": 1
       },
       {
        "name": "Supai Tunnel",
@@ -5880,7 +6208,8 @@
        "lon": -112.0489,
        "alt": 2070,
        "landmark": true,
-       "text": "A tunnel blasted through red Supai sandstone in the 1930s."
+       "text": "A tunnel blasted through red Supai sandstone in the 1930s.",
+       "day": 1
       },
       {
        "name": "Roaring Springs",
@@ -5888,7 +6217,8 @@
        "lon": -112.034,
        "alt": 1580,
        "landmark": true,
-       "text": "Springs gushing from the cliff, the water supply for both rims."
+       "text": "Springs gushing from the cliff, the water supply for both rims.",
+       "day": 1
       },
       {
        "name": "Cottonwood Campground",
@@ -5896,7 +6226,8 @@
        "lon": -112.041,
        "alt": 1240,
        "landmark": true,
-       "text": "A campground in Bright Angel Canyon, near the side trail to Ribbon Falls."
+       "text": "A campground in Bright Angel Canyon, near the side trail to Ribbon Falls.",
+       "day": 1
       },
       {
        "name": "Phantom Ranch",
@@ -5904,7 +6235,8 @@
        "lon": -112.095,
        "alt": 780,
        "landmark": true,
-       "text": "A ranch of stone cabins at the bottom of the canyon, beside Bright Angel Creek."
+       "text": "A ranch of stone cabins at the bottom of the canyon, beside Bright Angel Creek.",
+       "day": 2
       },
       {
        "name": "Colorado River",
@@ -5912,7 +6244,8 @@
        "lon": -112.0975,
        "alt": 750,
        "landmark": true,
-       "text": "The silver bridge over the Colorado, a kilometre and a half below the rims, among the oldest rocks of the canyon."
+       "text": "The silver bridge over the Colorado, a kilometre and a half below the rims, among the oldest rocks of the canyon.",
+       "day": 2
       },
       {
        "name": "Havasupai Gardens",
@@ -5920,7 +6253,8 @@
        "lon": -112.1285,
        "alt": 1160,
        "landmark": true,
-       "text": "An oasis of cottonwoods halfway up, renamed in 2022 for the Havasupai people who farmed here."
+       "text": "An oasis of cottonwoods halfway up, renamed in 2022 for the Havasupai people who farmed here.",
+       "day": 3
       },
       {
        "name": "Bright Angel Trailhead",
@@ -5928,7 +6262,8 @@
        "lon": -112.1437,
        "alt": 2091,
        "landmark": true,
-       "text": "The end, at Grand Canyon Village on the South Rim."
+       "text": "The end, at Grand Canyon Village on the South Rim.",
+       "day": 3
       }
      ]
     }
@@ -5985,7 +6320,8 @@
        "lon": -119.5577,
        "alt": 1230,
        "landmark": true,
-       "text": "The trailhead in Yosemite Valley, beside the Merced River."
+       "text": "The trailhead in Yosemite Valley, beside the Merced River.",
+       "day": 1
       },
       {
        "name": "Vernal Fall",
@@ -5993,7 +6329,8 @@
        "lon": -119.5441,
        "alt": 1530,
        "landmark": true,
-       "text": "A 97 m waterfall, climbed on the stone stairs of the Mist Trail, soaked by its spray."
+       "text": "A 97 m waterfall, climbed on the stone stairs of the Mist Trail, soaked by its spray.",
+       "day": 1
       },
       {
        "name": "Nevada Fall",
@@ -6001,7 +6338,8 @@
        "lon": -119.533,
        "alt": 1820,
        "landmark": true,
-       "text": "A 181 m fall pouring off the edge below Liberty Cap."
+       "text": "A 181 m fall pouring off the edge below Liberty Cap.",
+       "day": 1
       },
       {
        "name": "Little Yosemite Valley",
@@ -6009,7 +6347,8 @@
        "lon": -119.5019,
        "alt": 1860,
        "landmark": true,
-       "text": "A camp in the pines along the Merced, the usual overnight stop."
+       "text": "A camp in the pines along the Merced, the usual overnight stop.",
+       "day": 1
       },
       {
        "name": "Sub Dome",
@@ -6017,7 +6356,8 @@
        "lon": -119.5288,
        "alt": 2450,
        "landmark": true,
-       "text": "Granite steps up the shoulder of the dome, to the foot of the cables."
+       "text": "Granite steps up the shoulder of the dome, to the foot of the cables.",
+       "day": 1
       },
       {
        "name": "Half Dome",
@@ -6025,7 +6365,8 @@
        "lon": -119.5332,
        "alt": 2694,
        "landmark": true,
-       "text": "The summit, a flat granite top with a sheer 1,400 m drop to the valley floor."
+       "text": "The summit, a flat granite top with a sheer 1,400 m drop to the valley floor.",
+       "day": 1
       }
      ]
     }
@@ -6082,7 +6423,8 @@
        "lon": -121.8128,
        "alt": 840,
        "landmark": true,
-       "text": "The park's old headquarters, the usual start, with the trail heading clockwise."
+       "text": "The park's old headquarters, the usual start, with the trail heading clockwise.",
+       "day": 1
       },
       {
        "name": "Indian Henry's Hunting Ground",
@@ -6090,7 +6432,8 @@
        "lon": -121.8345,
        "alt": 1650,
        "landmark": true,
-       "text": "Meadows of lupine and paintbrush with a ranger cabin and a classic view of Rainier."
+       "text": "Meadows of lupine and paintbrush with a ranger cabin and a classic view of Rainier.",
+       "day": 1
       },
       {
        "name": "Klapatche Park",
@@ -6098,7 +6441,8 @@
        "lon": -121.8739,
        "alt": 1690,
        "landmark": true,
-       "text": "A small lake on a ridge, famous for sunsets on the mountain."
+       "text": "A small lake on a ridge, famous for sunsets on the mountain.",
+       "day": 3
       },
       {
        "name": "Mowich Lake",
@@ -6106,7 +6450,8 @@
        "lon": -121.863,
        "alt": 1490,
        "landmark": true,
-       "text": "The largest lake in the park, on the quieter north-west side."
+       "text": "The largest lake in the park, on the quieter north-west side.",
+       "day": 5
       },
       {
        "name": "Carbon Glacier",
@@ -6114,7 +6459,8 @@
        "lon": -121.788,
        "alt": 1100,
        "landmark": true,
-       "text": "The lowest-reaching glacier in the lower 48 states, beside a long suspension bridge."
+       "text": "The lowest-reaching glacier in the lower 48 states, beside a long suspension bridge.",
+       "day": 6
       },
       {
        "name": "Mystic Lake",
@@ -6122,7 +6468,8 @@
        "lon": -121.7543,
        "alt": 1740,
        "landmark": true,
-       "text": "A lake in meadows under the north face of the mountain."
+       "text": "A lake in meadows under the north face of the mountain.",
+       "day": 7
       },
       {
        "name": "Sunrise",
@@ -6130,7 +6477,8 @@
        "lon": -121.643,
        "alt": 1950,
        "landmark": true,
-       "text": "The highest point you can drive to in the park, with a lodge and a view of Emmons Glacier."
+       "text": "The highest point you can drive to in the park, with a lodge and a view of Emmons Glacier.",
+       "day": 8
       },
       {
        "name": "Summerland",
@@ -6138,7 +6486,8 @@
        "lon": -121.6593,
        "alt": 1800,
        "landmark": true,
-       "text": "Meadows where mountain goats graze, under Little Tahoma."
+       "text": "Meadows where mountain goats graze, under Little Tahoma.",
+       "day": 9
       },
       {
        "name": "Panhandle Gap",
@@ -6146,7 +6495,8 @@
        "lon": -121.6462,
        "alt": 2070,
        "landmark": true,
-       "text": "The highest point of the trail, often under snow until August."
+       "text": "The highest point of the trail, often under snow until August.",
+       "day": 10
       },
       {
        "name": "Indian Bar",
@@ -6154,7 +6504,8 @@
        "lon": -121.6391,
        "alt": 1530,
        "landmark": true,
-       "text": "A stone shelter in a meadow by the Ohanapecosh River's waterfalls."
+       "text": "A stone shelter in a meadow by the Ohanapecosh River's waterfalls.",
+       "day": 10
       },
       {
        "name": "Reflection Lakes",
@@ -6162,7 +6513,8 @@
        "lon": -121.731,
        "alt": 1480,
        "landmark": true,
-       "text": "Lakes that mirror the south face of Rainier on a still morning."
+       "text": "Lakes that mirror the south face of Rainier on a still morning.",
+       "day": 11
       }
      ]
     }
@@ -6219,7 +6571,8 @@
        "lon": -119.227,
        "alt": 850,
        "landmark": true,
-       "text": "The start, in cedar and hemlock forest beside the milky Robson River."
+       "text": "The start, in cedar and hemlock forest beside the milky Robson River.",
+       "day": 1
       },
       {
        "name": "Kinney Lake",
@@ -6227,7 +6580,8 @@
        "lon": -119.19,
        "alt": 985,
        "landmark": true,
-       "text": "A long, bright blue lake under the south-west face of Mount Robson."
+       "text": "A long, bright blue lake under the south-west face of Mount Robson.",
+       "day": 1
       },
       {
        "name": "Whitehorn",
@@ -6235,7 +6589,8 @@
        "lon": -119.2116,
        "alt": 1130,
        "landmark": true,
-       "text": "A camp and shelter at the foot of the Valley of a Thousand Falls."
+       "text": "A camp and shelter at the foot of the Valley of a Thousand Falls.",
+       "day": 1
       },
       {
        "name": "Emperor Falls",
@@ -6243,7 +6598,8 @@
        "lon": -119.2055,
        "alt": 1600,
        "landmark": true,
-       "text": "A waterfall that hits a ledge and explodes into spray, after the steepest climb of the trail."
+       "text": "A waterfall that hits a ledge and explodes into spray, after the steepest climb of the trail.",
+       "day": 2
       },
       {
        "name": "Berg Lake",
@@ -6251,7 +6607,8 @@
        "lon": -119.1579,
        "alt": 1640,
        "landmark": true,
-       "text": "A green lake where icebergs from the Berg Glacier float below Robson's 2,300 m north face."
+       "text": "A green lake where icebergs from the Berg Glacier float below Robson's 2,300 m north face.",
+       "day": 2
       },
       {
        "name": "Robson Pass",
@@ -6259,7 +6616,8 @@
        "lon": -119.1331,
        "alt": 1650,
        "landmark": true,
-       "text": "The pass on the Continental Divide, the border with Alberta's Jasper National Park."
+       "text": "The pass on the Continental Divide, the border with Alberta's Jasper National Park.",
+       "day": 3
       }
      ]
     }
@@ -6303,7 +6661,8 @@
        "lon": 138.733,
        "alt": 2305,
        "landmark": true,
-       "text": "The trailhead, with shops and a shrine at the end of the toll road."
+       "text": "The trailhead, with shops and a shrine at the end of the toll road.",
+       "day": 1
       },
       {
        "name": "7th Station",
@@ -6311,7 +6670,8 @@
        "lon": 138.739,
        "alt": 2700,
        "landmark": true,
-       "text": "A cluster of mountain huts on the volcanic slope, where many people rest before the night climb."
+       "text": "A cluster of mountain huts on the volcanic slope, where many people rest before the night climb.",
+       "day": 1
       },
       {
        "name": "8th Station",
@@ -6325,7 +6685,8 @@
        "lon": 138.7274,
        "alt": 3776,
        "landmark": true,
-       "text": "Kengamine, the highest point in Japan, on the rim of the crater."
+       "text": "Kengamine, the highest point in Japan, on the rim of the crater.",
+       "day": 2
       }
      ]
     }
