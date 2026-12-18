@@ -841,9 +841,12 @@ function drawProfile(trek) {
     body += `<path class="area" d="${d}L${X(pts.at(-1).d).toFixed(1)},66L${X(pts[0].d).toFixed(1)},66Z"/>`;
     body += `<path class="ln" stroke="${S.color}" d="${d}"/>`;
   });
-  body += `<text class="axis" x="0" y="${Y(hi) - 2}">${fmt(hi)} m</text><text class="axis" x="300" text-anchor="end" y="${Y(hi) - 2}">${trek.totalKm.toFixed(0)} km traced</text>`;
-  body += `<circle class="dot" r="4" fill="${trek.info.accent}" cx="0" cy="66"/>`;
+  // the dot is a zero-length line with round caps and an unscaled stroke, so it stays round however far
+  // the profile is stretched to fit the panel (a circle would turn into a flat ellipse on a phone)
+  body += `<path class="dot-ring" d="M0,66h0"/><path class="dot" stroke="${trek.info.accent}" d="M0,66h0"/>`;
   svg.innerHTML = body;
+  // the scale sits above the profile as text, so the line never runs through it and it is never stretched
+  $("#hud-axis").innerHTML = `<span>${fmt(hi)} m</span><span>${trek.totalKm.toFixed(0)} km traced</span>`;
 }
 
 /* ------------------------------------------------------------------ state */
@@ -1401,7 +1404,10 @@ function frame() {
     const alt = S.R.line[i][2];
     $("#hud-alt").textContent = `${fmt(alt)} m`;
     const dot = $("#hud-profile .dot");
-    if (dot) { dot.setAttribute("cx", current.px(S.offset + S.cum[i]).toFixed(1)); dot.setAttribute("cy", current.py(alt).toFixed(1)); dot.setAttribute("fill", S.color); }
+    if (dot) {
+      const d = `M${current.px(S.offset + S.cum[i]).toFixed(1)},${current.py(alt).toFixed(1)}h0`;
+      dot.setAttribute("d", d); dot.setAttribute("stroke", S.color); $("#hud-profile .dot-ring").setAttribute("d", d);
+    }
     const hs = hudStep;
     let place = current.info.region;
     if (hs && hs.kind === "wp") place = current.info.segments[+hs.el.dataset.seg].points[+hs.el.dataset.wp].name;
