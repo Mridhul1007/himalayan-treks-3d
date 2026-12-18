@@ -1303,10 +1303,19 @@ function onScroll() {
   hudStep = t < 0.5 ? A : B;
   steps.forEach((s) => s.el.classList.toggle("here", s === hudStep));   // on a phone only this step's note shows, pinned
   const inJourney = ["overview", "segment", "wp", "end"].includes(hudStep.kind);
-  $("#hud").classList.toggle("hidden", !inJourney);
+  $("#hud").classList.toggle("hidden", !inJourney || hudCovers());
   $("#topbar").classList.toggle("solid", scrollY > innerHeight * 0.6);
   $$("#topbar nav a").forEach((n) => n.classList.toggle("active",
     (n.dataset.s === "idea" && ["idea", "pillars"].includes(hudStep.kind)) || (n.dataset.s === "world" && ["globe", "picker"].includes(hudStep.kind)) || (n.dataset.s === "journey" && inJourney)));
+}
+
+// the altitude panel steps aside wherever it would sit over text: a journey note that scrolls with the page
+// (the overview, plan and trail's-end cards; a phone's pinned stop notes are already kept clear of it), or the footer
+function hudCovers() {
+  const h = $("#hud").getBoundingClientRect(), pad = 8;
+  const over = (r) => r.bottom > h.top - pad && r.top < h.bottom + pad && r.right > h.left - pad && r.left < h.right + pad;
+  if (over($("#credits .credits-inner").getBoundingClientRect())) return true;
+  return $$("#journey .card").some((c) => getComputedStyle(c).position !== "fixed" && over(c.getBoundingClientRect()));
 }
 
 function applyViewOffset() {
