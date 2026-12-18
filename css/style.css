@@ -88,11 +88,13 @@ a { color: inherit; }
 #hud-trek { font: 500 15px var(--serif); }
 #hud-alt { font: 600 15px var(--sans); font-variant-numeric: tabular-nums; color: var(--accent-ink); }
 #hud-place { font-size: 12px; color: var(--muted); min-height: 18px; }
-#hud-profile { width: 100%; height: 64px; display: block; margin-top: 6px; overflow: visible; }
+#hud-profile { width: 100%; height: 64px; display: block; margin-top: 3px; overflow: visible; }
 #hud-profile .area { fill: url(#pg); }
 #hud-profile .ln { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-#hud-profile .dot { stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
-#hud-profile .axis { font: 9px var(--sans); fill: var(--muted); }
+#hud-profile .dot, #hud-profile .dot-ring { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#hud-profile .dot-ring { stroke: var(--ink); stroke-width: 11px; }
+#hud-profile .dot { stroke-width: 7px; }
+#hud-axis { display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; font: 500 10px/1.2 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* story column */
 #story { position: relative; z-index: 5; }
@@ -177,7 +179,8 @@ a { color: inherit; }
     left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right));
     bottom: calc(10px + env(safe-area-inset-bottom)); width: auto; padding: 8px 12px;
   }
-  #hud-profile { height: 34px; margin-top: 4px; }
+  #hud-profile { height: 56px; margin-top: 4px; }
+  #hud-axis { margin-top: 2px; font-size: 9.5px; }
   .step {
     padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
     align-items: flex-start; padding-top: calc(78px + env(safe-area-inset-top));
@@ -220,7 +223,7 @@ a { color: inherit; }
   .picker-lede { margin-bottom: 14px; font-size: 15px; }
   .dd ul { max-height: 52vh; }
   #hud { width: 280px; padding: 8px 12px; }
-  #hud-profile { display: none; }
+  #hud-profile, #hud-axis { display: none; }
   #journey .step { padding-bottom: 90px; }
   .stats { margin-top: 10px; padding-top: 10px; gap: 8px 14px; }
   .lesson { margin-top: 10px; padding: 10px 12px; }

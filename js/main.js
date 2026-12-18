@@ -831,7 +831,10 @@ function dropdown(root, onPreview, onPick) {
 function drawProfile(trek) {
   const svg = $("#hud-profile");
   const P = trek.profile, max = Math.max(...P.map((p) => p.a)), min = Math.min(...P.map((p) => p.a));
-  const lo = Math.floor(min / 1000) * 1000, hi = Math.ceil(max / 1000) * 1000;
+  // fit the scale to the trail's own climb (to the nearest 100 m, at least 400 m tall), so a gentle valley walk
+  // still shows its ups and downs instead of a flat line pressed against the top
+  let lo = Math.floor(min / 100) * 100, hi = Math.ceil(max / 100) * 100;
+  if (hi - lo < 400) { const pad = (400 - (hi - lo)) / 2; lo = Math.max(0, Math.floor((lo - pad) / 100) * 100); hi = lo + Math.max(400, Math.ceil((max - lo) / 100) * 100); }
   const X = (d) => d / trek.totalKm * 300, Y = (a) => 66 - (a - lo) / (hi - lo) * 60;
   trek.px = X; trek.py = Y;
   let body = `<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${trek.info.accent}" stop-opacity=".35"/><stop offset="1" stop-color="${trek.info.accent}" stop-opacity="0"/></linearGradient></defs>`;
@@ -841,9 +844,12 @@ function drawProfile(trek) {
     body += `<path class="area" d="${d}L${X(pts.at(-1).d).toFixed(1)},66L${X(pts[0].d).toFixed(1)},66Z"/>`;
     body += `<path class="ln" stroke="${S.color}" d="${d}"/>`;
   });
-  body += `<text class="axis" x="0" y="${Y(hi) - 2}">${fmt(hi)} m</text><text class="axis" x="300" text-anchor="end" y="${Y(hi) - 2}">${trek.totalKm.toFixed(0)} km traced</text>`;
-  body += `<circle class="dot" r="4" fill="${trek.info.accent}" cx="0" cy="66"/>`;
+  // the dot is a zero-length line with round caps and an unscaled stroke, so it stays round however far
+  // the profile is stretched to fit the panel (a circle would turn into a flat ellipse on a phone)
+  body += `<path class="dot-ring" d="M0,66h0"/><path class="dot" stroke="${trek.info.accent}" d="M0,66h0"/>`;
   svg.innerHTML = body;
+  // the scale sits above the profile as text, so the line never runs through it and it is never stretched
+  $("#hud-axis").innerHTML = `<span>${fmt(lo)} to ${fmt(hi)} m</span><span>${trek.totalKm.toFixed(0)} km traced</span>`;
 }
 
 /* ------------------------------------------------------------------ state */
@@ -1401,7 +1407,10 @@ function frame() {
     const alt = S.R.line[i][2];
     $("#hud-alt").textContent = `${fmt(alt)} m`;
     const dot = $("#hud-profile .dot");
-    if (dot) { dot.setAttribute("cx", current.px(S.offset + S.cum[i]).toFixed(1)); dot.setAttribute("cy", current.py(alt).toFixed(1)); dot.setAttribute("fill", S.color); }
+    if (dot) {
+      const d = `M${current.px(S.offset + S.cum[i]).toFixed(1)},${current.py(alt).toFixed(1)}h0`;
+      dot.setAttribute("d", d); dot.setAttribute("stroke", S.color); $("#hud-profile .dot-ring").setAttribute("d", d);
+    }
     const hs = hudStep;
     let place = current.info.region;
     if (hs && hs.kind === "wp") place = current.info.segments[+hs.el.dataset.seg].points[+hs.el.dataset.wp].name;
