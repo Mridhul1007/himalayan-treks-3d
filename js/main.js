@@ -751,7 +751,7 @@ function buildJourney(t) {
       if (!p.landmark) return;
       if (si > 0 && wi === 0 && t.segments[si - 1].points.at(-1).name === p.name) return;
       n++;
-      html += `<section class="step tight pin" data-kind="wp" data-seg="${si}" data-wp="${wi}" style="--c:${summit ? SUMMIT_COLOR : t.accent}">${card(`
+      html += `<section class="step tight pin" data-kind="wp" data-seg="${si}" data-wp="${wi}" data-stop="${esc(p.name)}" data-n="${n}" style="--c:${summit ? SUMMIT_COLOR : t.accent}">${card(`
         <p class="kicker">${summit ? "Summit route · " : ""}Stop ${n}</p>
         <h3>${esc(p.name)}</h3>
         <p class="alt">${fmt(p.alt)} m <span>above sea level</span></p>
@@ -773,6 +773,7 @@ function buildJourney(t) {
   // on a phone each note gets a small button to put the notes away and look at the route alone
   $$("#journey .card").forEach((c) => c.insertAdjacentHTML("afterbegin",
     `<button type="button" class="card-hide" aria-label="Hide the notes and look at the map">Hide<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2l6 6M8 2l-6 6"/></svg></button>`));
+  addPhotoButtons(t);
 }
 
 /* ------------------------------------------------------------- the picker */
@@ -1094,6 +1095,7 @@ async function init() {
   });
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-replay]")) { startReplay(); return; }
+    const ph = e.target.closest("[data-photos]"); if (ph) { openGallery(ph); return; }
     const sh = e.target.closest("[data-share]"); if (sh) { shareTrail(sh); return; }
     if (e.target.closest(".card-hide")) { setNotesHidden(true); return; }
     if (e.target.closest("#notes-show")) { setNotesHidden(false); return; }
@@ -1160,6 +1162,127 @@ function progressAt(T, f) {
     }
   }
   return T.segs.length;
+}
+
+/* -------------------------------------------- photos of each landmark */
+// data/photos/<id>.json lists freely licensed Wikimedia Commons photos per stop (tools/fetch_photos.py);
+// the images load from Commons' own servers and each is shown with its author and licence
+const photoSets = {};
+let galleryOpen = false;
+function photosFor(id) {
+  return (photoSets[id] ||= loadJSON(`data/photos/${id}.json`).catch(() => ({})));
+}
+const commonsName = (f) => f.replace(/ /g, "_");
+function photoURL(ph, want) {
+  const n = encodeURIComponent(commonsName(ph.f));
+  return ph.w > want ? `https://upload.wikimedia.org/wikipedia/commons/thumb/${ph.p}/${n}/${want}px-${n}`
+    : `https://upload.wikimedia.org/wikipedia/commons/${ph.p}/${n}`;
+}
+async function addPhotoButtons(t) {
+  const P = await photosFor(t.id);
+  if (journeyId !== t.id) return;
+  $$("#journey [data-stop]").forEach((sec) => {
+    const set = P[sec.dataset.stop], c = sec.querySelector(".card");
+    if (!set || !set.length || c.querySelector("[data-photos]")) return;
+    c.insertAdjacentHTML("beforeend", `<button type="button" class="photo-btn" data-photos>
+      <span class="photo-peek" aria-hidden="true">${set.slice(0, 3).map((ph) => `<img src="${photoURL(ph, 330)}" alt="" loading="lazy" decoding="async">`).join("")}</span>
+      View photos<small>${set.length}</small></button>`);
+  });
+}
+
+function openGallery(btn) {
+  const sec = btn.closest("[data-stop]"), t = INFO[journeyId];
+  photosFor(t.id).then((P) => {
+    const set = P[sec.dataset.stop]; if (!set) return;
+    const p = t.segments[+sec.dataset.seg].points[+sec.dataset.wp];
+    showGallery({ name: p.name, kicker: `${t.name} · Stop ${sec.dataset.n} · ${fmt(p.alt)} m`, set, accent: t.accent, from: btn });
+  });
+}
+
+function showGallery({ name, kicker, set, accent, from }) {
+  if (galleryOpen) return;
+  galleryOpen = true;
+  const big = innerWidth * Math.min(devicePixelRatio || 1, 2) > 1400 ? 1920 : 1280;
+  const g = document.createElement("div");
+  g.id = "gallery"; g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-label", `Photos of ${name}`);
+  g.style.setProperty("--c", accent);
+  g.innerHTML = `
+    <div class="g-stage" aria-live="polite">${set.map((ph, i) => `<figure class="g-slide" data-i="${i}"><img alt="${esc(name)}, photo ${i + 1} of ${set.length}" decoding="async"></figure>`).join("")}</div>
+    <div class="g-shade" aria-hidden="true"></div>
+    <header class="g-head"><p class="g-kicker">${esc(kicker)}</p><h2>${esc(name)}</h2></header>
+    <button type="button" class="g-close" aria-label="Close the photos">Close<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2l6 6M8 2l-6 6"/></svg></button>
+    ${set.length > 1 ? `<button type="button" class="g-nav prev" aria-label="Previous photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+    <button type="button" class="g-nav next" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>` : ""}
+    <footer class="g-foot">
+      <p class="g-credit"></p>
+      ${set.length > 1 ? `<div class="g-thumbs">${set.map((ph, i) => `<button type="button" style="--d:${i}" aria-label="Photo ${i + 1}"><img src="${photoURL(ph, 330)}" alt="" decoding="async"></button>`).join("")}</div>` : ""}
+      <span class="g-count"></span>
+    </footer>`;
+  document.body.append(g);
+  const slides = [...g.querySelectorAll(".g-slide")], thumbs = [...g.querySelectorAll(".g-thumbs button")];
+  let cur = -1;
+  const load = (i) => { const img = slides[i].querySelector("img"); if (!img.src) img.src = photoURL(set[i], big); return img; };
+  function go(i) {
+    i = (i + set.length) % set.length;
+    if (i === cur) return;
+    cur = i;
+    const img = load(i);
+    load((i + 1) % set.length);   // the next one is ready before it's asked for
+    slides.forEach((s, k) => s.classList.toggle("on", k === i));
+    // each photo fades in only once it has arrived, so it never draws in line by line
+    const show = () => slides[i].classList.add("loaded");
+    if (img.complete && img.naturalWidth) show(); else { img.onload = show; img.onerror = show; }
+    thumbs.forEach((b, k) => b.setAttribute("aria-current", k === i));
+    const ph = set[i];
+    g.querySelector(".g-credit").innerHTML = `Photo: ${esc(ph.a)} · ${esc(ph.l)} · <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(commonsName(ph.f))}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+    g.querySelector(".g-count").textContent = `${i + 1} / ${set.length}`;
+    thumbs[i]?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  }
+  function close() {
+    if (!g.classList.contains("in")) return;
+    g.classList.remove("in"); document.body.classList.remove("gallery-open");
+    clock.getDelta(); renderer.setAnimationLoop(frame); galleryOpen = false;
+    removeEventListener("keydown", key, true);
+    setTimeout(() => g.parentNode && g.parentNode.removeChild(g), 700);
+    from?.focus({ preventScroll: true });
+  }
+  function key(e) {
+    if (e.key === "Escape") { e.preventDefault(); close(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
+    else if (e.key === "Tab") {   // keep focus inside the photos
+      const f = [...g.querySelectorAll("button, a")], a = f.indexOf(document.activeElement);
+      if (e.shiftKey && a <= 0) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && a === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  }
+  g.addEventListener("click", (e) => {
+    if (e.target.closest(".g-close")) close();
+    else if (e.target.closest(".g-nav.prev")) go(cur - 1);
+    else if (e.target.closest(".g-nav.next")) go(cur + 1);
+    else { const b = e.target.closest(".g-thumbs button"); if (b) go(thumbs.indexOf(b)); }
+  });
+  // swipe between photos on a touch screen, or down to close; the page behind doesn't scroll
+  let sx = null, sy = 0;
+  g.addEventListener("pointerdown", (e) => { if (!e.target.closest("button, a")) { sx = e.clientX; sy = e.clientY; } });
+  g.addEventListener("pointerup", (e) => {
+    if (sx == null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) go(cur + (dx < 0 ? 1 : -1));
+    else if (dy > 90 && Math.abs(dy) > Math.abs(dx) * 1.5) close();
+  });
+  g.addEventListener("pointercancel", () => { sx = null; });
+  g.addEventListener("touchmove", (e) => { if (!e.target.closest(".g-thumbs")) e.preventDefault(); }, { passive: false });
+  g.addEventListener("wheel", (e) => { if (!e.target.closest(".g-thumbs")) e.preventDefault(); }, { passive: false });
+  addEventListener("keydown", key, true);
+  go(0);
+  // the site fades back first, then the photos come forward
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.body.classList.add("gallery-open"); g.classList.add("in");
+    g.querySelector(".g-close").focus({ preventScroll: true });
+  }));
+  // once the site has faded, stop drawing the 3D scene behind it
+  setTimeout(() => { if (galleryOpen) renderer.setAnimationLoop(null); }, 900);
+  track(`photos/${journeyId}/${name}`);
 }
 
 /* ------------------------------------------- looking around on the journey */
@@ -1341,7 +1464,7 @@ function onResize() {
 document.addEventListener("visibilitychange", () => {
   if (!document.body.classList.contains("ready")) return;
   if (document.hidden) renderer.setAnimationLoop(null);
-  else { clock.getDelta(); renderer.setAnimationLoop(frame); }
+  else if (!galleryOpen) { clock.getDelta(); renderer.setAnimationLoop(frame); }
 });
 
 const v = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3();
