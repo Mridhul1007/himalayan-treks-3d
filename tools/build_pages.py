@@ -158,7 +158,7 @@ def footer(R):
 </footer>"""
 
 
-def trek_page(t, L, by_area, has_img, P=None):
+def trek_page(t, L, by_area, has_img, P=None, cols=()):
     st = t["stats"]
     url = f"{SITE}treks/{t['id']}/"
     img = f"{SITE}assets/og/{t['id']}.jpg" if has_img else f"{SITE}assets/og.jpg"
@@ -189,7 +189,7 @@ def trek_page(t, L, by_area, has_img, P=None):
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Trails", "item": f"{SITE}treks/"},
-            {"@type": "ListItem", "position": 2, "name": t["area"], "item": f"{SITE}treks/#{slug(t['area'])}"},
+            {"@type": "ListItem", "position": 2, "name": t["area"], "item": f"{SITE}treks/region/{slug(t['area'])}/" if any(p == f"region/{slug(t['area'])}" for p, *_ in cols) else f"{SITE}treks/#{slug(t['area'])}"},
             {"@type": "ListItem", "position": 3, "name": t["name"], "item": url},
         ],
     }
@@ -201,10 +201,12 @@ def trek_page(t, L, by_area, has_img, P=None):
     near = [x for x in by_area[t["area"]] if x["id"] != t["id"]][:6]
     near_html = "".join(f'<li><a href="../{x["id"]}/"><strong>{e(x["name"])}</strong><small>{e(x["subtitle"])}</small></a></li>' for x in near)
     R = "../../"
+    has_region = any(p == f"region/{slug(t['area'])}" for p, *_ in cols)
+    area_href = f"{R}treks/region/{slug(t['area'])}/" if has_region else f"{R}treks/#{slug(t['area'])}"
     return head(title, desc, url, img, extra, R) + f"""<body style="--c:{e(t['accent'])}">
 {topbar(R)}
 <main class="page">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="{R}treks/">Trails</a> / <a href="{R}treks/#{slug(t['area'])}">{e(t['area'])}</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{R}treks/">Trails</a> / <a href="{area_href}">{e(t['area'])}</a></nav>
   <p class="kicker">{e(t['region'])}</p>
   <h1>{e(t['name'])} trek</h1>
   <p class="sub">{e(t['subtitle'])}</p>
@@ -224,6 +226,7 @@ def trek_page(t, L, by_area, has_img, P=None):
   {seg_notes}
   <p class="cta"><a class="btn" href="{walk}">Walk the {e(t['name'])} route in 3D</a></p>
   {f'<h2>More trails in {e(t["area"])}</h2><ul class="near">{near_html}</ul>' if near else ''}
+  {browse_html(cols, R, only={p for p, *_, ts in cols if t in ts}) if cols else ''}
 </main>
 {footer(R)}
 </body>
@@ -235,10 +238,10 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
-def index_page(treks, by_area):
+def index_page(treks, by_area, cols=()):
     url = f"{SITE}treks/"
     title = f"{len(treks)} treks of India, Nepal and beyond, in 3D · {BRAND}"
-    desc = "Kedarkantha, Hampta Pass, Kashmir Great Lakes, Everest Base Camp, Annapurna and 45 more treks: routes, altitudes, seasons and a 3D fly-through of each."
+    desc = f"Kedarkantha, Hampta Pass, Kashmir Great Lakes, Everest Base Camp, Annapurna and {len(treks) - 5} more treks: routes, altitudes, seasons and a 3D fly-through of each."
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Trails",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}treks/{t['id']}/", "name": t["name"]} for i, t in enumerate(treks)]}
     body = ""
@@ -258,12 +261,127 @@ def index_page(treks, by_area):
   <p class="kicker">The trails</p>
   <h1>{len(treks)} trails, one practice</h1>
   <p class="intro">From the shola grasslands of the Western Ghats to the Khumbu, and a few further afield. Open any trail for its route, stops and best season, then walk it on 3D terrain built from real elevation data.</p>
+  {browse_html(cols, R) if cols else ''}
   {body}
 </main>
 {footer(R)}
 </body>
 </html>
 """
+
+
+# ------------------------------------------------------------------ collections: pages for the way people search
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+MON = {m[:3].lower(): i for i, m in enumerate(MONTHS)}
+
+
+def season_months(season):
+    """months a trail is in season, from text like "Mar to May, Oct to Nov" or "Year round" (0 = January)"""
+    s = season.lower()
+    if "year round" in s:
+        return set(range(12))
+    out = set()
+    for a, b in re.findall(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\s+to\s+(?:early |mid |late )?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)", s):
+        i, j = MON[a], MON[b]
+        while True:
+            out.add(i)
+            if i == j:
+                break
+            i = (i + 1) % 12
+    if not out:
+        out = {MON[m] for m in re.findall(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)", s)}
+    return out
+
+
+def level(t):
+    d = t["stats"]["difficulty"].lower()
+    if d.startswith("extreme"):
+        return "expedition"
+    if d.startswith("easy"):
+        return "easy"
+    if d.startswith("hard") or d.startswith("moderate to hard"):
+        return "hard"
+    return "moderate"
+
+
+def alt_m(t):
+    n = first_num(t["stats"]["maxAlt"]).replace(",", "")
+    return int(n) if n else 0
+
+
+def collections(treks, by_area):
+    """(path, h1, title, description, intro, trails) for every list page worth having"""
+    treks_ = [t for t in treks if level(t) != "expedition"]   # 8,000 m climbs are not treks to plan from a list
+    out = []
+    for i, m in enumerate(MONTHS):
+        ts = [t for t in treks_ if i in season_months(t["stats"]["season"])]
+        if len(ts) < 3:
+            continue
+        india = sum(group_of(t) == "India" for t in ts)
+        out.append((f"month/{m.lower()}", f"Best treks in {m}",
+                    f"Best treks in {m}: {len(ts)} trails in India, Nepal and beyond",
+                    f"{len(ts)} treks that are in season in {m}, {india} of them in India, with altitude, duration, difficulty and a 3D view of every route.",
+                    f"These {len(ts)} trails are in season in {m}. Each one has its route, stops, permits and gear, and you can walk it on 3D terrain before you go.", ts))
+    for area, ts in by_area.items():
+        ts = [t for t in ts if level(t) != "expedition"]
+        if len(ts) < 2:
+            continue
+        out.append((f"region/{slug(area)}", f"Treks in {area}",
+                    f"Treks in {area}: {len(ts)} trails with routes, altitude and best season",
+                    f"The best treks in {area}: " + ", ".join(t["name"] for t in ts[:5]) + (" and more" if len(ts) > 5 else "") + ". Routes, altitudes, seasons and 3D fly-throughs.",
+                    f"{len(ts)} trails in {area}, from the easiest to the hardest. Open any of them for the route stop by stop, how to get there and the permits you need.", ts))
+    for key, h1, intro in (
+            ("easy", "Easy treks for beginners", "Good first treks: short days, modest altitude and well-used trails. Fitness still helps, and so does a slow pace."),
+            ("moderate", "Moderate treks", "Treks for people with a trail or two behind them: longer days, higher camps and the odd steep pass."),
+            ("hard", "Hard and high-altitude treks", "Long, high and remote: these need fitness, acclimatisation days and good judgement about when to turn back.")):
+        ts = [t for t in treks_ if level(t) == key]
+        out.append((f"level/{key}", h1, f"{h1}: {len(ts)} trails in India, Nepal and beyond",
+                    f"{len(ts)} {h1.lower()} with route maps, altitude, best season and a 3D view of each.", intro, ts))
+    snow = [t for t in treks_ if "snow" in t["stats"]["season"].lower()]
+    out.append(("snow", "Snow treks for winter", f"Snow treks for winter: {len(snow)} trails in India",
+                f"{len(snow)} winter snow treks such as " + ", ".join(t["name"] for t in snow[:4]) + ", with best months, altitude and difficulty.",
+                "Trails that are walked in snow between December and March. Expect cold nights, short days and the clearest views of the year.", snow))
+    mon = [t for t in treks_ if group_of(t) in ("India", "Nepal") and {6, 7} <= season_months(t["stats"]["season"])]
+    out.append(("monsoon", "Monsoon treks in India and Nepal", f"Monsoon treks in India and Nepal: {len(mon)} trails for July and August",
+                f"{len(mon)} treks that are at their best in July and August, including rain-shadow valleys and monsoon meadows.",
+                "Most of the Himalaya is wet in July and August, but these trails are in season then: rain-shadow valleys beyond the main range, meadows that only bloom in the monsoon, and Western Ghats peaks at their greenest. Check landslide and road news before you go.", mon))
+    return out
+
+
+def collection_page(path, h1, title, desc, intro, ts, all_cols):
+    R = "../../../" if "/" in path else "../../"
+    url = f"{SITE}treks/{path}/"
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": h1,
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}treks/{t['id']}/", "name": t["name"]} for i, t in enumerate(ts)]}
+    rows = "".join(
+        f'<li><a href="{R}treks/{t["id"]}/"><strong>{e(t["name"])}</strong><small>{e(t["region"])} · {e(t["subtitle"])}</small>'
+        f'<span>{e(t["stats"]["duration"])} · {e(t["stats"]["maxAlt"].split(" (")[0].split(" /")[0])} · {e(t["stats"]["difficulty"])} · {e(t["stats"]["season"])}</span></a></li>'
+        for t in ts)
+    return head(f"{title} · {BRAND}", desc, url, f"{SITE}assets/og.jpg", f'  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n', R) + f"""<body>
+{topbar(R)}
+<main class="page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{R}treks/">Trails</a></nav>
+  <p class="kicker">Trails</p>
+  <h1>{e(h1)}</h1>
+  <p class="intro">{e(intro)}</p>
+  <ul class="trek-list">{rows}</ul>
+  {browse_html(all_cols, R)}
+</main>
+{footer(R)}
+</body>
+</html>
+"""
+
+
+def browse_html(cols, R, only=None):
+    """links to the list pages, grouped: by month, by region, by level"""
+    groups = [("By month", "month/"), ("By region", "region/"), ("By difficulty and season", "")]
+    html_ = "<h2>Find a trail</h2>" if only is None else "<h2>Find similar trails</h2>"
+    for name, pre in groups:
+        links = [(p, h) for p, h, *_ in cols if (p.startswith(pre) if pre else not (p.startswith("month/") or p.startswith("region/"))) and (only is None or p in only)]
+        if links:
+            html_ += f'<h3>{name}</h3><ul class="chips">' + "".join(f'<li><a href="{R}treks/{p}/">{e(h)}</a></li>' for p, h in links) + "</ul>"
+    return html_
 
 
 # ------------------------------------------------------------------ preview cards
@@ -369,20 +487,25 @@ def main():
     by_area = {}
     for t in treks:
         by_area.setdefault(t["area"], []).append(t)
+    cols = collections(treks, by_area)
+    for path, h1, title, desc, intro, ts in cols:
+        page = ROOT / f"treks/{path}/index.html"
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text(collection_page(path, h1, title, desc, intro, ts, cols))
     for t in treks:
         img = ROOT / f"assets/og/{t['id']}.jpg"
         if images and (not only or t["id"] in only):
             card_image(t, img)
         page = ROOT / f"treks/{t['id']}/index.html"
         page.parent.mkdir(parents=True, exist_ok=True)
-        page.write_text(trek_page(t, L, by_area, img.exists(), P))
-    (ROOT / "treks/index.html").write_text(index_page(treks, by_area))
+        page.write_text(trek_page(t, L, by_area, img.exists(), P, cols))
+    (ROOT / "treks/index.html").write_text(index_page(treks, by_area, cols))
     today = date.today().isoformat()
-    urls = [SITE, f"{SITE}treks/"] + [f"{SITE}treks/{t['id']}/" for t in treks]
+    urls = [SITE, f"{SITE}treks/"] + [f"{SITE}treks/{p}/" for p, *_ in cols] + [f"{SITE}treks/{t['id']}/" for t in treks]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
-    print(f"{len(treks)} trail pages, trail index, sitemap ({len(urls)} urls), robots.txt" + (", preview cards" if images else ""))
+    print(f"{len(treks)} trail pages, {len(cols)} list pages, trail index, sitemap ({len(urls)} urls), robots.txt" + (", preview cards" if images else ""))
 
 
 if __name__ == "__main__":
