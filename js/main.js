@@ -831,7 +831,10 @@ function dropdown(root, onPreview, onPick) {
 function drawProfile(trek) {
   const svg = $("#hud-profile");
   const P = trek.profile, max = Math.max(...P.map((p) => p.a)), min = Math.min(...P.map((p) => p.a));
-  const lo = Math.floor(min / 1000) * 1000, hi = Math.ceil(max / 1000) * 1000;
+  // fit the scale to the trail's own climb (to the nearest 100 m, at least 400 m tall), so a gentle valley walk
+  // still shows its ups and downs instead of a flat line pressed against the top
+  let lo = Math.floor(min / 100) * 100, hi = Math.ceil(max / 100) * 100;
+  if (hi - lo < 400) { const pad = (400 - (hi - lo)) / 2; lo = Math.max(0, Math.floor((lo - pad) / 100) * 100); hi = lo + Math.max(400, Math.ceil((max - lo) / 100) * 100); }
   const X = (d) => d / trek.totalKm * 300, Y = (a) => 66 - (a - lo) / (hi - lo) * 60;
   trek.px = X; trek.py = Y;
   let body = `<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${trek.info.accent}" stop-opacity=".35"/><stop offset="1" stop-color="${trek.info.accent}" stop-opacity="0"/></linearGradient></defs>`;
@@ -846,7 +849,7 @@ function drawProfile(trek) {
   body += `<path class="dot-ring" d="M0,66h0"/><path class="dot" stroke="${trek.info.accent}" d="M0,66h0"/>`;
   svg.innerHTML = body;
   // the scale sits above the profile as text, so the line never runs through it and it is never stretched
-  $("#hud-axis").innerHTML = `<span>${fmt(hi)} m</span><span>${trek.totalKm.toFixed(0)} km traced</span>`;
+  $("#hud-axis").innerHTML = `<span>${fmt(lo)} to ${fmt(hi)} m</span><span>${trek.totalKm.toFixed(0)} km traced</span>`;
 }
 
 /* ------------------------------------------------------------------ state */

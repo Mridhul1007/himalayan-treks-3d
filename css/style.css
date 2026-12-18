@@ -179,7 +179,7 @@ a { color: inherit; }
     left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right));
     bottom: calc(10px + env(safe-area-inset-bottom)); width: auto; padding: 8px 12px;
   }
-  #hud-profile { height: 34px; margin-top: 2px; }
+  #hud-profile { height: 56px; margin-top: 4px; }
   #hud-axis { margin-top: 2px; font-size: 9.5px; }
   .step {
     padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
