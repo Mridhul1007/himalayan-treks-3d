@@ -30,7 +30,8 @@ SKIP = re.compile(r"\b(map|karte|carte|logo|diagram|chart|plan|sketch|svg|pdf|st
                   r"ticket|permit|sign ?board|signboard|signpost|selfie|portrait|passport|document|screenshot|graph|"
                   r"profile|elevation|route|gpx|topo|satellite|landsat|sentinel|nasa|iss0|astronaut|mapillary|panorama|360|equirectangular)\b", re.I)
 # space-station shots of the region, and species photos (iNaturalist uploads named "Genus species 123456789.jpg")
-NOT_PLACE = re.compile(r"^ISS\d|View of Earth|^[A-Z][a-z]+ [a-z]+ \d{6,}\.")
+SPECIES = re.compile(r"^[A-Z][a-z]+ [a-z]+ (- .* - )?\d{6,}\.")
+NOT_PLACE = re.compile(r"^ISS\d|View of Earth|windows xp|during climbing|selfie|^me at |myself|statue", re.I)
 GENERIC = re.compile(r"^(camp \d|camp|base camp|high camp|summit|.* summit|.*\(.*\))$", re.I)
 
 
@@ -41,20 +42,20 @@ def get(params, refresh=False):
     if os.path.exists(path) and not refresh:
         return json.load(open(path))
     url = API + "?" + urllib.parse.urlencode(params)
-    for attempt in range(6):
+    for attempt in range(10):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=40) as r:
                 d = json.load(r)
             break
         except Exception as e:   # rate limited or a network hiccup: back off and try again
-            wait = 5 * 2 ** attempt
+            wait = min(120, 10 * 2 ** attempt)
             print(f"    retry in {wait}s ({e})", file=sys.stderr)
             time.sleep(wait)
     else:
         raise SystemExit("Commons kept refusing; try again later")
     os.makedirs(CACHE, exist_ok=True)
     json.dump(d, open(path, "w"))
-    time.sleep(1.0)   # one request a second keeps well inside Commons' limits
+    time.sleep(2.0)   # one request every two seconds keeps inside Commons' limits
     return d
 
 
@@ -80,7 +81,7 @@ def keep(p):
     title = p["title"][5:]
     meta = ii.get("extmetadata") or {}
     cats = (meta.get("Categories") or {}).get("value", "")
-    if NOT_PLACE.search(title) or SKIP.search(title.rsplit(".", 1)[0].replace("_", " ")) or re.search(r"portrait|people of|selfie|maps of", cats, re.I):
+    if SPECIES.search(title) or NOT_PLACE.search(title) or SKIP.search(title.rsplit(".", 1)[0].replace("_", " ")) or re.search(r"portrait|people of|selfie|maps of", cats, re.I):
         return None
     lic = plain((meta.get("LicenseShortName") or {}).get("value"))
     if not lic:
@@ -89,6 +90,9 @@ def keep(p):
     if not m:
         return None
     author = plain((meta.get("Artist") or {}).get("value"))[:80] or "Unknown author"
+    t, a = re.sub(r"[^a-z]", "", title.rsplit(".", 1)[0].lower()), re.sub(r"[^a-z]", "", author.lower())
+    if len(a) > 3 and t.startswith(a) and len(t) < len(a) + 6:   # a file named after its uploader is usually a person shot
+        return None
     return {"f": title, "p": m.group(1), "w": w, "h": h, "a": author, "l": lic}
 
 
