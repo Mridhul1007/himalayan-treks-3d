@@ -269,7 +269,8 @@ a { color: inherit; }
 .pillars.in .pillar-grid li:nth-child(6) { transition-delay: .5s; }
 .kicker { font: 600 11px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
 
-.picker { min-height: 110vh; align-items: center; }
+/* the picker sits above the journey after it, so an open trail list hangs over the trail's card, not under it */
+.picker { min-height: 110vh; align-items: center; position: relative; z-index: 1; }
 .picker-inner { width: min(620px, 100%); background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px 30px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: var(--shadow); }
 .picker-inner h2 { font: 300 clamp(36px, 4.6vw, 56px)/1.03 var(--serif); margin: 0 0 12px; }
 .picker-lede { color: var(--ink-2); font-size: 17px; margin: 0 0 26px; }
@@ -296,7 +297,10 @@ a { color: inherit; }
 }
 .dd.open ul { opacity: 1; transform: none; pointer-events: auto; }
 .dd li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 12px; border-radius: 10px; cursor: pointer; font: 500 16px var(--sans); min-height: 44px; }
-.dd li small { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.dd li > span { min-width: 0; }
+.dd li small { flex: none; color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+/* side by side, the region list is wider than its narrow button, so names and trail counts fit on one line */
+@media (min-width: 821px) { #dd-country ul { right: auto; width: max(100%, 340px); } }
 .dd li.active { background: rgba(19,38,59,.06); }
 .dd li[aria-selected="true"] span { color: var(--accent-ink); }
 .pick-filters { display: grid; gap: 10px; margin: -8px 0 18px; }
