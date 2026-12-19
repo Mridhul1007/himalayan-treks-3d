@@ -9,7 +9,7 @@ diagrams or people shots. Nothing is downloaded: the page loads the images from
 Commons' own thumbnail server, and each one is shown with its author and licence and
 a link back to its file page, as the licences ask.
 
-Output, per trek:  { "<stop name>": [ { "f": file name, "p": "c/c3", "w": w, "h": h,
+Output, per trek:  { "<stop name>": [ { "f": file name, "p": "c/c3", "w": width,
                                         "a": author, "l": licence }, ... ], ... }
 Stops with nothing good are left out, and the page shows no button for them.
 
@@ -93,7 +93,7 @@ def keep(p):
     t, a = re.sub(r"[^a-z]", "", title.rsplit(".", 1)[0].lower()), re.sub(r"[^a-z]", "", author.lower())
     if len(a) > 3 and t.startswith(a) and len(t) < len(a) + 6:   # a file named after its uploader is usually a person shot
         return None
-    return {"f": title, "p": m.group(1), "w": w, "h": h, "a": author, "l": lic}
+    return {"f": title, "p": m.group(1), "w": w, "a": author, "l": lic}
 
 
 def stop_photos(name, lat, lon, trek_name, seen, refresh):
