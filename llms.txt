@@ -1,0 +1,119 @@
+# Social Himalayan Stoics: Himalayan treks in 3D
+
+> Social Himalayan Stoics is a community joining Stoic philosophy with Himalayan mountain life. Its website shows 66 treks of India, Nepal and around the world as interactive 3D maps built from real elevation data: pick a trail and the camera flies its route camp to camp, with each stop's altitude, trek day and distance, the best season, permits and a packing list.
+
+The 3D page needs JavaScript and WebGL. Every trail also has a plain HTML page with the same facts, listed below; those are the pages to read and cite. Routes and camps are approximate and not for navigation.
+
+## Main pages
+
+- [3D trek map](https://mridhul1007.github.io/himalayan-treks-3d/): the community's idea, its six values, every trail on a sphere, and the 3D trail picker
+- [All 66 trails](https://mridhul1007.github.io/himalayan-treks-3d/treks/): every trail grouped by region, with duration, highest point and difficulty
+- [Open a trail in 3D](https://mridhul1007.github.io/himalayan-treks-3d/?trek=everest): add ?trek=<id> to the home page to open a trail's 3D journey directly
+
+## Trails
+
+- [Kedarkantha](https://mridhul1007.github.io/himalayan-treks-3d/treks/kedarkantha/): India's favourite winter summit. Uttarakhand, India; 5 to 6 days, up to 3,810 m, easy to moderate; season Dec to Apr (snow), also autumn
+- [Roopkund](https://mridhul1007.github.io/himalayan-treks-3d/treks/roopkund/): The mystery lake of skeletons. Uttarakhand, India; 7 to 8 days, up to 5,029 m (lake), 4,900 m+ (Junargali), moderate to hard; season May to Jun, Sep to Oct
+- [Valley of Flowers and Hemkund Sahib](https://mridhul1007.github.io/himalayan-treks-3d/treks/vof/): A UNESCO meadow and a sacred glacial lake. Uttarakhand, India; 4 to 6 days, up to 4,329 m (Hemkund), easy to moderate; season Jul to Sep (monsoon bloom)
+- [Har Ki Dun](https://mridhul1007.github.io/himalayan-treks-3d/treks/harkidun/): The valley of the gods. Uttarakhand, India; 6 to 7 days, up to 3,566 m, easy to moderate; season Apr to Jun, Sep to Dec
+- [Brahmatal](https://mridhul1007.github.io/himalayan-treks-3d/treks/brahmatal/): A winter ridge facing Trishul. Uttarakhand, India; 6 days, up to 3,734 m, easy to moderate; season Dec to Mar (snow), Apr to Jun
+- [Kuari Pass](https://mridhul1007.github.io/himalayan-treks-3d/treks/kuari/): Lord Curzon's trail. Uttarakhand, India; 5 to 6 days, up to 3,640 m, easy to moderate; season Dec to Mar (snow), Apr to Jun, Sep to Nov
+- [Kedarnath](https://mridhul1007.github.io/himalayan-treks-3d/treks/kedarnath/): To the highest of the Char Dham shrines. Uttarakhand, India; 2 to 3 days, up to 3,583 m (temple), 4,135 m (Vasuki Tal), moderate; season May to Jun, Sep to Oct
+- [Tungnath and Chandrashila](https://mridhul1007.github.io/himalayan-treks-3d/treks/tungnath/): The highest Shiva temple in the world. Uttarakhand, India; 1 to 2 days, up to 3,690 m (Chandrashila), easy; season Year round (snow Dec to Mar)
+- [Gaumukh and Tapovan](https://mridhul1007.github.io/himalayan-treks-3d/treks/gaumukh/): The snout of the Gangotri glacier. Uttarakhand, India; 4 to 6 days, up to 4,460 m (Tapovan), moderate; season May to Jun, Sep to Oct
+- [Pindari Glacier](https://mridhul1007.github.io/himalayan-treks-3d/treks/pindari/): Kumaon's classic glacier walk. Uttarakhand, India; 6 to 7 days, up to 3,660 m (Zero Point), easy to moderate; season May to Jun, Sep to Oct
+- [Darma Valley](https://mridhul1007.github.io/himalayan-treks-3d/treks/darma/): Up the Dhauliganga to the foot of Panchachuli. Uttarakhand, India; 7 to 9 days, up to about 4,200 m (Panchachuli glacier), moderate; season May to Jun, Sep to Oct
+- [Dayara Bugyal](https://mridhul1007.github.io/himalayan-treks-3d/treks/dayara/): One of India's highest meadows. Uttarakhand, India; 4 to 5 days, up to 3,400 m (meadow), about 3,700 m (Bakaria Top), easy; season Year round (snow Dec to Mar)
+- [Hampta Pass](https://mridhul1007.github.io/himalayan-treks-3d/treks/hampta/): From green Kullu to the desert of Spiti. Himachal Pradesh, India; 5 days, up to 4,270 m, moderate; season Jun to Sep
+- [Triund and Indrahar Pass](https://mridhul1007.github.io/himalayan-treks-3d/treks/triund/): The Dhauladhar ridge above Dharamshala. Himachal Pradesh, India; 1 to 3 days, up to 4,342 m (Indrahar Pass), easy (triund) / hard (indrahar); season Mar to Jun, Sep to Dec
+- [Bhrigu Lake](https://mridhul1007.github.io/himalayan-treks-3d/treks/bhrigu/): A high alpine lake above Manali. Himachal Pradesh, India; 3 to 4 days, up to 4,300 m, easy to moderate; season May to Oct
+- [Beas Kund](https://mridhul1007.github.io/himalayan-treks-3d/treks/beaskund/): To the source of the Beas. Himachal Pradesh, India; 3 to 4 days, up to 3,700 m, easy to moderate; season May to Oct
+- [Kheerganga](https://mridhul1007.github.io/himalayan-treks-3d/treks/kheerganga/): Hot springs above the Parvati valley. Himachal Pradesh, India; 2 days, up to 2,960 m, easy; season Apr to Nov
+- [Prashar Lake](https://mridhul1007.github.io/himalayan-treks-3d/treks/prashar/): A floating island and a pagoda temple. Himachal Pradesh, India; 1 to 2 days, up to 2,730 m, easy; season Year round (snow Dec to Mar)
+- [Chandratal Lake](https://mridhul1007.github.io/himalayan-treks-3d/treks/chandratal/): The moon lake of Spiti. Himachal Pradesh, India; 1 to 2 days (from Batal), up to 4,300 m, easy to moderate; season Jun to Oct
+- [Miyar Valley](https://mridhul1007.github.io/himalayan-treks-3d/treks/miyar/): Through Lahaul's flower meadows to the Miyar glacier. Himachal Pradesh, India; 6 to 8 days, up to about 4,000 m (Miyar glacier snout), moderate; season Jun to Sep
+- [Kashmir Great Lakes](https://mridhul1007.github.io/himalayan-treks-3d/treks/kgl/): Seven alpine lakes in seven days. Kashmir and Ladakh, India; 7 to 8 days, up to 4,200 m (Gadsar Pass), moderate to hard; season Jul to Sep
+- [Tarsar Marsar](https://mridhul1007.github.io/himalayan-treks-3d/treks/tarsar/): Twin lakes of the Lidder valley. Kashmir and Ladakh, India; 6 to 7 days, up to 4,000 m (Tarsar pass), moderate; season Jul to Sep
+- [Markha Valley](https://mridhul1007.github.io/himalayan-treks-3d/treks/markha/): Through Hemis National Park in Ladakh. Kashmir and Ladakh, India; 6 to 8 days, up to 5,260 m (Kongmaru La), moderate to hard; season Jun to Sep
+- [Goechala](https://mridhul1007.github.io/himalayan-treks-3d/treks/goechala/): Face to face with Kanchenjunga. Sikkim and the Northeast, India; 9 to 11 days, up to 4,600 m (Viewpoint 1), hard; season Apr to May, Oct to Nov
+- [Sandakphu and Phalut](https://mridhul1007.github.io/himalayan-treks-3d/treks/sandakphu/): Four of the five highest peaks in one view. Sikkim and the Northeast, India; 6 days, up to 3,636 m (Sandakphu), moderate; season Oct to May
+- [Dzukou Valley](https://mridhul1007.github.io/himalayan-treks-3d/treks/dzukou/): Rolling hills of bamboo on the Nagaland border. Sikkim and the Northeast, India; 2 days, up to about 2,450 m, easy to moderate; season Jun to Sep (lilies), Oct to Mar
+- [Netravati Peak](https://mridhul1007.github.io/himalayan-treks-3d/treks/netravati/): Grassy ridges above the Kudremukh forests. Western Ghats, India; 1 day, up to about 1,520 m, easy to moderate; season Sep to Feb
+- [Tadiandamol](https://mridhul1007.github.io/himalayan-treks-3d/treks/tadiandamol/): The highest peak in Kodagu. Western Ghats, India; 1 day, up to 1,748 m, easy to moderate; season Sep to Mar
+- [Kudremukh](https://mridhul1007.github.io/himalayan-treks-3d/treks/kudremukh/): The horse-face peak. Western Ghats, India; 1 to 2 days, up to 1,894 m, moderate; season Sep to Feb
+- [Kumara Parvatha](https://mridhul1007.github.io/himalayan-treks-3d/treks/kumaraparvatha/): The toughest trek in Karnataka. Western Ghats, India; 2 days, up to 1,712 m, hard; season Oct to Feb
+- [Mullayanagiri](https://mridhul1007.github.io/himalayan-treks-3d/treks/mullayanagiri/): The highest peak in Karnataka. Western Ghats, India; Half a day, up to 1,930 m, easy; season Sep to Mar
+- [Chembra Peak](https://mridhul1007.github.io/himalayan-treks-3d/treks/chembra/): The heart-shaped lake of Wayanad. Kerala and Tamil Nadu, India; Half a day, up to 2,100 m, easy to moderate; season Sep to May
+- [Meesapulimala](https://mridhul1007.github.io/himalayan-treks-3d/treks/meesapulimala/): The second-highest peak in the Western Ghats. Kerala and Tamil Nadu, India; 1 to 2 days, up to 2,640 m, moderate; season Sep to May
+- [Agasthyarkoodam](https://mridhul1007.github.io/himalayan-treks-3d/treks/agasthyarkoodam/): The sage's peak at India's southern tip. Kerala and Tamil Nadu, India; 3 days, up to 1,868 m, hard; season Jan to Feb (permits only)
+- [Kalsubai](https://mridhul1007.github.io/himalayan-treks-3d/treks/kalsubai/): The summit of Maharashtra. Sahyadri (Maharashtra), India; Half a day, up to 1,646 m, moderate; season Jun to Feb (monsoon is most dramatic)
+- [Harishchandragad](https://mridhul1007.github.io/himalayan-treks-3d/treks/harishchandragad/): The great cliff of Kokankada. Sahyadri (Maharashtra), India; 1 to 2 days, up to 1,424 m (Taramati), moderate; season Jun to Feb
+- [Annapurna Base Camp](https://mridhul1007.github.io/himalayan-treks-3d/treks/annapurna/): Into the Annapurna Sanctuary. Annapurna region, Nepal; 7 to 11 days, up to 4,130 m (Annapurna Base Camp), moderate; season Mar to May, Oct to Nov
+- [Annapurna I Summit](https://mridhul1007.github.io/himalayan-treks-3d/treks/annapurna-summit/): The north face route of the first 8,000er ever climbed. Annapurna region, Nepal; about 6 to 8 weeks (expedition), up to 8,091 m (Annapurna I), extreme (8,000 m expedition); season Apr to May
+- [Annapurna Circuit](https://mridhul1007.github.io/himalayan-treks-3d/treks/acircuit/): Over Thorong La, from green Manang to dry Mustang. Annapurna region, Nepal; 12 to 18 days (full circuit), up to 5,416 m (Thorong La), moderate to hard; season Mar to May, Oct to Nov
+- [Ghorepani Poon Hill](https://mridhul1007.github.io/himalayan-treks-3d/treks/poonhill/): Sunrise over Dhaulagiri and Annapurna. Annapurna region, Nepal; 4 to 5 days, up to 3,210 m (Poon Hill), easy to moderate; season Oct to Apr (rhododendrons in Mar and Apr)
+- [Mardi Himal](https://mridhul1007.github.io/himalayan-treks-3d/treks/mardi/): A ridge walk to the foot of Machhapuchhre. Annapurna region, Nepal; 5 to 6 days, up to 4,500 m (Upper viewpoint), moderate; season Mar to May, Oct to Dec
+- [Everest Base Camp](https://mridhul1007.github.io/himalayan-treks-3d/treks/everest/): Through the Khumbu to the foot of Everest. Everest region, Nepal; 12 to 14 days, up to 5,644 m (Kala Patthar), moderate to hard; season Mar to May, Oct to Dec
+- [Everest Summit](https://mridhul1007.github.io/himalayan-treks-3d/treks/everest-summit/): Through the Icefall and up the South Col to the top of the world. Everest region, Nepal; about 2 months (expedition), up to 8,849 m (Everest), extreme (8,000 m expedition); season Apr to May
+- [Gokyo Lakes](https://mridhul1007.github.io/himalayan-treks-3d/treks/gokyo/): Turquoise lakes beside the Ngozumpa glacier. Everest region, Nepal; 10 to 12 days, up to 5,357 m (Gokyo Ri), moderate to hard; season Mar to May, Oct to Dec
+- [Shey Phoksundo and Upper Dolpo](https://mridhul1007.github.io/himalayan-treks-3d/treks/dolpo/): Turquoise lake, crystal mountain, hidden land. Mustang and Dolpo, Nepal; about 20 to 25 days (full circuit), up to 5,360 m (Kang La), hard, remote, camping only; season May to Oct (rain-shadow)
+- [Upper Mustang](https://mridhul1007.github.io/himalayan-treks-3d/treks/mustang/): To the walled city of Lo Manthang. Mustang and Dolpo, Nepal; 10 to 14 days, up to about 4,000 m (passes), moderate; season Mar to Nov (rain-shadow)
+- [Langtang Valley](https://mridhul1007.github.io/himalayan-treks-3d/treks/langtang/): The valley of glaciers north of Kathmandu. Langtang and Manaslu, Nepal; 7 to 8 days, up to 4,984 m (Tserko Ri), moderate; season Mar to May, Oct to Nov
+- [Manaslu Circuit](https://mridhul1007.github.io/himalayan-treks-3d/treks/manaslu/): Around the eighth-highest mountain. Langtang and Manaslu, Nepal; 13 to 16 days (full circuit), up to 5,106 m (Larkya La), hard; season Mar to May, Sep to Nov
+- [Druk Path](https://mridhul1007.github.io/himalayan-treks-3d/treks/druk/): Paro to Thimphu over high lakes. Bhutan, Bhutan; 5 to 6 days, up to 4,200 m (Labana La), moderate; season Mar to May, Sep to Nov
+- [Tour du Mont Blanc](https://mridhul1007.github.io/himalayan-treks-3d/treks/tmb/): Around Mont Blanc through France, Italy and Switzerland. Europe, France, Italy and Switzerland; 10 to 11 days, up to 2,537 m (Grand Col Ferret), moderate to hard; season Mid Jun to mid Sep
+- [Alta Via 1](https://mridhul1007.github.io/himalayan-treks-3d/treks/altavia1/): Hut to hut through the Dolomites. Europe, Italy; 8 to 11 days, up to 2,752 m (Rifugio Lagazuoi), moderate to hard; season Late Jun to late Sep
+- [GR20](https://mridhul1007.github.io/himalayan-treks-3d/treks/gr20/): The spine of Corsica, north to south. Europe, France; 13 to 16 days, up to 2,607 m (Pointe des Éboulis), hard; season Mid May to early Oct
+- [Laugavegur Trail](https://mridhul1007.github.io/himalayan-treks-3d/treks/laugavegur/): Across Iceland's highlands, from hot springs to glaciers. Europe, Iceland; 4 days, up to about 1,100 m (Hrafntinnusker), moderate; season Late Jun to early Sep
+- [West Highland Way](https://mridhul1007.github.io/himalayan-treks-3d/treks/whw/): Glasgow's edge to Fort William, through the Highlands. Europe, United Kingdom; 6 to 8 days, up to about 550 m (Devil's Staircase), easy to moderate; season Apr to Oct
+- [Walker's Haute Route](https://mridhul1007.github.io/himalayan-treks-3d/treks/hauteroute/): Chamonix to Zermatt, from Mont Blanc to the Matterhorn. Europe, France and Switzerland; 12 to 14 days, up to 2,965 m (Col de Prafleuri), hard; season Early Jul to mid Sep
+- [Kilimanjaro](https://mridhul1007.github.io/himalayan-treks-3d/treks/kilimanjaro/): The Machame route to Uhuru Peak. Africa, Tanzania; 6 to 7 days, up to 5,895 m (Uhuru Peak), hard (altitude); season Jan to Mar, Jun to Oct
+- [Inca Trail](https://mridhul1007.github.io/himalayan-treks-3d/treks/inca/): Stone paths to Machu Picchu. South America, Peru; 4 days, up to 4,215 m (Dead Woman's Pass), moderate; season Apr to Oct (closed in Feb)
+- [Torres del Paine W Trek](https://mridhul1007.github.io/himalayan-treks-3d/treks/wtrek/): Granite towers in Patagonia. South America, Chile; 4 to 5 days, up to about 900 m (Mirador Las Torres), moderate; season Nov to Mar
+- [Salkantay Trek](https://mridhul1007.github.io/himalayan-treks-3d/treks/salkantay/): Over a glacier pass to Machu Picchu. South America, Peru; 5 days, up to 4,600 m (Salkantay Pass), moderate to hard; season Apr to Oct
+- [Santa Cruz Trek](https://mridhul1007.github.io/himalayan-treks-3d/treks/santacruz/): Through the Cordillera Blanca, over Punta Unión. South America, Peru; 4 days, up to 4,750 m (Punta Unión), moderate to hard; season May to Sep
+- [Fitz Roy and Laguna Torre](https://mridhul1007.github.io/himalayan-treks-3d/treks/fitzroy/): Patagonia's granite spires from El Chaltén. South America, Argentina; 2 to 3 days, up to about 1,170 m (Laguna de los Tres), moderate; season Nov to Mar
+- [Grand Canyon Rim to Rim](https://mridhul1007.github.io/himalayan-treks-3d/treks/rim2rim/): North Rim to South Rim, across the canyon. North America, United States; 1 to 3 days, up to 2,512 m (North Kaibab Trailhead), hard; season Mid May to mid Oct (North Rim)
+- [Half Dome](https://mridhul1007.github.io/himalayan-treks-3d/treks/halfdome/): Up the cables of Yosemite's granite dome. North America, United States; 1 to 2 days, up to 2,694 m (Half Dome), hard; season Late May to mid Oct (cables up)
+- [Wonderland Trail](https://mridhul1007.github.io/himalayan-treks-3d/treks/wonderland/): All the way around Mount Rainier. North America, United States; 10 to 14 days, up to 2,070 m (Panhandle Gap), hard; season Mid Jul to Sep
+- [Berg Lake Trail](https://mridhul1007.github.io/himalayan-treks-3d/treks/berglake/): To the icefalls of Mount Robson. North America, Canada; 3 to 4 days, up to about 1,650 m (Robson Pass), moderate; season Late May to Sep
+- [Mount Fuji](https://mridhul1007.github.io/himalayan-treks-3d/treks/fuji/): The Yoshida trail to the summit. East Asia, Japan; 1 to 2 days, up to 3,776 m, moderate (altitude); season Early Jul to early Sep
+
+## Lists by month, region and level
+
+- [Best treks in January](https://mridhul1007.github.io/himalayan-treks-3d/treks/month/january/)
+- [Best treks in February](https://mridhul1007.github.io/himalayan-treks-3d/treks/month/february/)
+- [Best treks in March](https://mridhul1007.github.io/himalayan-treks-3d/treks/month/march/)
+- [Best treks in April](https://mridhul1007.github.io/himalayan-treks-3d/treks/month/april/)
+- [Best treks in May](https://mridhul1007.github.io/himalayan-treks-3d/treks/month/may/)
+- [Best treks in June](https://mridhul1007.github.io/himalayan-treks-3d/treks/month/june/)
+- [Best treks in July](https://mridhul1007.github.io/himalayan-treks-3d/treks/month/july/)
+- [Best treks in August](https://mridhul1007.github.io/himalayan-treks-3d/treks/month/august/)
+- [Best treks in September](https://mridhul1007.github.io/himalayan-treks-3d/treks/month/september/)
+- [Best treks in October](https://mridhul1007.github.io/himalayan-treks-3d/treks/month/october/)
+- [Best treks in November](https://mridhul1007.github.io/himalayan-treks-3d/treks/month/november/)
+- [Best treks in December](https://mridhul1007.github.io/himalayan-treks-3d/treks/month/december/)
+- [Treks in Annapurna region](https://mridhul1007.github.io/himalayan-treks-3d/treks/region/annapurna-region/)
+- [Treks in Everest region](https://mridhul1007.github.io/himalayan-treks-3d/treks/region/everest-region/)
+- [Treks in Mustang and Dolpo](https://mridhul1007.github.io/himalayan-treks-3d/treks/region/mustang-and-dolpo/)
+- [Treks in Uttarakhand](https://mridhul1007.github.io/himalayan-treks-3d/treks/region/uttarakhand/)
+- [Treks in Himachal Pradesh](https://mridhul1007.github.io/himalayan-treks-3d/treks/region/himachal-pradesh/)
+- [Treks in Kashmir and Ladakh](https://mridhul1007.github.io/himalayan-treks-3d/treks/region/kashmir-and-ladakh/)
+- [Treks in Langtang and Manaslu](https://mridhul1007.github.io/himalayan-treks-3d/treks/region/langtang-and-manaslu/)
+- [Treks in Sikkim and the Northeast](https://mridhul1007.github.io/himalayan-treks-3d/treks/region/sikkim-and-the-northeast/)
+- [Treks in Western Ghats](https://mridhul1007.github.io/himalayan-treks-3d/treks/region/western-ghats/)
+- [Treks in Kerala and Tamil Nadu](https://mridhul1007.github.io/himalayan-treks-3d/treks/region/kerala-and-tamil-nadu/)
+- [Treks in Sahyadri (Maharashtra)](https://mridhul1007.github.io/himalayan-treks-3d/treks/region/sahyadri-maharashtra/)
+- [Treks in Europe](https://mridhul1007.github.io/himalayan-treks-3d/treks/region/europe/)
+- [Treks in South America](https://mridhul1007.github.io/himalayan-treks-3d/treks/region/south-america/)
+- [Treks in North America](https://mridhul1007.github.io/himalayan-treks-3d/treks/region/north-america/)
+- [Easy treks for beginners](https://mridhul1007.github.io/himalayan-treks-3d/treks/level/easy/)
+- [Moderate treks](https://mridhul1007.github.io/himalayan-treks-3d/treks/level/moderate/)
+- [Hard and high-altitude treks](https://mridhul1007.github.io/himalayan-treks-3d/treks/level/hard/)
+- [Snow treks for winter](https://mridhul1007.github.io/himalayan-treks-3d/treks/snow/)
+- [Monsoon treks in India and Nepal](https://mridhul1007.github.io/himalayan-treks-3d/treks/monsoon/)
+
+## Optional
+
+- Terrain: AWS Terrain Tiles open dataset (SRTM, ASTER and others), shown with 1.3x vertical exaggeration
+- Map data: © OpenStreetMap contributors
