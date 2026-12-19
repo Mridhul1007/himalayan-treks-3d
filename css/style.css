@@ -535,6 +535,13 @@ body.notes-hidden #journey .card {
 .brand-block .brandline { margin: 0; }
 .footer-values { margin: 14px 0 30px; }
 .credits-inner a { color: var(--ink-2); }
+/* every trail as plain links: what a crawler reads, and a quick index for people */
+.all-trails { margin: 0 0 30px; font-size: 13px; line-height: 1.6; }
+.all-trails h2 { font: 500 20px var(--serif); color: var(--ink); margin: 0 0 10px; }
+.all-trails p { margin: 0 0 6px; }
+.all-trails strong { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.all-trails a { text-decoration: none; }
+.all-trails a:hover { text-decoration: underline; }
 
 @media (max-width: 820px) {
   #topbar .mark { width: 28px; height: 22px; }

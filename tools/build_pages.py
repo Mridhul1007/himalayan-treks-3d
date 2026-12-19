@@ -5,7 +5,8 @@ Writes, for search engines and link previews:
   treks/index.html          every trail, grouped by region
   treks/<id>/index.html     one plain page per trail: intro, stats, getting there, permits, gear, stops, and a link into the 3D view
   assets/og/<id>.jpg        a 1200x630 link-preview card per trail (top-down terrain, the route, the name)
-  sitemap.xml, robots.txt
+  sitemap.xml, robots.txt, llms.txt
+  index.html                the plain list of every trail in the 3D page's footer, between its trails markers
 
 The 3D page stays the main experience; these pages are how people find it from Google, WhatsApp or Reddit.
 
@@ -509,6 +510,52 @@ def card_image(t, out):
     img.save(out, quality=84, optimize=False, progressive=True)
 
 
+# crawlers named in robots.txt: search engines and the AI search and answer bots, all welcome
+BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+        "Google-Extended", "Googlebot", "Bingbot", "Applebot", "Applebot-Extended"]
+
+
+def robots_txt():
+    named = "".join(f"User-agent: {b}\n" for b in BOTS)
+    return f"User-agent: *\nAllow: /\n\n{named}Allow: /\n\nSitemap: {SITE}sitemap.xml\n"
+
+
+def home_trails(treks, by_area):
+    """every trail as plain links on the 3D page, so a crawler that runs no JavaScript still sees what the site holds"""
+    rows = "".join(f'\n        <p><strong>{e(area)}</strong> ' + " · ".join(f'<a href="treks/{t["id"]}/">{e(t["name"])}</a>' for t in ts) + "</p>"
+                   for g in GROUPS for area, ts in by_area.items() if group_of(ts[0]) == g)
+    return (f'\n      <nav class="all-trails" aria-labelledby="all-trails-h">\n        <h2 id="all-trails-h">{len(treks)} Himalayan and world treks, mapped in 3D</h2>'
+            f'{rows}\n      </nav>\n      ')
+
+
+def llms_txt(treks, by_area, cols):
+    out = [f"# {BRAND}: Himalayan treks in 3D", "",
+           f"> {BRAND} is a community joining Stoic philosophy with Himalayan mountain life. Its website shows {len(treks)} treks "
+           "of India, Nepal and around the world as interactive 3D maps built from real elevation data: pick a trail and the camera "
+           "flies its route camp to camp, with each stop's altitude, trek day and distance, the best season, permits and a packing list.", "",
+           "The 3D page needs JavaScript and WebGL. Every trail also has a plain HTML page with the same facts, listed below; those are the "
+           "pages to read and cite. Routes and camps are approximate and not for navigation.", "",
+           "## Main pages", "",
+           f"- [3D trek map]({SITE}): the community's idea, its six values, every trail on a sphere, and the 3D trail picker",
+           f"- [All {len(treks)} trails]({SITE}treks/): every trail grouped by region, with duration, highest point and difficulty",
+           f"- [Open a trail in 3D]({SITE}?trek=everest): add ?trek=<id> to the home page to open a trail's 3D journey directly", "",
+           "## Trails", ""]
+    for g in GROUPS:
+        for area, ts in by_area.items():
+            if group_of(ts[0]) != g:
+                continue
+            for t in ts:
+                st = t["stats"]
+                out.append(f'- [{t["name"]}]({SITE}treks/{t["id"]}/): {t["subtitle"]}. {area}, {t["country"]}; '
+                           f'{st["duration"]}, up to {st["maxAlt"]}, {st["difficulty"].lower()}; season {st["season"]}')
+    out += ["", "## Lists by month, region and level", ""]
+    out += [f"- [{h1}]({SITE}treks/{path}/)" for path, h1, *_ in cols]
+    out += ["", "## Optional", "",
+            "- Terrain: AWS Terrain Tiles open dataset (SRTM, ASTER and others), shown with 1.3x vertical exaggeration",
+            "- Map data: © OpenStreetMap contributors", ""]
+    return "\n".join(out)
+
+
 def main():
     images = "--no-images" not in sys.argv
     only = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -535,8 +582,14 @@ def main():
     urls = [SITE, f"{SITE}treks/"] + [f"{SITE}treks/{p}/" for p, *_ in cols] + [f"{SITE}treks/{t['id']}/" for t in treks]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
-    print(f"{len(treks)} trail pages, {len(cols)} list pages, trail index, sitemap ({len(urls)} urls), robots.txt" + (", preview cards" if images else ""))
+    (ROOT / "robots.txt").write_text(robots_txt())
+    (ROOT / "llms.txt").write_text(llms_txt(treks, by_area, cols))
+    home = ROOT / "index.html"
+    h = home.read_text()
+    a, b = "<!-- trails:start -->", "<!-- trails:end -->"
+    if a in h and b in h:
+        home.write_text(h[:h.index(a) + len(a)] + home_trails(treks, by_area) + h[h.index(b):])
+    print(f"{len(treks)} trail pages, {len(cols)} list pages, trail index, sitemap ({len(urls)} urls), robots.txt, llms.txt, home trail list" + (", preview cards" if images else ""))
 
 
 if __name__ == "__main__":

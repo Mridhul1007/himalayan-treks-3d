@@ -2,6 +2,8 @@
 
 *Unshaken, together.* The website of Social Himalayan Stoics, a community that brings Stoic philosophy and the steadiness of Himalayan life together.
 
+**Live site: [mridhul1007.github.io/himalayan-treks-3d](https://mridhul1007.github.io/himalayan-treks-3d/)**, 66 Himalayan and world treks on an interactive 3D map. Every trail in plain text: [all trails](https://mridhul1007.github.io/himalayan-treks-3d/treks/).
+
 The page scrolls through:
 1. **The brand**, over a 3D model of the Everest region.
 2. **The core idea**: who we are.
@@ -25,7 +27,14 @@ FONT_SERIF=path/to/Fraunces.woff FONT_SANS=path/to/Inter.otf python3 tools/build
 # --no-images skips the preview cards; SITE_URL=https://your.domain/ for a custom domain
 ```
 
-It also writes `sitemap.xml` and `robots.txt`.
+It also writes `sitemap.xml`, `robots.txt`, `llms.txt` and the plain list of every trail in the 3D page's footer (between the `trails:start` and `trails:end` markers in `index.html`).
+
+## Search engines and AI tools
+
+- `index.html` has a keyword title and description, Open Graph and Twitter card tags, and JSON-LD for the organisation, the website and the 3D map as a `WebApplication`. Its footer lists every trail as a plain link, so a crawler that runs no JavaScript sees more than an empty canvas.
+- `robots.txt` allows every crawler, and names the AI search and answer bots (OAI-SearchBot, GPTBot, PerplexityBot, ClaudeBot, Google-Extended and others) so it's clear they're welcome.
+- `llms.txt` is a short Markdown summary of the site and every trail page, for AI tools.
+- `sitemap.xml` lists the home page, the trail index, every list page and every trail page.
 
 ## Treks
 
