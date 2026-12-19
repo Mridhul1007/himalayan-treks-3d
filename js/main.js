@@ -405,7 +405,7 @@ class Trek {
       // avoid duplicate labels for the same place across segments
       if (this.labels.some((l) => l.name === p.name)) return;
       const el = document.createElement("div");
-      el.className = "label"; el.innerHTML = `${p.name}<small>${fmt(p.alt)} m</small>`;
+      el.className = "label"; el.innerHTML = `${p.name}<small>${p.day ? `Day ${p.day} · ` : ""}${fmt(p.alt)} m</small>`;
       el.style.opacity = 0; host.appendChild(el);
       this.labels.push({ el, name: p.name, pos: S.pts[S.R.waypoints[wi].i].clone().add(new THREE.Vector3(0, 0.08, 0)), si, wi, kind: "wp" });
     }));
@@ -653,9 +653,22 @@ function landmarks(t) {
   const out = [];
   t.segments.forEach((s, si) => s.points.forEach((p, wi) => {
     if (!p.landmark || out.some((o) => o.name === p.name)) return;
-    out.push({ name: p.name, alt: p.alt, lon: p.lon, lat: p.lat, si, wi, summit: s.type === "summit" });
+    out.push({ name: p.name, alt: p.alt, lon: p.lon, lat: p.lat, day: p.day, si, wi, summit: s.type === "summit" });
   }));
   return out;
+}
+
+// kilometres walked from the start to waypoint wi of segment si, along the traced line
+function kmAt(T, si, wi) {
+  const S = T && T.segs[si], w = S && S.R.waypoints[wi];
+  return w ? S.offset + S.cum[w.i] : null;
+}
+const fmtKm = (km) => (km < 9.95 ? km.toFixed(1).replace(/\.0$/, "") : km.toFixed(0));
+// "Day 3 · 24 km": which day of a usual itinerary you reach a stop, and how far along the trail it is
+function dayKm(t, p, km, long) {
+  const day = p.day ? `Day ${p.day}${long && t.dayOf ? ` of ${t.dayOf}` : ""}` : "";
+  const dist = km == null ? "" : km < 0.05 ? (long ? "start of the trail" : "") : `${fmtKm(km)} km${long ? ` from ${landmarks(t)[0].name}` : ""}`;
+  return [day, dist].filter(Boolean).join(" · ");
 }
 
 // a static, north-up map of the whole route: every stage, numbered stops and a scale bar
@@ -738,6 +751,7 @@ function buildJourney(t) {
     </dl>
     ${lt ? `<div class="lesson"><span>What this trail teaches${VALUE[lt] ? ` · <b>${VALUE[lt]}</b>` : ""}</span><strong>${esc(lt)}</strong><p>${esc(lx)}</p></div>` : ""}`)}</section>`;
   html += planCard(t);
+  const T = treks[t.id];
   t.segments.forEach((s, si) => {
     const summit = s.type === "summit";
     if (si > 0 || s.note) {
@@ -755,10 +769,10 @@ function buildJourney(t) {
         <p class="kicker">${summit ? "Summit route · " : ""}Stop ${n}</p>
         <h3>${esc(p.name)}</h3>
         <p class="alt">${fmt(p.alt)} m <span>above sea level</span></p>
+        ${p.day || T ? `<p class="when">${esc(dayKm(t, p, kmAt(T, si, wi), true))}</p>` : ""}
         <p>${esc(p.text)}</p>`, summit ? "summit-card" : "")}</section>`;
     });
   });
-  const T = treks[t.id];
   const stops = landmarks(t);
   const walk = stops.filter((p) => !p.summit).length ? stops.filter((p) => !p.summit) : stops;   // summit pushes are extra
   const hi = walk.reduce((a, b) => (b.alt > a.alt ? b : a), walk[0]);
@@ -767,7 +781,7 @@ function buildJourney(t) {
     <h3>You walked ${esc(t.name)}</h3>
     <p class="route-sum">${esc(walk[0].name)} to ${esc(walk.at(-1).name)} · ${stops.length} stops${T ? ` · ${T.totalKm.toFixed(0)} km traced` : ""} · highest ${esc(hi.name)}, ${fmt(hi.alt)} m</p>
     ${T ? routeMap(t, T, stops) : ""}
-    <ol class="route-stops">${stops.map((p) => `<li class="${p.summit ? "summit" : ""}"><span>${esc(p.name)}</span><small>${fmt(p.alt)} m</small></li>`).join("")}</ol>
+    <ol class="route-stops">${stops.map((p) => `<li class="${p.summit ? "summit" : ""}"><span>${esc(p.name)}<em>${esc(dayKm(t, p, kmAt(T, p.si, p.wi)))}</em></span><small>${fmt(p.alt)} m</small></li>`).join("")}</ol>
     <div class="route-actions"><button type="button" class="btn ghost" data-replay>Replay the trek</button><button type="button" class="btn ghost" data-share>Share this trail</button><a class="btn" href="#trails">Choose another trail</a></div>`, "route-card")}</section>`;
   $("#journey").innerHTML = html;
   // on a phone each note gets a small button to put the notes away and look at the route alone

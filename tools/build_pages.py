@@ -18,6 +18,7 @@ site's own fonts (Fraunces, Inter); otherwise DejaVu is used.
 """
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -92,15 +93,45 @@ def group_of(t):
     return t["country"] if t["country"] in ("India", "Nepal") else "Around the world"
 
 
+def route_km(t):
+    """km along the traced route at each waypoint, by (segment, waypoint), measured as the 3D page does"""
+    f = ROOT / f"data/trek/{t['id']}.json"
+    if not f.exists():
+        return {}
+    out, off = {}, 0.0
+    for si, R in enumerate(json.loads(f.read_text())["routes"]):
+        line, cum = R["line"], [0.0]
+        for a, b in zip(line, line[1:]):
+            dx = (b[0] - a[0]) * 111.32 * math.cos(math.radians(a[1]))
+            dy = (b[1] - a[1]) * 110.57
+            cum.append(cum[-1] + math.sqrt(dx * dx + dy * dy + ((b[2] - a[2]) / 1000) ** 2))
+        for wi, w in enumerate(R["waypoints"]):
+            out[(si, wi)] = off + cum[w["i"]]
+        off += cum[-1]
+    return out
+
+
 def stops(t):
     """landmarks in walking order, each place once"""
     seen, out = set(), []
-    for s in t["segments"]:
-        for p in s["points"]:
+    km = route_km(t)
+    for si, s in enumerate(t["segments"]):
+        for wi, p in enumerate(s["points"]):
             if p.get("landmark") and p["name"] not in seen:
                 seen.add(p["name"])
-                out.append({**p, "summit": s["type"] == "summit"})
+                out.append({**p, "summit": s["type"] == "summit", "km": km.get((si, wi))})
     return out
+
+
+def day_km(t, p):
+    """'Day 3 · 24 km': the day of a usual itinerary a stop is reached, and how far along the trail it is"""
+    parts = []
+    if p.get("day"):
+        parts.append(f"Day {p['day']}" + (f" of {t['dayOf']}" if t.get("dayOf") else ""))
+    if p.get("km") is not None and p["km"] >= 0.05:
+        k = p["km"]
+        parts.append(f"{k:.1f}".removesuffix(".0") + " km" if k < 9.95 else f"{k:.0f} km")
+    return " · ".join(parts)
 
 
 def first_num(s):
@@ -195,7 +226,7 @@ def trek_page(t, L, by_area, has_img, P=None, cols=()):
     }
     extra = f'  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n  <script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>\n'
     stop_html = "".join(
-        f'<li class="{"summit" if p["summit"] else ""}"><h3>{e(p["name"])} <small>{int(p["alt"]):,} m</small></h3><p>{e(p.get("text", ""))}</p></li>'
+        f'<li class="{"summit" if p["summit"] else ""}"><h3>{e(p["name"])} <small>{int(p["alt"]):,} m</small></h3>{f'<p class="when">{e(day_km(t, p))}</p>' if day_km(t, p) else ""}<p>{e(p.get("text", ""))}</p></li>'
         for p in ss)
     seg_notes = "".join(f'<p class="note"><strong>{e(s["name"])}.</strong> {e(s["note"])}</p>' for s in t["segments"] if s.get("note"))
     near = [x for x in by_area[t["area"]] if x["id"] != t["id"]][:6]
