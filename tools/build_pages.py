@@ -5,7 +5,8 @@ Writes, for search engines and link previews:
   treks/index.html          every trail, grouped by region
   treks/<id>/index.html     one plain page per trail: intro, stats, getting there, permits, gear, stops, and a link into the 3D view
   assets/og/<id>.jpg        a 1200x630 link-preview card per trail (top-down terrain, the route, the name)
-  sitemap.xml, robots.txt
+  sitemap.xml, robots.txt, llms.txt
+  index.html                the plain list of every trail in the 3D page's footer, between its trails markers
 
 The 3D page stays the main experience; these pages are how people find it from Google, WhatsApp or Reddit.
 
@@ -18,6 +19,7 @@ site's own fonts (Fraunces, Inter); otherwise DejaVu is used.
 """
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -92,15 +94,45 @@ def group_of(t):
     return t["country"] if t["country"] in ("India", "Nepal") else "Around the world"
 
 
+def route_km(t):
+    """km along the traced route at each waypoint, by (segment, waypoint), measured as the 3D page does"""
+    f = ROOT / f"data/trek/{t['id']}.json"
+    if not f.exists():
+        return {}
+    out, off = {}, 0.0
+    for si, R in enumerate(json.loads(f.read_text())["routes"]):
+        line, cum = R["line"], [0.0]
+        for a, b in zip(line, line[1:]):
+            dx = (b[0] - a[0]) * 111.32 * math.cos(math.radians(a[1]))
+            dy = (b[1] - a[1]) * 110.57
+            cum.append(cum[-1] + math.sqrt(dx * dx + dy * dy + ((b[2] - a[2]) / 1000) ** 2))
+        for wi, w in enumerate(R["waypoints"]):
+            out[(si, wi)] = off + cum[w["i"]]
+        off += cum[-1]
+    return out
+
+
 def stops(t):
     """landmarks in walking order, each place once"""
     seen, out = set(), []
-    for s in t["segments"]:
-        for p in s["points"]:
+    km = route_km(t)
+    for si, s in enumerate(t["segments"]):
+        for wi, p in enumerate(s["points"]):
             if p.get("landmark") and p["name"] not in seen:
                 seen.add(p["name"])
-                out.append({**p, "summit": s["type"] == "summit"})
+                out.append({**p, "summit": s["type"] == "summit", "km": km.get((si, wi))})
     return out
+
+
+def day_km(t, p):
+    """'Day 3 · 24 km': the day of a usual itinerary a stop is reached, and how far along the trail it is"""
+    parts = []
+    if p.get("day"):
+        parts.append(f"Day {p['day']}" + (f" of {t['dayOf']}" if t.get("dayOf") else ""))
+    if p.get("km") is not None and p["km"] >= 0.05:
+        k = p["km"]
+        parts.append(f"{k:.1f}".removesuffix(".0") + " km" if k < 9.95 else f"{k:.0f} km")
+    return " · ".join(parts)
 
 
 def first_num(s):
@@ -108,9 +140,15 @@ def first_num(s):
     return m.group(0) if m else ""
 
 
+def trek_name(t, word="trek"):
+    """The trail's name with "trek" added, unless the name already says what it is (Inca Trail, Salkantay Trek)."""
+    n = t["name"]
+    return n if n.lower().split()[-1] in ("trek", "trail", "way", "route") else f"{n} {word}"
+
+
 def describe(t):
     st = t["stats"]
-    d = f"{t['name']} trek in {t['region']}: {t['subtitle'].rstrip('.')}. {st['duration']}, highest point {st['maxAlt'].split(' (')[0].split(' /')[0]}, best season {st['season']}."
+    d = f"{trek_name(t)} in {t['region']}: {t['subtitle'].rstrip('.')}. {st['duration']}, highest point {st['maxAlt'].split(' (')[0].split(' /')[0]}, best season {st['season']}."
     return d if len(d) <= 165 else d[:162].rsplit(" ", 1)[0] + "…"
 
 
@@ -162,7 +200,7 @@ def trek_page(t, L, by_area, has_img, P=None, cols=()):
     st = t["stats"]
     url = f"{SITE}treks/{t['id']}/"
     img = f"{SITE}assets/og/{t['id']}.jpg" if has_img else f"{SITE}assets/og.jpg"
-    title = f"{t['name']} Trek: route, altitude and best season · {BRAND}"
+    title = f"{trek_name(t, 'Trek')}: route, altitude and best season · {BRAND}"
     desc = describe(t)
     walk = f"../../?trek={t['id']}"
     ss = stops(t)
@@ -170,7 +208,7 @@ def trek_page(t, L, by_area, has_img, P=None, cols=()):
     ld = {
         "@context": "https://schema.org",
         "@type": "TouristTrip",
-        "name": f"{t['name']} trek",
+        "name": trek_name(t),
         "description": t["intro"],
         "url": url,
         "image": img,
@@ -195,7 +233,7 @@ def trek_page(t, L, by_area, has_img, P=None, cols=()):
     }
     extra = f'  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n  <script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>\n'
     stop_html = "".join(
-        f'<li class="{"summit" if p["summit"] else ""}"><h3>{e(p["name"])} <small>{int(p["alt"]):,} m</small></h3><p>{e(p.get("text", ""))}</p></li>'
+        f'<li class="{"summit" if p["summit"] else ""}"><h3>{e(p["name"])} <small>{int(p["alt"]):,} m</small></h3>{f'<p class="when">{e(day_km(t, p))}</p>' if day_km(t, p) else ""}<p>{e(p.get("text", ""))}</p></li>'
         for p in ss)
     seg_notes = "".join(f'<p class="note"><strong>{e(s["name"])}.</strong> {e(s["note"])}</p>' for s in t["segments"] if s.get("note"))
     near = [x for x in by_area[t["area"]] if x["id"] != t["id"]][:6]
@@ -478,6 +516,52 @@ def card_image(t, out):
     img.save(out, quality=84, optimize=False, progressive=True)
 
 
+# crawlers named in robots.txt: search engines and the AI search and answer bots, all welcome
+BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+        "Google-Extended", "Googlebot", "Bingbot", "Applebot", "Applebot-Extended"]
+
+
+def robots_txt():
+    named = "".join(f"User-agent: {b}\n" for b in BOTS)
+    return f"User-agent: *\nAllow: /\n\n{named}Allow: /\n\nSitemap: {SITE}sitemap.xml\n"
+
+
+def home_trails(treks, by_area):
+    """every trail as plain links on the 3D page, so a crawler that runs no JavaScript still sees what the site holds"""
+    rows = "".join(f'\n        <p><strong>{e(area)}</strong> ' + " · ".join(f'<a href="treks/{t["id"]}/">{e(t["name"])}</a>' for t in ts) + "</p>"
+                   for g in GROUPS for area, ts in by_area.items() if group_of(ts[0]) == g)
+    return (f'\n      <nav class="all-trails" aria-labelledby="all-trails-h">\n        <h2 id="all-trails-h">{len(treks)} Himalayan and world treks, mapped in 3D</h2>'
+            f'{rows}\n      </nav>\n      ')
+
+
+def llms_txt(treks, by_area, cols):
+    out = [f"# {BRAND}: Himalayan treks in 3D", "",
+           f"> {BRAND} is a community joining Stoic philosophy with Himalayan mountain life. Its website shows {len(treks)} treks "
+           "of India, Nepal and around the world as interactive 3D maps built from real elevation data: pick a trail and the camera "
+           "flies its route camp to camp, with each stop's altitude, trek day and distance, the best season, permits and a packing list.", "",
+           "The 3D page needs JavaScript and WebGL. Every trail also has a plain HTML page with the same facts, listed below; those are the "
+           "pages to read and cite. Routes and camps are approximate and not for navigation.", "",
+           "## Main pages", "",
+           f"- [3D trek map]({SITE}): the community's idea, its six values, every trail on a sphere, and the 3D trail picker",
+           f"- [All {len(treks)} trails]({SITE}treks/): every trail grouped by region, with duration, highest point and difficulty",
+           f"- [Open a trail in 3D]({SITE}?trek=everest): add ?trek=<id> to the home page to open a trail's 3D journey directly", "",
+           "## Trails", ""]
+    for g in GROUPS:
+        for area, ts in by_area.items():
+            if group_of(ts[0]) != g:
+                continue
+            for t in ts:
+                st = t["stats"]
+                out.append(f'- [{t["name"]}]({SITE}treks/{t["id"]}/): {t["subtitle"]}. {area}, {t["country"]}; '
+                           f'{st["duration"]}, up to {st["maxAlt"]}, {st["difficulty"].lower()}; season {st["season"]}')
+    out += ["", "## Lists by month, region and level", ""]
+    out += [f"- [{h1}]({SITE}treks/{path}/)" for path, h1, *_ in cols]
+    out += ["", "## Optional", "",
+            "- Terrain: AWS Terrain Tiles open dataset (SRTM, ASTER and others), shown with 1.3x vertical exaggeration",
+            "- Map data: © OpenStreetMap contributors", ""]
+    return "\n".join(out)
+
+
 def main():
     images = "--no-images" not in sys.argv
     only = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -504,8 +588,14 @@ def main():
     urls = [SITE, f"{SITE}treks/"] + [f"{SITE}treks/{p}/" for p, *_ in cols] + [f"{SITE}treks/{t['id']}/" for t in treks]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
-    print(f"{len(treks)} trail pages, {len(cols)} list pages, trail index, sitemap ({len(urls)} urls), robots.txt" + (", preview cards" if images else ""))
+    (ROOT / "robots.txt").write_text(robots_txt())
+    (ROOT / "llms.txt").write_text(llms_txt(treks, by_area, cols))
+    home = ROOT / "index.html"
+    h = home.read_text()
+    a, b = "<!-- trails:start -->", "<!-- trails:end -->"
+    if a in h and b in h:
+        home.write_text(h[:h.index(a) + len(a)] + home_trails(treks, by_area) + h[h.index(b):])
+    print(f"{len(treks)} trail pages, {len(cols)} list pages, trail index, sitemap ({len(urls)} urls), robots.txt, llms.txt, home trail list" + (", preview cards" if images else ""))
 
 
 if __name__ == "__main__":

@@ -405,7 +405,7 @@ class Trek {
       // avoid duplicate labels for the same place across segments
       if (this.labels.some((l) => l.name === p.name)) return;
       const el = document.createElement("div");
-      el.className = "label"; el.innerHTML = `${p.name}<small>${fmt(p.alt)} m</small>`;
+      el.className = "label"; el.innerHTML = `${p.name}<small>${p.day ? `Day ${p.day} · ` : ""}${fmt(p.alt)} m</small>`;
       el.style.opacity = 0; host.appendChild(el);
       this.labels.push({ el, name: p.name, pos: S.pts[S.R.waypoints[wi].i].clone().add(new THREE.Vector3(0, 0.08, 0)), si, wi, kind: "wp" });
     }));
@@ -653,9 +653,22 @@ function landmarks(t) {
   const out = [];
   t.segments.forEach((s, si) => s.points.forEach((p, wi) => {
     if (!p.landmark || out.some((o) => o.name === p.name)) return;
-    out.push({ name: p.name, alt: p.alt, lon: p.lon, lat: p.lat, si, wi, summit: s.type === "summit" });
+    out.push({ name: p.name, alt: p.alt, lon: p.lon, lat: p.lat, day: p.day, si, wi, summit: s.type === "summit" });
   }));
   return out;
+}
+
+// kilometres walked from the start to waypoint wi of segment si, along the traced line
+function kmAt(T, si, wi) {
+  const S = T && T.segs[si], w = S && S.R.waypoints[wi];
+  return w ? S.offset + S.cum[w.i] : null;
+}
+const fmtKm = (km) => (km < 9.95 ? km.toFixed(1).replace(/\.0$/, "") : km.toFixed(0));
+// "Day 3 · 24 km": which day of a usual itinerary you reach a stop, and how far along the trail it is
+function dayKm(t, p, km, long) {
+  const day = p.day ? `Day ${p.day}${long && t.dayOf ? ` of ${t.dayOf}` : ""}` : "";
+  const dist = km == null ? "" : km < 0.05 ? (long ? "start of the trail" : "") : `${fmtKm(km)} km${long ? ` from ${landmarks(t)[0].name}` : ""}`;
+  return [day, dist].filter(Boolean).join(" · ");
 }
 
 // a static, north-up map of the whole route: every stage, numbered stops and a scale bar
@@ -738,6 +751,7 @@ function buildJourney(t) {
     </dl>
     ${lt ? `<div class="lesson"><span>What this trail teaches${VALUE[lt] ? ` · <b>${VALUE[lt]}</b>` : ""}</span><strong>${esc(lt)}</strong><p>${esc(lx)}</p></div>` : ""}`)}</section>`;
   html += planCard(t);
+  const T = treks[t.id];
   t.segments.forEach((s, si) => {
     const summit = s.type === "summit";
     if (si > 0 || s.note) {
@@ -755,10 +769,10 @@ function buildJourney(t) {
         <p class="kicker">${summit ? "Summit route · " : ""}Stop ${n}</p>
         <h3>${esc(p.name)}</h3>
         <p class="alt">${fmt(p.alt)} m <span>above sea level</span></p>
+        ${p.day || T ? `<p class="when">${esc(dayKm(t, p, kmAt(T, si, wi), true))}</p>` : ""}
         <p>${esc(p.text)}</p>`, summit ? "summit-card" : "")}</section>`;
     });
   });
-  const T = treks[t.id];
   const stops = landmarks(t);
   const walk = stops.filter((p) => !p.summit).length ? stops.filter((p) => !p.summit) : stops;   // summit pushes are extra
   const hi = walk.reduce((a, b) => (b.alt > a.alt ? b : a), walk[0]);
@@ -767,7 +781,7 @@ function buildJourney(t) {
     <h3>You walked ${esc(t.name)}</h3>
     <p class="route-sum">${esc(walk[0].name)} to ${esc(walk.at(-1).name)} · ${stops.length} stops${T ? ` · ${T.totalKm.toFixed(0)} km traced` : ""} · highest ${esc(hi.name)}, ${fmt(hi.alt)} m</p>
     ${T ? routeMap(t, T, stops) : ""}
-    <ol class="route-stops">${stops.map((p) => `<li class="${p.summit ? "summit" : ""}"><span>${esc(p.name)}</span><small>${fmt(p.alt)} m</small></li>`).join("")}</ol>
+    <ol class="route-stops">${stops.map((p) => `<li class="${p.summit ? "summit" : ""}"><span>${esc(p.name)}<em>${esc(dayKm(t, p, kmAt(T, p.si, p.wi)))}</em></span><small>${fmt(p.alt)} m</small></li>`).join("")}</ol>
     <div class="route-actions"><button type="button" class="btn ghost" data-replay>Replay the trek</button><button type="button" class="btn ghost" data-share>Share this trail</button><a class="btn" href="#trails">Choose another trail</a></div>`, "route-card")}</section>`;
   $("#journey").innerHTML = html;
   // on a phone each note gets a small button to put the notes away and look at the route alone
@@ -832,7 +846,10 @@ function dropdown(root, onPreview, onPick) {
 function drawProfile(trek) {
   const svg = $("#hud-profile");
   const P = trek.profile, max = Math.max(...P.map((p) => p.a)), min = Math.min(...P.map((p) => p.a));
-  const lo = Math.floor(min / 1000) * 1000, hi = Math.ceil(max / 1000) * 1000;
+  // fit the scale to the trail's own climb (to the nearest 100 m, at least 400 m tall), so a gentle valley walk
+  // still shows its ups and downs instead of a flat line pressed against the top
+  let lo = Math.floor(min / 100) * 100, hi = Math.ceil(max / 100) * 100;
+  if (hi - lo < 400) { const pad = (400 - (hi - lo)) / 2; lo = Math.max(0, Math.floor((lo - pad) / 100) * 100); hi = lo + Math.max(400, Math.ceil((max - lo) / 100) * 100); }
   const X = (d) => d / trek.totalKm * 300, Y = (a) => 66 - (a - lo) / (hi - lo) * 60;
   trek.px = X; trek.py = Y;
   let body = `<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${trek.info.accent}" stop-opacity=".35"/><stop offset="1" stop-color="${trek.info.accent}" stop-opacity="0"/></linearGradient></defs>`;
@@ -842,9 +859,12 @@ function drawProfile(trek) {
     body += `<path class="area" d="${d}L${X(pts.at(-1).d).toFixed(1)},66L${X(pts[0].d).toFixed(1)},66Z"/>`;
     body += `<path class="ln" stroke="${S.color}" d="${d}"/>`;
   });
-  body += `<text class="axis" x="0" y="${Y(hi) - 2}">${fmt(hi)} m</text><text class="axis" x="300" text-anchor="end" y="${Y(hi) - 2}">${trek.totalKm.toFixed(0)} km traced</text>`;
-  body += `<circle class="dot" r="4" fill="${trek.info.accent}" cx="0" cy="66"/>`;
+  // the dot is a zero-length line with round caps and an unscaled stroke, so it stays round however far
+  // the profile is stretched to fit the panel (a circle would turn into a flat ellipse on a phone)
+  body += `<path class="dot-ring" d="M0,66h0"/><path class="dot" stroke="${trek.info.accent}" d="M0,66h0"/>`;
   svg.innerHTML = body;
+  // the scale sits above the profile as text, so the line never runs through it and it is never stretched
+  $("#hud-axis").innerHTML = `<span>${fmt(lo)} to ${fmt(hi)} m</span><span>${trek.totalKm.toFixed(0)} km traced</span>`;
 }
 
 /* ------------------------------------------------------------------ state */
@@ -1524,7 +1544,10 @@ function frame() {
     const alt = S.R.line[i][2];
     $("#hud-alt").textContent = `${fmt(alt)} m`;
     const dot = $("#hud-profile .dot");
-    if (dot) { dot.setAttribute("cx", current.px(S.offset + S.cum[i]).toFixed(1)); dot.setAttribute("cy", current.py(alt).toFixed(1)); dot.setAttribute("fill", S.color); }
+    if (dot) {
+      const d = `M${current.px(S.offset + S.cum[i]).toFixed(1)},${current.py(alt).toFixed(1)}h0`;
+      dot.setAttribute("d", d); dot.setAttribute("stroke", S.color); $("#hud-profile .dot-ring").setAttribute("d", d);
+    }
     const hs = hudStep;
     let place = current.info.region;
     if (hs && hs.kind === "wp") place = current.info.segments[+hs.el.dataset.seg].points[+hs.el.dataset.wp].name;

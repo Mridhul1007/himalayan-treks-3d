@@ -46,6 +46,7 @@ h3 { font: 600 17px/1.3 var(--sans); margin: 28px 0 8px; }
 .stops li.summit::before { border-color: var(--summit); }
 .stops h3 { margin: 0 0 4px; } .stops h3 small { color: var(--muted); font-weight: 400; margin-left: 6px; }
 .stops p { margin: 0 0 24px; color: var(--ink-2); }
+.stops p.when { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .note { color: var(--muted); font-size: 15px; }
 .cta { text-align: center; margin: 40px 0; }
 .near, .trek-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }

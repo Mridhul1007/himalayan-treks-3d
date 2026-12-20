@@ -2,13 +2,15 @@
 
 *Unshaken, together.* The website of Social Himalayan Stoics, a community that brings Stoic philosophy and the steadiness of Himalayan life together.
 
+**Live site: [mridhul1007.github.io/himalayan-treks-3d](https://mridhul1007.github.io/himalayan-treks-3d/)**, 66 Himalayan and world treks on an interactive 3D map. Every trail in plain text: [all trails](https://mridhul1007.github.io/himalayan-treks-3d/treks/).
+
 The page scrolls through:
 1. **The brand**, over a 3D model of the Everest region.
 2. **The core idea**: who we are.
 3. **Six pillars**: what the mountain teaches.
 4. **The trails**: a minimal sphere with country outlines and a pin for every trail and the regions beside it. Pointing at a region turns the sphere to it; choosing one opens it in the picker.
 5. **Trail picker**: search (trail names, regions, countries and every stop on a route) or filter by where (India, Nepal, around the world) and difficulty, then choose a region and a trail. While a filter is on, the region list starts with All regions, listing every match. Moving through either dropdown swaps the background to a silhouette of that trail's start, seen at dusk.
-6. **The journey**: the chosen trek on 3D terrain from real elevation data. The camera flies camp to camp, the route draws itself in, and cards cascade in with each landmark and what the trail teaches. On a phone each note has a small Hide button (or swipe it sideways) to put the notes away and follow the route on the map alone, with a faint Show notes button to bring them back. Dragging sideways on the map turns the view around (and then up or down tilts it a little, toward the peaks or more overhead, never below the model), with every stop on the route still labelled, and Reset view straightens it. Landmark cards with pictures carry a *View photos* button: the site fades back behind a dark veil and the photos fade in one by one, with thumbnails, arrows, keyboard and swipe to move between them, and each photo's author and licence. At the trail's end the camera rises over the whole route, and a card shows a static map of it with every stop numbered, plus a button to replay the walk.
+6. **The journey**: the chosen trek on 3D terrain from real elevation data. The camera flies camp to camp, the route draws itself in, and cards cascade in with each landmark and what the trail teaches. Each stop says which day of a usual itinerary you reach it and how far along the traced route it is ("Day 2 · 15 km from Lukla"), from the `day` on each landmark in `data/treks.json`; the map labels, the end card's stop list and the trail pages show the same. For the two expedition summits the days count the summit push from base camp. On a phone each note has a small Hide button (or swipe it sideways) to put the notes away and follow the route on the map alone, with a faint Show notes button to bring them back. Dragging sideways on the map turns the view around (and then up or down tilts it a little, toward the peaks or more overhead, never below the model), with every stop on the route still labelled, and Reset view straightens it. Landmark cards with pictures carry a *View photos* button: the site fades back behind a dark veil and the photos fade in one by one, with thumbnails, arrows, keyboard and swipe to move between them, and each photo's author and licence. At the trail's end the camera rises over the whole route, and a card shows a static map of it with every stop numbered, plus a button to replay the walk.
 
 ## Before you go
 
@@ -29,7 +31,14 @@ FONT_SERIF=path/to/Fraunces.woff FONT_SANS=path/to/Inter.otf python3 tools/build
 # --no-images skips the preview cards; SITE_URL=https://your.domain/ for a custom domain
 ```
 
-It also writes `sitemap.xml` and `robots.txt`.
+It also writes `sitemap.xml`, `robots.txt`, `llms.txt` and the plain list of every trail in the 3D page's footer (between the `trails:start` and `trails:end` markers in `index.html`).
+
+## Search engines and AI tools
+
+- `index.html` has a keyword title and description, Open Graph and Twitter card tags, and JSON-LD for the organisation, the website and the 3D map as a `WebApplication`. Its footer lists every trail as a plain link, so a crawler that runs no JavaScript sees more than an empty canvas.
+- `robots.txt` allows every crawler, and names the AI search and answer bots (OAI-SearchBot, GPTBot, PerplexityBot, ClaudeBot, Google-Extended and others) so it's clear they're welcome.
+- `llms.txt` is a short Markdown summary of the site and every trail page, for AI tools.
+- `sitemap.xml` lists the home page, the trail index, every list page and every trail page.
 
 ## Treks
 
