@@ -140,9 +140,15 @@ def first_num(s):
     return m.group(0) if m else ""
 
 
+def trek_name(t, word="trek"):
+    """The trail's name with "trek" added, unless the name already says what it is (Inca Trail, Salkantay Trek)."""
+    n = t["name"]
+    return n if n.lower().split()[-1] in ("trek", "trail", "way", "route") else f"{n} {word}"
+
+
 def describe(t):
     st = t["stats"]
-    d = f"{t['name']} trek in {t['region']}: {t['subtitle'].rstrip('.')}. {st['duration']}, highest point {st['maxAlt'].split(' (')[0].split(' /')[0]}, best season {st['season']}."
+    d = f"{trek_name(t)} in {t['region']}: {t['subtitle'].rstrip('.')}. {st['duration']}, highest point {st['maxAlt'].split(' (')[0].split(' /')[0]}, best season {st['season']}."
     return d if len(d) <= 165 else d[:162].rsplit(" ", 1)[0] + "…"
 
 
@@ -194,7 +200,7 @@ def trek_page(t, L, by_area, has_img, P=None, cols=()):
     st = t["stats"]
     url = f"{SITE}treks/{t['id']}/"
     img = f"{SITE}assets/og/{t['id']}.jpg" if has_img else f"{SITE}assets/og.jpg"
-    title = f"{t['name']} Trek: route, altitude and best season · {BRAND}"
+    title = f"{trek_name(t, 'Trek')}: route, altitude and best season · {BRAND}"
     desc = describe(t)
     walk = f"../../?trek={t['id']}"
     ss = stops(t)
@@ -202,7 +208,7 @@ def trek_page(t, L, by_area, has_img, P=None, cols=()):
     ld = {
         "@context": "https://schema.org",
         "@type": "TouristTrip",
-        "name": f"{t['name']} trek",
+        "name": trek_name(t),
         "description": t["intro"],
         "url": url,
         "image": img,
