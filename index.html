@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="format-detection" content="telephone=no" />
   <title>Himalayan Treks in 3D: 66 trail routes on a 3D map · Social Himalayan Stoics</title>
-  <meta name="claude:search" content="The website of Social Himalayan Stoics, a community joining Stoic philosophy with Himalayan mountain life. Visitors read the core idea and six pillars, see every trail pinned on a sphere, then pick a trek by region to walk its route on 3D terrain while scrolling. Bright morning-sky look: clear blue sky, white cards, navy type and an orange accent, with the brand name and its six values (steadiness, patience, simplicity, togetherness, clarity, courage) always in view." />
+  <meta name="claude:search" content="The website of Social Himalayan Stoics, a community joining Stoic philosophy with Himalayan mountain life. Visitors read the core idea and six pillars, see the real mountains of each region, then pick a trek by region to walk its route on 3D terrain while scrolling. Bright morning-sky look: clear blue sky, white cards, navy type and an orange accent, with the brand name and its six values (steadiness, patience, simplicity, togetherness, clarity, courage) always in view." />
   <meta name="description" content="Walk 66 Himalayan treks on an interactive 3D map built from real elevation data: Everest Base Camp, Annapurna, Kedarkantha, Hampta Pass, Kashmir Great Lakes and more. Trail routes, altitudes, trek days, best seasons and permits, from Social Himalayan Stoics." />
   <link rel="canonical" href="https://mridhul1007.github.io/himalayan-treks-3d/" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -111,12 +111,13 @@
       </div>
     </section>
 
-    <!-- 4. Where the trails are: a sphere with a pin for every trail -->
-    <section class="step world" id="world" data-kind="globe">
+    <!-- 4. The regions, each with its own mountains behind the list -->
+    <section class="step world" id="world" data-kind="regions">
+      <button type="button" id="scene-name"></button>
       <div class="card world-card">
         <p class="kicker">The trails</p>
         <h2><span id="world-count">66</span> trails, one practice</h2>
-        <p>From the shola grasslands of the Western Ghats to the Khumbu, and a few further afield. Point at a region to find it on the sphere, or choose one to see its trails.</p>
+        <p>From the shola grasslands of the Western Ghats to the Khumbu, and a few further afield. Point at a region to see its mountains, or choose one to see its trails.</p>
         <div id="world-regions"></div>
       </div>
     </section>

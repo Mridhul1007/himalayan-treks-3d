@@ -542,7 +542,7 @@ def llms_txt(treks, by_area, cols):
            "The 3D page needs JavaScript and WebGL. Every trail also has a plain HTML page with the same facts, listed below; those are the "
            "pages to read and cite. Routes and camps are approximate and not for navigation.", "",
            "## Main pages", "",
-           f"- [3D trek map]({SITE}): the community's idea, its six values, every trail on a sphere, and the 3D trail picker",
+           f"- [3D trek map]({SITE}): the community's idea, its six values, the mountains of every region, and the 3D trail picker",
            f"- [All {len(treks)} trails]({SITE}treks/): every trail grouped by region, with duration, highest point and difficulty",
            f"- [Open a trail in 3D]({SITE}?trek=everest): add ?trek=<id> to the home page to open a trail's 3D journey directly", "",
            "## Trails", ""]

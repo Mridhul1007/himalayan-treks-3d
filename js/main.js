@@ -516,109 +516,6 @@ class Trek {
   }
 }
 
-/* ----------------------------------------------------------------- sphere */
-// A plain dusk-blue sphere with a faint graticule, showing only where our trails are.
-class Globe {
-  constructor(list, areas) {
-    this.info = { id: "globe", name: "All trails", region: "", accent: "#e8a35c", segments: [] };
-    this.biome = { sun: 210 }; this.W = this.H = 30; this.R = 5;
-    this.segs = []; this.labels = []; this.list = list; this.areas = areas;
-    this.group = new THREE.Group(); this.group.visible = false; scene.add(this.group);
-
-    // country outlines only (data/sphere.jpg, baked by tools/bake_sphere.py from Natural Earth)
-    this.material = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x070c18, roughness: 0.85, metalness: 0.0, transparent: true });
-    this.baseColor = new THREE.Color(0xffffff);
-    new THREE.TextureLoader().loadAsync("data/sphere.jpg").then((tex) => {
-      tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      this.material.map = tex; this.material.needsUpdate = true;
-    }).catch((e) => console.warn("sphere", e));
-    this.group.add(new THREE.Mesh(new THREE.SphereGeometry(this.R, 96, 64), this.material));
-    // soft rim, so the sphere reads against the night sky
-    const rim = new THREE.Mesh(new THREE.SphereGeometry(this.R * 1.025, 64, 48), new THREE.ShaderMaterial({
-      transparent: true, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending,
-      uniforms: { c: { value: new THREE.Color(0x6f8fc7) }, k: { value: 1 } },
-      vertexShader: "varying vec3 n; varying vec3 v; void main(){ n = normalize(normalMatrix * normal); vec4 p = modelViewMatrix * vec4(position,1.); v = normalize(-p.xyz); gl_Position = projectionMatrix * p; }",
-      fragmentShader: "uniform vec3 c; uniform float k; varying vec3 n; varying vec3 v; void main(){ float f = pow(1. - abs(dot(n, v)), 3.); gl_FragColor = vec4(c, f * .4 * k); }",
-    }));
-    this.rim = rim.material; this.group.add(rim);
-    // graticule every 30 degrees
-    const g = [];
-    const push = (a, b) => { g.push(a.x, a.y, a.z, b.x, b.y, b.z); };
-    for (let lat = -60; lat <= 60; lat += 30) for (let lon = -180; lon < 180; lon += 4) push(this.pos(lat, lon, 1.002), this.pos(lat, lon + 4, 1.002));
-    for (let lon = -180; lon < 180; lon += 30) for (let lat = -84; lat < 84; lat += 4) push(this.pos(lat, lon, 1.002), this.pos(lat + 4, lon, 1.002));
-    const gg = new THREE.BufferGeometry(); gg.setAttribute("position", new THREE.Float32BufferAttribute(g, 3));
-    this.grid = new THREE.LineBasicMaterial({ color: 0x9fb2d4, transparent: true, opacity: 0.05 });
-    this.group.add(new THREE.LineSegments(gg, this.grid));
-
-    // one glowing pin per trail
-    const dot = new THREE.SphereGeometry(0.055, 12, 8);
-    this.pinMat = new THREE.MeshBasicMaterial({ transparent: true });
-    this.pins = new THREE.InstancedMesh(dot, this.pinMat, list.length);
-    this.pinPos = list.map((t) => { const p = t.segments[0].points[0]; return this.pos(p.lat, p.lon, 1.004); });
-    const C = new THREE.Color();
-    list.forEach((t, i) => this.pins.setColorAt(i, C.set(t.accent)));
-    this.group.add(this.pins);
-
-    // labels: one per country (or per region abroad), plus the highlighted region
-    const host = $("#labels");
-    const clusters = [];
-    areas.forEach((a) => {
-      const key = a.group === "Around the world" ? a.name : a.group;
-      let c = clusters.find((x) => x.key === key);
-      if (!c) clusters.push(c = { key, n: 0, lat: 0, lon: 0 });
-      c.n += a.treks.length; c.lat += a.lat * a.treks.length; c.lon += a.lon * a.treks.length;
-    });
-    clusters.forEach((c) => {
-      const el = document.createElement("div");
-      el.className = "label region"; el.innerHTML = `${esc(c.key)}<small>${c.n} ${c.n === 1 ? "trail" : "trails"}</small>`;
-      el.style.opacity = 0; el.style.display = "none"; host.appendChild(el);
-      this.labels.push({ el, name: c.key, pos: this.pos(c.lat / c.n, c.lon / c.n, 1.03), kind: "region", prio: c.n });
-    });
-    areas.forEach((a) => {
-      const el = document.createElement("div");
-      el.className = "label region area"; el.innerHTML = `${esc(a.name)}<small>${a.treks.length} ${a.treks.length === 1 ? "trail" : "trails"}</small>`;
-      el.style.opacity = 0; el.style.display = "none"; host.appendChild(el);
-      this.labels.push({ el, name: a.name, pos: this.pos(a.lat, a.lon, 1.03), kind: "region", area: true, prio: 100 });
-    });
-
-    // the "beacon" marks the trail being previewed
-    this.beacon = new THREE.Mesh(new THREE.SphereGeometry(0.09, 20, 14), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true }));
-    this.halo = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 14), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, depthWrite: false }));
-    this.beacon.add(this.halo); this.group.add(this.beacon);
-    this.highlight(null, null);
-  }
-  // lat/lon on the sphere, matching three.js SphereGeometry's UV layout
-  pos(lat, lon, k = 1) {
-    const phi = (lon + 180) / 180 * Math.PI, th = lat * Math.PI / 180, r = this.R * k;
-    return new THREE.Vector3(-Math.cos(phi) * Math.cos(th) * r, Math.sin(th) * r, Math.sin(phi) * Math.cos(th) * r);
-  }
-  highlight(area, id) {
-    this.hiArea = area; this.hiId = id ?? this.hiId;
-    const M = new THREE.Matrix4();
-    this.list.forEach((t, i) => {
-      const s = t.area === area ? 1.7 : 1;
-      M.makeScale(s, s, s).setPosition(this.pinPos[i]); this.pins.setMatrixAt(i, M);
-    });
-    this.pins.instanceMatrix.needsUpdate = true;
-    const i = this.list.findIndex((t) => t.id === this.hiId);
-    if (i >= 0) { this.beacon.position.copy(this.pinPos[i]); this.halo.material.color.set(this.list[i].accent); }
-    this.labels.forEach((L) => { L.hi = L.area ? L.name === area : false; });
-  }
-  view(focus) {
-    const [lat, lon] = focus || [24, 74];
-    const d = this.pos(lat, lon, 1).normalize();
-    const cam = d.clone().multiplyScalar(this.R * (portrait() ? 5.6 : 4.1)).add(new THREE.Vector3(0, this.R * 0.3, 0));   // further back on a phone, so the whole sphere fits above the card
-    return { cam, tgt: d.multiplyScalar(this.R * 0.25) };
-  }
-  heightAt() { return -1e9; }
-  loadTextures() {}
-  setProgress(P, opacity) {
-    this.beacon.visible = this.hiId != null;
-  }
-  setSilhouette() {}
-  dispose() {}
-}
-
 /* --------------------------------------------------------------- content */
 // one pillar per trail: what this walk teaches
 const LESSON = {
@@ -862,13 +759,16 @@ function drawProfile(trek) {
 /* ------------------------------------------------------------------ state */
 const treks = {};              // built Trek objects, by id (loaded on demand)
 const loading = {};            // id -> Promise<Trek>
-let DATA = null, INFO = {}, MANIFEST = null, GLOBE = null, PLAN = null;
+let DATA = null, INFO = {}, MANIFEST = null, PLAN = null;
 const BRAND = "everest";      // trek behind the brand sections
 let chosen = "annapurna";     // trek picked in the picker (its journey is built only once "Begin the trail" is clicked)
 let preview = chosen;         // trek shown as a silhouette behind the picker
 let shown = chosen;           // last previewed trek that has finished loading
 let journeyId = null;         // trek the journey sections are currently built for (none until a trail is begun)
-let globeFocus = null;        // [lat, lon] the sphere turns towards
+let sceneId = null, sceneReady = BRAND;   // the trail whose mountains stand behind the region list, and the last one that has loaded
+// the trail that stands for each region (the others use their first), and the few the view travels between
+const FACE = { "Annapurna region": "annapurna", "Everest region": "everest", "Uttarakhand": "gaumukh", "Kashmir and Ladakh": "kgl", "Europe": "tmb", "South America": "fitzroy", "North America": "wonderland" };
+const TOUR = ["everest", "goechala", "wonderland", "annapurna", "kilimanjaro"];
 let steps = [], current = null, pending = null, hudStep = null;
 const camPos = new THREE.Vector3(), camTgt = new THREE.Vector3();
 const want = { cam: new THREE.Vector3(), tgt: new THREE.Vector3() };
@@ -883,8 +783,8 @@ let wantTilt = 0, curTilt = 0; // how far the user has tilted it: + lowers the c
 const TILT_MIN = -0.25, TILT_MAX = 0.55, MIN_ELEV = 0.14;   // never below ~8 degrees, so the underside never shows
 
 // On a portrait phone the text covers part of the screen, so move the scene to the part left clear:
-// up above the sphere's card, down below the journey cards. (fraction of the screen height)
-const LIFT = { globe: 0.22, overview: -0.2, segment: -0.18, wp: -0.18, end: -0.15 };
+// up above the region list, down below the journey cards. (fraction of the screen height)
+const LIFT = { regions: -0.03, overview: -0.2, segment: -0.18, wp: -0.18, end: -0.15 };
 const portrait = () => VW <= 820 && VW / VH < 0.8;
 // where the scene should sit for a step, as [right, up] fractions of the screen. On a phone each stop's note
 // is pinned at the top (on the left, held sideways), so the scene is centred in the room the note leaves:
@@ -913,7 +813,7 @@ function loadTrek(id) {
 }
 // keep memory bounded: free treks nobody is looking at
 function prune() {
-  const keep = new Set([BRAND, chosen, preview, shown, journeyId, current && current.info.id]);
+  const keep = new Set([BRAND, chosen, preview, shown, sceneId, sceneReady, journeyId, current && current.info.id]);
   const ids = Object.keys(treks).filter((id) => treks[id] && !keep.has(id));
   while (ids.length > 1) {
     const id = ids.shift();
@@ -927,7 +827,7 @@ function stateOf(el) {
   if (k === "hero") { const T = treks[BRAND]; return { T, ...T.hero(), P: 0, sil: 0.15, hour: 0.13, route: 0 }; }
   if (k === "idea") { const T = treks[BRAND]; const o = T.overview(); return { T, ...o, P: 0, sil: 0.45, hour: 0.3, route: 0 }; }
   if (k === "pillars") { const T = treks[BRAND]; const o = T.hero(); return { T, cam: o.cam.clone().lerp(T.silhouette().cam, 0.5), tgt: o.tgt, P: 0, sil: 0.75, hour: 0.68, route: 0 }; }
-  if (k === "globe") { const T = GLOBE; return { T, ...T.view(globeFocus), P: 0, sil: 0, hour: 1, route: 0 }; }
+  if (k === "regions") { const T = treks[sceneReady] || treks[BRAND]; return { T, ...T.hero(), P: 0, sil: 0, hour: 0.4, route: 0 }; }
   if (k === "picker") { const T = treks[preview] || treks[shown] || treks[journeyId] || treks[BRAND]; return { T, ...T.silhouette(), P: 0, sil: 1, hour: 0.84, route: 0 }; }
   const T = treks[journeyId];
   const day = (P) => 0.16 + 0.68 * P / T.segs.length;   // the walk is one long day: sunrise at the trailhead, last light at the end
@@ -1001,7 +901,6 @@ async function init() {
   if (linked && INFO[linked]) { chosen = preview = shown = journeyId = linked; track(`trail-link/${linked}`); }
   const areas = areasOf(data.treks);
   await Promise.all([loadTrek(BRAND), loadTrek(chosen)]);
-  GLOBE = new Globe(data.treks, areas);
 
   // picker: search and filters narrow the trails, then region, then trail
   const ALL = "*";                                        // the "All regions" entry, shown while a filter is on
@@ -1087,13 +986,31 @@ async function init() {
   $("#pick-count").addEventListener("click", (e) => { if (e.target.closest("#pick-clear")) { clearFilters(); $("#pick-q").focus(); } });
   applyFilters();
 
-  // the sphere: region chips beside it
+  // the regions: pointing at one brings up its own mountains, and until then the view travels between a few of them
   $("#world-count").textContent = data.treks.length;
   $("#world-regions").innerHTML = ["India", "Nepal", "Around the world"].map((g) => `<div class="rg"><h4>${g}</h4><ul>${
     areas.filter((a) => a.group === g).map((a) => `<li><button type="button" data-area="${esc(a.name)}">${esc(a.name)}<small>${a.treks.length}</small></button></li>`).join("")}</ul></div>`).join("");
-  const focusArea = (name) => { const a = areas.find((x) => x.name === name); globeFocus = a ? [a.lat, a.lon] : null; GLOBE.highlight(name); onScroll(); };
-  $("#world-regions").addEventListener("mouseover", (e) => { const b = e.target.closest("button"); if (b) focusArea(b.dataset.area); });
-  $("#world-regions").addEventListener("focusin", (e) => { const b = e.target.closest("button"); if (b) focusArea(b.dataset.area); });
+  showScene(BRAND);
+  let visited = false, sceneTimer = 0;                     // visited: a visitor has pointed at a region, so stop travelling
+  const pointAt = (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    visited = true; clearTimeout(sceneTimer);
+    const a = areas.find((x) => x.name === b.dataset.area);
+    // wait a beat, so crossing the list doesn't download every region
+    sceneTimer = setTimeout(() => showScene(FACE[a.name] || a.treks[0].id), 180);
+  };
+  $("#world-regions").addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") pointAt(e); });
+  $("#world-regions").addEventListener("focusin", pointAt);
+  $("#scene-name").addEventListener("click", () => {
+    if (filtering()) clearFilters();
+    pickArea(INFO[sceneReady].area, sceneReady);
+    $("#trails").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  setInterval(() => {
+    if (visited || calm.matches || document.hidden || galleryOpen || navigator.connection?.saveData || hudStep?.kind !== "regions") return;
+    showScene(TOUR[(TOUR.indexOf(sceneId) + 1) % TOUR.length]);
+  }, 8000);
   $("#world-regions").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     if (filtering()) clearFilters();
@@ -1387,11 +1304,23 @@ function initLookAround() {
 let previewTimer = 0;
 function setPreview(id) {
   if (!id || id === preview) return;
-  preview = id; GLOBE && GLOBE.highlight(INFO[id].area, id);
+  preview = id;
   clearTimeout(previewTimer);
   // wait a beat so skimming the list doesn't download every trail
   previewTimer = setTimeout(() => loadTrek(id).then(() => { if (preview === id) { shown = id; onScroll(); } }, (e) => console.warn("trail", id, e)), treks[id] ? 0 : 160);
   onScroll();
+}
+
+// bring up the mountains of one trail behind the region list, once they have loaded
+function showScene(id) {
+  if (id === sceneId) return;
+  sceneId = id;
+  $$("#world-regions button").forEach((b) => b.classList.toggle("on", b.dataset.area === INFO[id].area));
+  loadTrek(id).then((T) => {
+    T.loadTextures(); if (sceneId !== id) return;
+    sceneReady = id; $("#scene-name").innerHTML = `<b>${esc(INFO[id].name)}</b><small>${esc(INFO[id].area)}</small>`;
+    onScroll();
+  }, (e) => console.warn("scene", id, e));
 }
 
 function activate(T) {
@@ -1441,7 +1370,7 @@ function onScroll() {
   $("#hud").classList.toggle("hidden", !inJourney || hudCovers());
   $("#topbar").classList.toggle("solid", scrollY > innerHeight * 0.6);
   $$("#topbar nav a").forEach((n) => n.classList.toggle("active",
-    (n.dataset.s === "idea" && ["idea", "pillars"].includes(hudStep.kind)) || (n.dataset.s === "world" && ["globe", "picker"].includes(hudStep.kind)) || (n.dataset.s === "journey" && inJourney)));
+    (n.dataset.s === "idea" && ["idea", "pillars"].includes(hudStep.kind)) || (n.dataset.s === "world" && ["regions", "picker"].includes(hudStep.kind)) || (n.dataset.s === "journey" && inJourney)));
 }
 
 // the altitude panel steps aside wherever it would sit over text: a journey note that scrolls with the page
@@ -1465,7 +1394,7 @@ function onResize() {
     VW = w; VH = h;
     camera.aspect = VW / VH; applyViewOffset(); camera.updateProjectionMatrix();
     renderer.setSize(VW, VH, false);
-    [...Object.values(treks), GLOBE].filter(Boolean).forEach((T) => {
+    Object.values(treks).filter(Boolean).forEach((T) => {
       T.segs.forEach((S) => S.mats.forEach((m) => m.resolution.set(VW, VH)));
       (T.extraTrails || []).forEach((m) => m.resolution.set(VW, VH));
     });
@@ -1514,9 +1443,6 @@ function frame() {
     v.set(v.x * f, Math.sin(el) * r, v.z * f);
   }
   camera.position.copy(camTgt).add(v).add(sway);
-  if (current === GLOBE) {   // light the sphere from over the viewer's shoulder, whichever side it is turned to
-    sun.position.copy(camera.position).applyAxisAngle(THREE.Object3D.DEFAULT_UP, 0.7).add(v2.set(0, 8, 0));
-  }
   const floor = current.heightAt(camera.position.x, camera.position.z) + 0.6;
   if (camera.position.y < floor) camera.position.y = floor;
   camera.lookAt(camTgt);
@@ -1524,7 +1450,6 @@ function frame() {
   current.setProgress(curP, curRoute);
   current.setSilhouette(curSil * 0.92);
   const span = Math.max(current.W, current.H), sky = light(curHour, dt, camera, camTgt, span, curLift, renderer);
-  paint.ridges.value = current === GLOBE ? 0 : 1;
   if (current.walls) current.walls.emissive.setRGB(1, 0.55, 0.16).multiplyScalar(sky.night[0] * 1.6);   // windows come on after dark
   fly(birds, current.top, camera, span / 20, sky.night[0] < 0.5);
   if (fadeCur > 0.01) $("#fade").style.background = css(sky.haze);
@@ -1562,11 +1487,7 @@ function frame() {
     const vis = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
     const dist = camera.position.distanceTo(L.pos);
     let o = vis ? clamp(1.4 - dist / (Math.max(current.W, current.H) * 1.6), 0.55, 1) : 0;
-    if (L.kind === "region") {
-      const facing = v2.copy(L.pos).normalize().dot(v3.copy(camera.position).normalize());
-      o = vis ? clamp((facing - 0.25) / 0.3, 0, 1) * (L.area ? (L.hi ? 1 : 0) : 1) : 0;
-      L.sx = (v.x + 1) / 2 * VW; L.sy = (1 - v.y) / 2 * VH;
-    } else if (L.kind === "village" || L.kind === "sight" || L.kind === "trail") {
+    if (L.kind === "village" || L.kind === "sight" || L.kind === "trail") {
       const near = Math.max(current.W, current.H) * (L.kind === "trail" ? 0.65 : 0.55) * (L.minor ? 0.45 : 1);
       o = vis ? clamp((near - dist) / (near * 0.35), 0, 0.9) * curRoute : 0;
     } else if (L.kind === "wp") {
@@ -1593,14 +1514,6 @@ function frame() {
       else shownL.push(L);
     });
   }
-  if (current === GLOBE) {   // hide sphere labels that would sit on top of a more important one
-    const shownL = [];
-    [...current.labels].filter((L) => L.o > 0.05).sort((a, b) => (b.hi ? 1e3 : b.prio) - (a.hi ? 1e3 : a.prio)).forEach((L) => {
-      if (shownL.some((S) => Math.abs(S.sx - L.sx) < 120 && Math.abs(S.sy - L.sy) < 34)) L.el.style.opacity = 0;
-      else shownL.push(L);
-    });
-  }
-
   renderer.render(scene, camera);
 }
 
