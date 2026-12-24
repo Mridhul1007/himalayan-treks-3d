@@ -453,9 +453,10 @@ body.notes-hidden #journey .card {
 #view-tools {
   /* just above the altitude panel, clear of the notes' own Hide button */
   position: fixed; z-index: 11; right: max(12px, env(safe-area-inset-right)); bottom: calc(var(--hud-h, 100px) + 32px + env(safe-area-inset-bottom));
-  display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; max-width: 70vw;
+  display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; max-width: calc(100vw - 24px);
   opacity: 0; pointer-events: none; transition: opacity .3s;
 }
+#view-tools:not(.on) { visibility: hidden; }   /* not reachable with Tab either */
 #view-tools.on { opacity: 1; }
 #view-tools.on button { pointer-events: auto; }
 #view-tools button {
@@ -465,6 +466,20 @@ body.notes-hidden #journey .card {
 }
 #view-tools button[hidden] { display: none; }
 #view-tools svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#view-tools .zoom {
+  display: flex; border-radius: 999px; overflow: hidden; background: rgba(248, 250, 253, .88); border: 1px solid var(--line);
+  box-shadow: 0 4px 14px rgba(19,38,59,.14); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+#view-tools .zoom button {
+  justify-content: center; width: 44px; min-height: 40px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none; touch-action: manipulation;   /* quick taps don't zoom the page */
+}
+#view-tools .zoom button + button { border-left: 1px solid var(--line); }
+#view-tools .zoom button:hover { background: rgba(19, 38, 59, .07); }
+#view-tools .zoom button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+#view-tools .zoom button[aria-disabled="true"] { cursor: default; background: none; }
+#view-tools .zoom button[aria-disabled="true"] svg { opacity: .3; }
+#view-tools .zoom svg { width: 16px; height: 16px; stroke-width: 1.7; }
 #view-hint {
   order: -1; flex-basis: 100%; margin: 0 0 2px; text-align: right; font: 400 11px/1.35 var(--sans); color: #fff;
   text-shadow: 0 1px 4px rgba(0, 0, 0, .9); opacity: 0; transition: opacity .4s;
