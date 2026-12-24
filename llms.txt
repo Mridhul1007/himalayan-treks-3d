@@ -6,7 +6,7 @@ The 3D page needs JavaScript and WebGL. Every trail also has a plain HTML page w
 
 ## Main pages
 
-- [3D trek map](https://mridhul1007.github.io/himalayan-treks-3d/): the community's idea, its six values, every trail on a sphere, and the 3D trail picker
+- [3D trek map](https://mridhul1007.github.io/himalayan-treks-3d/): the community's idea, its six values, a road of milestones with one stone per trail, and a trail finder
 - [All 66 trails](https://mridhul1007.github.io/himalayan-treks-3d/treks/): every trail grouped by region, with duration, highest point and difficulty
 - [Open a trail in 3D](https://mridhul1007.github.io/himalayan-treks-3d/?trek=everest): add ?trek=<id> to the home page to open a trail's 3D journey directly
 

@@ -27,7 +27,8 @@ jobs:
           mkdir _site
           cp -r index.html google98f4147d3093ec90.html favicon.svg robots.txt sitemap.xml llms.txt css js data vendor treks assets _site/
           # data/osm is raw OpenStreetMap input for tools/build_routes.py; the page never loads it
-          rm -r _site/data/osm
+          # and data/tex is input for tools/bake_light.py, which bakes the sunlit surfaces the page uses (data/land)
+          rm -r _site/data/osm _site/data/tex
           du -sh _site
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5

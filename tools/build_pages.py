@@ -33,22 +33,15 @@ TAGLINE = "Unshaken, together"
 # the six pillars and the one-word value each stands for
 VALUES = {"Weather and footsteps": "Steadiness", "Slowly, slowly": "Patience", "Carry only what matters": "Simplicity",
           "The rope team": "Togetherness", "Prayer flags fade": "Clarity", "Choose the cold morning": "Courage"}
-MARK = '<svg class="mark" viewBox="0 0 32 24" aria-hidden="true"><circle cx="22.5" cy="6" r="3.2" class="mark-sun"/><path d="M1 22 11.5 5.5l5.2 8.2 3.3-4.7L31 22Z" class="mark-hill"/><path d="m11.5 5.5-3 4.7 1.8-.6 1.2 1.4 1.4-1.6 1.6.9Z" class="mark-snow"/></svg>'
+MARK = '<svg class="mark" viewBox="0 0 24 28" aria-hidden="true"><path d="M2 28V12a10 10 0 0 1 20 0v16Z" fill="#fff"/><path d="M2 14v-2a10 10 0 0 1 20 0v2Z" fill="#ffcf00"/><path d="M7 24.5 11.2 18l2.2 3.2 1.4-1.9 3.2 5.2Z" fill="#17191b"/><path d="M2 28V12a10 10 0 0 1 20 0v16Z" fill="none" stroke="#17191b" stroke-width="2"/></svg>'
 GROUPS = ["India", "Nepal", "Around the world"]
-FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap"
 
 e = lambda s: html.escape(str(s), quote=True)
 
 
 def lessons():
-    """the one-pillar-per-trail lessons kept in js/main.js (LESSON), as {id: (title, text)}"""
-    src = (ROOT / "js/main.js").read_text()
-    block = re.search(r"const LESSON = \{(.*?)\n\};", src, re.S)
-    out = {}
-    if block:
-        for m in re.finditer(r'^\s*(\w+):\s*\["(.*?)",\s*"(.*?)"\],?\s*$', block.group(1), re.M):
-            out[m.group(1)] = (m.group(2), m.group(3))
-    return out
+    """what each trail teaches, as {id: (title, text)}"""
+    return {t["id"]: tuple(t["lesson"]) for t in json.loads((ROOT / "data/treks.json").read_text())["treks"] if t.get("lesson")}
 
 
 def load_plan():
@@ -59,7 +52,7 @@ def load_plan():
 
 def gear_bag(P, kit):
     """the shared kits stack up to a trail's level, each adding items and dropping the ones it replaces
-    (same rules as gearBag in js/main.js); the expedition kit stands alone"""
+    (same rules as gearBag in js/app.js); the expedition kit stands alone"""
     levels = P["order"][: P["order"].index(kit) + 1] if kit in P["order"] else [kit]
     groups = {}
     for k in levels:
@@ -158,7 +151,7 @@ def head(title, desc, url, image, extra="", R="../../"):
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#3a7fd0" />
+  <meta name="theme-color" content="#3d9edb" />
   <title>{e(title)}</title>
   <meta name="description" content="{e(desc)}" />
   <link rel="canonical" href="{e(url)}" />
@@ -172,9 +165,7 @@ def head(title, desc, url, image, extra="", R="../../"):
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="{R}favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="{FONTS}" rel="stylesheet" />
+  <link rel="preload" href="{R}assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="{R}css/page.css" />
   <script data-goatcounter="https://himalayanstoics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 {extra}</head>
@@ -182,7 +173,7 @@ def head(title, desc, url, image, extra="", R="../../"):
 
 
 def topbar(R):
-    return f"""<header class="bar"><a class="brand" href="{R}">{MARK}<span class="brand-text"><span class="brand-name">{BRAND}</span><span class="brand-tag">{TAGLINE}</span></span></a><nav><a href="{R}treks/">All trails</a><a href="{R}#idea">Philosophy</a></nav></header>"""
+    return f"""<header class="bar"><a class="brand" href="{R}">{MARK}<span class="brand-text"><span class="brand-name">{BRAND}</span><span class="brand-tag">{TAGLINE}</span></span></a><nav><a href="{R}treks/">All trails</a><a href="{R}#believe">What we believe</a></nav></header>"""
 
 
 def footer(R):
@@ -542,7 +533,7 @@ def llms_txt(treks, by_area, cols):
            "The 3D page needs JavaScript and WebGL. Every trail also has a plain HTML page with the same facts, listed below; those are the "
            "pages to read and cite. Routes and camps are approximate and not for navigation.", "",
            "## Main pages", "",
-           f"- [3D trek map]({SITE}): the community's idea, its six values, every trail on a sphere, and the 3D trail picker",
+           f"- [3D trek map]({SITE}): the community's idea, its six values, a road of milestones with one stone per trail, and a trail finder",
            f"- [All {len(treks)} trails]({SITE}treks/): every trail grouped by region, with duration, highest point and difficulty",
            f"- [Open a trail in 3D]({SITE}?trek=everest): add ?trek=<id> to the home page to open a trail's 3D journey directly", "",
            "## Trails", ""]

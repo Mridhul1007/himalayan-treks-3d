@@ -4,17 +4,18 @@
 
 **Live site: [mridhul1007.github.io/himalayan-treks-3d](https://mridhul1007.github.io/himalayan-treks-3d/)**, 66 Himalayan and world treks on an interactive 3D map. Every trail in plain text: [all trails](https://mridhul1007.github.io/himalayan-treks-3d/treks/).
 
-The page scrolls through:
-1. **The brand**, over a 3D model of the Everest region.
-2. **The core idea**: who we are.
-3. **Six pillars**: what the mountain teaches.
-4. **The trails**: a minimal sphere with country outlines and a pin for every trail and the regions beside it. Pointing at a region turns the sphere to it; choosing one opens it in the picker.
-5. **Trail picker**: search (trail names, regions, countries and every stop on a route) or filter by where (India, Nepal, around the world) and difficulty, then choose a region and a trail. While a filter is on, the region list starts with All regions, listing every match. Moving through either dropdown swaps the background to a silhouette of that trail's start, seen at dusk.
-6. **The journey**: the chosen trek on 3D terrain from real elevation data. The camera flies camp to camp, the route draws itself in, and cards cascade in with each landmark and what the trail teaches. Each stop says which day of a usual itinerary you reach it and how far along the traced route it is ("Day 2 · 15 km from Lukla"), from the `day` on each landmark in `data/treks.json`; the map labels, the end card's stop list and the trail pages show the same. For the two expedition summits the days count the summit push from base camp. On a phone each note has a small Hide button (or swipe it sideways) to put the notes away and follow the route on the map alone, with a faint Show notes button to bring them back. Dragging sideways on the map turns the view around (and then up or down tilts it a little, toward the peaks or more overhead, never below the model), with every stop on the route still labelled, and Reset view straightens it. Landmark cards with pictures carry a *View photos* button: the site fades back behind a dark veil and the photos fade in one by one, with thumbnails, arrows, keyboard and swipe to move between them, and each photo's author and licence. At the trail's end the camera rises over the whole route, and a card shows a static map of it with every stop numbered, plus a button to replay the walk.
+## The design
+
+The look comes from Himalayan roads: whitewashed milestones with painted caps, yellow signs in black lettering, tar and a clear sky.
+
+- **The road.** The first screen is a road with one milestone per trail, lowest to highest. Sliding along it (swipe, drag, arrows, keyboard) makes the ground behind rise and fall into that trail's mountain. The cap colour is the difficulty: green easy, yellow moderate, orange hard, black expedition.
+- **The finder.** All 66 trails filtered by name or village, month, days, place and difficulty, each with its height profile drawn to one common scale.
+- **Six signs.** The six pillars as painted boards. Each links to the trails that teach it.
+- **A trail** (`#everest`; older `?trek=everest` links still work). Words and mountain never share space: map beside the text on a computer, above it on a phone. The page's own scroll is the only clock: it moves a walker along the route, stop by stop. Dragging the height profile or pressing play scrolls the page for you. Each stop has its day, height, distance, what body and mind usually feel there (`data/feel.json`) and photos. At the end come the lesson, how to get there, permits and a packing list that remembers what you ticked.
 
 ## Before you go
 
-Every trail has a *Plan the trip* card right after its overview (and a *Before you go* section on its trail page): how to reach the trailhead, the permits it needs, and a gear bag with a packing list. They come from `data/plan.json`. Gear is not written per trail: four shared kits stack up (day hike, then teahouse/hut, camping, high pass above about 5,000 m), each adding items and dropping the ones it replaces, with a separate expedition kit for the 8,000 m summits. Each trail names its kit and adds a few items of its own (microspikes for winter snow, leech socks in the monsoon). Permit rules change often, so re-check them now and then and update the note's date.
+Every trail ends with *Before you go* (and a *Before you go* section on its trail page): how to reach the trailhead, the permits it needs, and a gear bag with a packing list. They come from `data/plan.json`. Gear is not written per trail: four shared kits stack up (day hike, then teahouse/hut, camping, high pass above about 5,000 m), each adding items and dropping the ones it replaces, with a separate expedition kit for the 8,000 m summits. Each trail names its kit and adds a few items of its own (microspikes for winter snow, leech socks in the monsoon). Permit rules change often, so re-check them now and then and update the note's date.
 
 ## Landmark photos
 
@@ -69,7 +70,7 @@ It also writes `sitemap.xml`, `robots.txt`, `llms.txt` and the plain list of eve
 
 ## Room to grow
 
-About 1.5 MB per trail; the 1 GB GitHub Pages limit fits about 650 trails. `python3 tools/site_size.py` prints the current numbers, and [docs/SCALING.md](docs/SCALING.md) has the projection and the plan for moving terrain to separate storage when it's needed.
+`python3 tools/site_size.py` prints the current numbers, and [docs/SCALING.md](docs/SCALING.md) has the projection and the plan for moving terrain to separate storage when it's needed.
 
 ## Run it
 
@@ -91,13 +92,12 @@ One-time setup: in the repo go to **Settings → Pages** and set **Source** to *
 
 ## How it's built
 
-- Phones and tablets: the page works in iOS Safari 15+ and Android Chrome. On touch devices with small screens it renders at a lower pixel ratio, with smaller shadows and fewer trees. The 3D canvas is sized to the largest viewport so the address bar sliding in and out doesn't resize it, and on a portrait phone the scene shifts to the part of the screen the text leaves clear. Notches and home indicators are respected through `env(safe-area-inset-*)`.
-
-- `index.html`, `css/style.css`, `js/main.js`: the page. three.js (vendored in `vendor/three`, MIT) renders one terrain model per trek on a fixed `<canvas>`. Each story card is a camera keyframe; scroll position interpolates between them.
-- `data/treks.json`: all the content. Trek stats, intros, and waypoints (name, lat/lon, altitude, description). Edit this to add or change treks.
+- `index.html`, `css/site.css`: the page. `js/app.js` is the interface; `js/land.js` is the 3D ground (three.js, vendored in `vendor/three`, MIT).
+- `data/treks.json`: all the content. Trek stats, intros, lessons, names in local script and waypoints. `data/index.json` is the small summary the home page loads, written by `python3 tools/build_index.py`.
 - `data/terrain/*.bin`: baked heightmaps (uint16 metres, row-major, north to south), described by `data/terrain/manifest.json`.
-- `data/trek/<id>.json`: the trail polylines traced over the terrain and the map detail snapped to it, fetched only when that trek is shown (so 54 treks don't slow the first load).
-- `data/tex/<id>_color.jpg` and `_normal.jpg`: the surface texture (vegetation by altitude, snow, rock, glaciers, rivers from a flow-accumulation model, lakes) and a high-resolution normal map, baked from a 2048 px DEM.
+- `data/trek/<id>.json`: the trail polylines traced over the terrain and the map detail snapped to it, fetched only when that trek is opened.
+- `data/land/<id>.jpg`: the surface with sunlight, cast shadows and valley shade baked in by `tools/bake_light.py`, so phones draw it without lights, shadow maps or normal maps. The `-s` files are small versions for the road.
+- `data/tex/`: the unlit colours and normals that `bake_light.py` reads. They are not deployed.
 - `data/osm/<id>.json`: real map detail around each trek from [OpenStreetMap](https://www.openstreetmap.org/copyright): villages and hamlets, passes, viewpoints, camps, peaks, lake and glacier outlines, terraced fields and every mapped footpath, plus a short hand-curated list of gompas, temples and landmarks. `tools/fetch_osm.py` writes it; `tools/build_routes.py` snaps it to the terrain. Villages are drawn as house clusters, forests as instanced trees below the treeline, other footpaths as faint dashed lines; lakes, glaciers, fields and paths are also painted into the surface texture. Main routes follow the mapped OSM footpaths wherever they exist.
 
 ### Adding or changing a trek
@@ -110,9 +110,11 @@ One-time setup: in the repo go to **Settings → Pages** and set **Source** to *
                                    # (needs: pip install duckdb==2.0.0 duckdb-extension-httpfs shapely)
    python3 tools/build_routes.py <id>   # snaps waypoints, traces trails, writes data/trek/<id>.json
    python3 tools/bake_textures.py <id>  # bakes data/tex/ (surface texture and normal map)
+   python3 tools/bake_light.py <id>     # adds the sunlight, writes data/land/
+   python3 tools/build_index.py         # refreshes the home page summary
    ```
 
 
 ## Data and accuracy
 
-Country outlines on the sphere are from [Natural Earth](https://www.naturalearthdata.com) (public domain, India point-of-view edition), baked by `tools/bake_sphere.py` into `data/sphere.jpg`. Map detail (villages, paths, lakes, glaciers, passes and peaks) is © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL; it is read from the OSM-sourced layers of the [Overture Maps](https://overturemaps.org) open release on AWS. Elevation comes from the [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) open dataset on AWS (SRTM, ASTER and other sources). Waypoints are hand-placed, checked against OpenStreetMap names, and then snapped to terrain, and trails are traced as a least-cost path over the DEM, so routes are approximate and **not for navigation**. Summit routes are schematic.
+Map detail (villages, paths, lakes, glaciers, passes and peaks) is © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL; it is read from the OSM-sourced layers of the [Overture Maps](https://overturemaps.org) open release on AWS. Elevation comes from the [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) open dataset on AWS (SRTM, ASTER and other sources). Waypoints are hand-placed, checked against OpenStreetMap names, and then snapped to terrain, and trails are traced as a least-cost path over the DEM, so routes are approximate and **not for navigation**. Summit routes are schematic.

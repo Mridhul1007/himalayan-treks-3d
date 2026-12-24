@@ -37,7 +37,7 @@ So nothing needs to move yet. Start the move below when the site passes about 60
 
 ## Plan for moving terrain to separate storage
 
-The heavy files are `data/tex/*` and `data/terrain/*.bin` (about 1.3 of the 1.5 MB per trail). The page already reads them through one setting, `HEAVY_BASE` at the top of `js/main.js`, so moving them is: upload the files, set `HEAVY_BASE` to the new address, and stop committing them here. Routes, trail pages, preview cards and `treks.json` stay on Pages.
+The heavy files are `data/land/*` and `data/terrain/*.bin` (about 0.8 MB per trail), loaded only in `js/land.js` (`Land.open` and `Land.loadSmall`). To move them: upload the files, point those paths at the new address, and stop committing them here. Routes, trail pages, preview cards and `treks.json` stay on Pages.
 
 Nothing has been moved. Each option below needs Mridhul's go-ahead.
 
@@ -78,5 +78,4 @@ Object storage with no charge for downloads ([R2 pricing](https://developers.clo
 
 - **Picker:** search (trail names, regions, countries and every stop on a route) and Where / Difficulty filters are in. With a filter on, the region list starts with "All regions", listing every match.
 - **`data/treks.json`:** past about 300 trails, split it into a small index (id, name, region, difficulty, start point) loaded on every visit, with the full stops loaded when a trail is opened.
-- **The sphere:** with hundreds of pins, show pins only for the highlighted region, or cluster them.
 - **`treks/` index page:** add the same search there.
