@@ -780,6 +780,8 @@ let wantLiftX = 0, curLiftX = 0, lastLiftX = NaN;   // the same sideways: the sc
 let notesHidden = false;      // the journey notes are put away, leaving the map and the route
 let wantYaw = 0, curYaw = 0;  // how far the user has turned the map around the current view (radians)
 let wantTilt = 0, curTilt = 0; // how far the user has tilted it: + lowers the camera toward the peaks, - looks down more steeply
+let wantZoom = 1, curZoom = 1; // how far the user has zoomed: 2 halves the camera's distance, 0.5 doubles it
+const ZOOM_MIN = 0.4, ZOOM_MAX = 4, ZOOM_STEP = 1.5, NEAREST = 1.2;   // NEAREST: km from the point looked at
 const TILT_MIN = -0.25, TILT_MAX = 0.55, MIN_ELEV = 0.14;   // never below ~8 degrees, so the underside never shows
 
 // On a portrait phone the text covers part of the screen, so move the scene to the part left clear:
@@ -1032,7 +1034,8 @@ async function init() {
     const sh = e.target.closest("[data-share]"); if (sh) { shareTrail(sh); return; }
     if (e.target.closest(".card-hide")) { setNotesHidden(true); return; }
     if (e.target.closest("#notes-show")) { setNotesHidden(false); return; }
-    if (e.target.closest("#view-reset")) { wantYaw = wantTilt = 0; updateViewTools(); return; }
+    if (e.target.closest("#view-reset")) { wantYaw = wantTilt = 0; wantZoom = 1; updateViewTools(); return; }
+    const zb = e.target.closest("[data-zoom]"); if (zb) { zoomTo(wantZoom * (zb.dataset.zoom === "in" ? ZOOM_STEP : 1 / ZOOM_STEP)); return; }
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
     let href = a.getAttribute("href");
     if (href === "#journey-start" && !$(href)) href = "#trails";   // no trail begun yet: go to the picker to choose one
@@ -1230,21 +1233,37 @@ function setNotesHidden(h, dir = -1) {
   if (h && !hintShown) {   // once: say what you can do now
     hintShown = true;
     const el = $("#view-hint");
-    el.textContent = "Scroll to walk · drag sideways to turn, then up or down to tilt";
+    el.textContent = "Scroll to walk · drag sideways to turn and tilt · pinch to zoom";
     el.classList.add("on"); clearTimeout(hintTimer);
     hintTimer = setTimeout(() => el.classList.remove("on"), 4500);
   }
   if (!h) $("#view-hint").classList.remove("on");
   onScroll();
 }
+// the zoom range at this step: a stop is seen from close by, so it can't go in as far as the whole route can,
+// and going out stops once the model is a small island
+function zoomRange() {
+  const r = want.cam.distanceTo(want.tgt) || 1, T = pending || current;
+  return [clamp(r / (Math.max(T.W, T.H) * 1.6), ZOOM_MIN, 1), clamp(r / NEAREST, 1, ZOOM_MAX)];
+}
+function zoomTo(z) {
+  if (!toolsInJourney) return;
+  wantZoom = clamp(z, ...zoomRange());
+  if (Math.abs(wantZoom - 1) < 0.02) wantZoom = 1;
+  updateViewTools();
+}
 function updateViewTools(inJ = toolsInJourney) {
   const hh = `${$("#hud").offsetHeight}px`;   // sit just above the altitude panel, whatever its size on this screen
   if (inJ && document.body.style.getPropertyValue("--hud-h") !== hh) document.body.style.setProperty("--hud-h", hh);
   toolsInJourney = inJ;
-  const turned = Math.abs(wantYaw) > 0.05 || Math.abs(wantTilt) > 0.03;
+  const turned = Math.abs(wantYaw) > 0.05 || Math.abs(wantTilt) > 0.03 || wantZoom !== 1;
   $("#notes-show").hidden = !notesHidden;
   $("#view-reset").hidden = !turned;
-  $("#view-tools").classList.toggle("on", inJ && (notesHidden || turned));
+  $("#view-tools").classList.toggle("on", inJ && !coversText("#view-tools"));
+  if (!inJ) return;
+  const [lo, hi] = zoomRange();
+  $("#zoom-out").setAttribute("aria-disabled", wantZoom <= lo * 1.01);
+  $("#zoom-in").setAttribute("aria-disabled", wantZoom >= hi * 0.99);
 }
 // on the journey, a sideways drag turns the map around the view (vertical drags still scroll);
 // on a phone, a sideways swipe on a note puts the notes away
@@ -1297,8 +1316,51 @@ function initLookAround() {
     const t = e.touches[0], dx = Math.abs(t.clientX - g.x), dy = Math.abs(t.clientY - g.y);
     if (g.mode || (dx > 8 && dx > dy * 1.3)) e.preventDefault();
   }, { passive: false });
+  initZoom(() => {   // a second finger turns a drag into a pinch: let go of the map, or of the note being swiped
+    if (g && g.mode === "swipe") g.card.style.transition = g.card.style.transform = g.card.style.opacity = "";
+    g = null;
+  });
   addEventListener("pointerup", end);
   addEventListener("pointercancel", end);
+}
+
+// zoom on the journey: the + and - buttons, a two-finger pinch, a trackpad pinch (or Ctrl and the wheel), and the + and - keys.
+// The plain wheel is left alone: it walks the trail.
+function initZoom(dropDrag) {
+  const el = $("#journey");
+  let pinch = null;
+  const gap = (e) => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) || 1;
+  el.addEventListener("touchstart", (e) => {
+    pinch = e.touches.length === 2 ? { d: gap(e), z: wantZoom } : null;
+    if (pinch) dropDrag();
+  }, { passive: true });
+  el.addEventListener("touchmove", (e) => {
+    if (!pinch || e.touches.length !== 2 || !e.cancelable) return;   // not cancelable: the page is already scrolling
+    e.preventDefault();
+    zoomTo(pinch.z * gap(e) / pinch.d);
+  }, { passive: false });
+  const lift = () => { pinch = null; };
+  el.addEventListener("touchend", lift); el.addEventListener("touchcancel", lift);
+
+  // Chrome, Edge and Firefox send a trackpad pinch as a wheel with Ctrl held; over a note the browser's own page zoom stays
+  el.addEventListener("wheel", (e) => {
+    if (!e.ctrlKey || !toolsInJourney || e.target.closest(".card")) return;
+    e.preventDefault();
+    zoomTo(wantZoom * Math.exp(-clamp(e.deltaY * (e.deltaMode ? 16 : 1), -40, 40) * 0.01));
+  }, { passive: false });
+  // Safari sends its own gesture events (on an iPhone too, where the touches above already do the work)
+  let z0 = 0;
+  el.addEventListener("gesturestart", (e) => {
+    z0 = !TOUCH && toolsInJourney && !e.target.closest(".card") ? wantZoom : 0;
+    if (z0) e.preventDefault();
+  });
+  el.addEventListener("gesturechange", (e) => { if (z0) { e.preventDefault(); zoomTo(z0 * e.scale); } });
+
+  addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || galleryOpen || !toolsInJourney || e.target.closest?.("input, select, textarea")) return;
+    if (e.key === "+" || e.key === "=") zoomTo(wantZoom * ZOOM_STEP);
+    else if (e.key === "-" || e.key === "_") zoomTo(wantZoom / ZOOM_STEP);
+  });
 }
 
 let previewTimer = 0;
@@ -1361,22 +1423,24 @@ function onScroll() {
   const doc = document.documentElement;
   const inJ = ["overview", "segment", "wp", "end"].includes((t < 0.5 ? A : B).kind);
   if (notesHidden && inJ) wantLift = wantLiftX = 0;   // nothing covers the screen, so keep the scene centred
-  if (!inJ) wantYaw = wantTilt = 0;                 // leaving the journey straightens the view again
+  if (hudStep?.kind !== "end" && (t < 0.5 ? A : B).kind === "end") wantZoom = 1;   // the trail's end opens on the whole route
+  if (!inJ) { wantYaw = wantTilt = 0; wantZoom = 1; }   // leaving the journey straightens the view again
+  else wantZoom = clamp(wantZoom, ...zoomRange());      // the zoom is kept from stop to stop, as far as each allows
   updateViewTools(inJ);
   $("#progress-bar").style.width = `${(scrollY / (doc.scrollHeight - innerHeight)) * 100}%`;
   hudStep = t < 0.5 ? A : B;
   steps.forEach((s) => s.el.classList.toggle("here", s === hudStep));   // on a phone only this step's note shows, pinned
   const inJourney = ["overview", "segment", "wp", "end"].includes(hudStep.kind);
-  $("#hud").classList.toggle("hidden", !inJourney || hudCovers());
+  $("#hud").classList.toggle("hidden", !inJourney || coversText("#hud"));
   $("#topbar").classList.toggle("solid", scrollY > innerHeight * 0.6);
   $$("#topbar nav a").forEach((n) => n.classList.toggle("active",
     (n.dataset.s === "idea" && ["idea", "pillars"].includes(hudStep.kind)) || (n.dataset.s === "world" && ["regions", "picker"].includes(hudStep.kind)) || (n.dataset.s === "journey" && inJourney)));
 }
 
-// the altitude panel steps aside wherever it would sit over text: a journey note that scrolls with the page
+// the altitude panel and the view buttons step aside wherever they would sit over text: a journey note that scrolls with the page
 // (the overview, plan and trail's-end cards; a phone's pinned stop notes are already kept clear of it), or the footer
-function hudCovers() {
-  const h = $("#hud").getBoundingClientRect(), pad = 8;
+function coversText(sel) {
+  const h = $(sel).getBoundingClientRect(), pad = 8;
   const over = (r) => r.bottom > h.top - pad && r.top < h.bottom + pad && r.right > h.left - pad && r.left < h.right + pad;
   if (over($("#credits .credits-inner").getBoundingClientRect())) return true;
   return $$("#journey .card").some((c) => getComputedStyle(c).position !== "fixed" && over(c.getBoundingClientRect()));
@@ -1433,9 +1497,10 @@ function frame() {
   if (Math.abs(curLift - lastLift) > 1e-4 || Math.abs(curLiftX - lastLiftX) > 1e-4) { applyViewOffset(); camera.updateProjectionMatrix(); }
   const sway = new THREE.Vector3(Math.sin(time * 0.15) * 0.35, Math.sin(time * 0.11) * 0.12, Math.cos(time * 0.13) * 0.35);
   const kt = 1 - Math.exp(-dt * 12);
-  curYaw += (wantYaw - curYaw) * kt; curTilt += (wantTilt - curTilt) * kt;
+  curYaw += (wantYaw - curYaw) * kt; curTilt += (wantTilt - curTilt) * kt; curZoom *= (wantZoom / curZoom) ** kt;
   // the user's turn and tilt: swing the camera around the point it looks at, never down below the horizon
-  v.copy(camPos).sub(camTgt).applyAxisAngle(THREE.Object3D.DEFAULT_UP, curYaw);
+  v.copy(camPos).sub(camTgt).applyAxisAngle(THREE.Object3D.DEFAULT_UP, curYaw).divideScalar(curZoom);
+  if (curZoom > 1) sway.divideScalar(curZoom);   // the gentle drift would look large up close
   if (Math.abs(curTilt) > 1e-4) {
     const r = v.length(), flat = Math.hypot(v.x, v.z) || 1e-6;
     const el = clamp(Math.atan2(v.y, flat) - curTilt, MIN_ELEV, 1.4);
@@ -1453,8 +1518,10 @@ function frame() {
   if (current.walls) current.walls.emissive.setRGB(1, 0.55, 0.16).multiplyScalar(sky.night[0] * 1.6);   // windows come on after dark
   fly(birds, current.top, camera, span / 20, sky.night[0] < 0.5);
   if (fadeCur > 0.01) $("#fade").style.background = css(sky.haze);
-  const bs = clamp(camera.position.distanceTo(current.beacon.position) * 0.018, 0.4, 3);
+  const bs = clamp(camera.position.distanceTo(current.beacon.position) * 0.018, 0.4 / Math.max(1, curZoom), 3);
   current.beacon.scale.setScalar(bs);
+  // zoomed in, the stop markers shrink too, so they stay small dots instead of covering the place
+  for (const G of current.segs) for (const d of G.dots) if (d.visible) d.scale.setScalar(clamp(camera.position.distanceTo(d.position) / 6, 0.1, 1));
   current.halo.scale.setScalar(1 + Math.sin(time * 3) * 0.25);
 
   // HUD readout
@@ -1479,8 +1546,8 @@ function frame() {
   const curName = hudStep && hudStep.kind === "wp" && current.info.id === journeyId
     ? current.info.segments[+hudStep.el.dataset.seg].points[+hudStep.el.dataset.wp].name : null;
   const atEnd = hudStep && hudStep.kind === "end" && current.info.id === journeyId;
-  // looking around (notes away or the map turned): show every stop on the route clearly, wherever the view points
-  const exploring = (notesHidden || Math.abs(curYaw) > 0.05 || Math.abs(curTilt) > 0.03) && current.info.id === journeyId && curRoute > 0.5;
+  // looking around (notes away, or the map turned or zoomed): show every stop on the route clearly, wherever the view points
+  const exploring = (notesHidden || Math.abs(curYaw) > 0.05 || Math.abs(curTilt) > 0.03 || Math.abs(curZoom - 1) > 0.05) && current.info.id === journeyId && curRoute > 0.5;
   for (const L of current.labels) {
     v.copy(L.pos).project(camera);
     L.sx = (v.x + 1) / 2 * VW; L.sy = (1 - v.y) / 2 * VH;

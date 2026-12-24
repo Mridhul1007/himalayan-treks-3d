@@ -63,10 +63,14 @@
     <svg id="hud-profile" viewBox="0 0 300 70" preserveAspectRatio="none"></svg>
   </aside>
 
-  <!-- the journey on a phone: bring the notes back, or straighten the view after turning it -->
+  <!-- on the journey: bring the notes back (phone), reset the view after moving it, and zoom -->
   <div id="view-tools">
     <button type="button" id="notes-show" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8s-2.4 4.5-6.5 4.5S1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2"/></svg>Show notes</button>
     <button type="button" id="view-reset" hidden aria-label="Reset the view"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7"/><path d="M4.5 1.8v2.8h2.8"/></svg>Reset view</button>
+    <div class="zoom" role="group" aria-label="Zoom the map">
+      <button type="button" id="zoom-out" data-zoom="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+      <button type="button" id="zoom-in" data-zoom="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+    </div>
     <p id="view-hint" role="status"></p>
   </div>
 
