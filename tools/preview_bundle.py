@@ -21,7 +21,7 @@ function pack(name) {
   return packs.get(name);
 }
 export async function packed(url) {
-  const [, dir, id, small] = url.match(/^data\\/(\\w+)\\/(.+?)(-s)?\\.\\w+$/) || [];
+  const [, dir, id, small] = url.match(/^data\\/(\\w+)\\/([^/.]+?)(-s)?(?:\\/[\\w-]+)?\\.\\w+$/) || [];
   if (!dir || id === "manifest") return null;
   const p = await pack(small ? `small-${GROUP[id]}` : id), f = p.files[url]; if (!f) throw new Error(url);
   return new Response(new Blob([p.b.slice(p.at + f[0], p.at + f[0] + f[1])]));
@@ -56,7 +56,7 @@ for i in road:
         for k, ph in enumerate(ps):
             f = shots / f"{i}-{n}-{k}.jpg"
             if f.exists():
-                key = f"data/shot/{i}.{n}-{k}.jpg"
+                key = f"data/shot/{i}/{n}-{k}.jpg"
                 files.append((key, f.read_bytes())); P.setdefault(name, []).append({**ph, "src": key})
     files.append((f"data/photos/{i}.json", json.dumps(P, ensure_ascii=False).encode()))
     write(out / f"packs/{i}.bin", files)
@@ -74,7 +74,7 @@ land = swap(land, "  image(url) {\n    return new THREE.TextureLoader().loadAsyn
 app = 'import { packed } from "./pack.js";\n' + (ROOT / "js/app.js").read_text()
 app = swap(app, "$(\"#share\").onclick", "$(\"#share\").hidden = true;\n$(\"#share\").onclick")
 app = swap(app, "shown = await getJSON(`data/photos/${id}.json`).catch(() => ({}));",
-           "shown = await getJSON(`data/photos/${id}.json`).catch(() => ({})); for (const ph of Object.values(shown).flat()) ph.src = URL.createObjectURL(await (await packed(ph.src.replace(/\\.(?=\\d+-\\d+\\.jpg)/, '.'))).blob());")
+           "shown = await getJSON(`data/photos/${id}.json`).catch(() => ({})); for (const ph of Object.values(shown).flat()) ph.src = URL.createObjectURL(await (await packed(ph.src)).blob());")
 app = swap(app, "const pic = (ph, w) => {", "const pic = (ph, w) => { if (ph.src) return ph.src;")
 (out / "js/app.js").write_text(app)
 h = (ROOT / "index.html").read_text()
