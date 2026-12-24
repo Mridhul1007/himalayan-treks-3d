@@ -1520,6 +1520,8 @@ function frame() {
   if (fadeCur > 0.01) $("#fade").style.background = css(sky.haze);
   const bs = clamp(camera.position.distanceTo(current.beacon.position) * 0.018, 0.4 / Math.max(1, curZoom), 3);
   current.beacon.scale.setScalar(bs);
+  // zoomed in, the stop markers shrink too, so they stay small dots instead of covering the place
+  for (const G of current.segs) for (const d of G.dots) if (d.visible) d.scale.setScalar(clamp(camera.position.distanceTo(d.position) / 6, 0.1, 1));
   current.halo.scale.setScalar(1 + Math.sin(time * 3) * 0.25);
 
   // HUD readout
