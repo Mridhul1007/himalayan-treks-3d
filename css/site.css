@@ -239,7 +239,7 @@ dt { color: var(--soft); } dd { margin: 0; font-weight: 600; } .facts dd { displ
 @media (max-width: 820px), (max-width: 950px) and (orientation: portrait) {
   .bar nav a:not(:first-child) { display: none; } .bar nav a { white-space: nowrap; }
   .brand { font-size: 18px; } .brand span { max-width: 9em; }
-  .stones { --sw: 112px; gap: 10px; padding-top: 50px; } .verge { height: 160px; } .say p:not(.hour) { font-size: 16px; line-height: 1.4; } .go { font-size: 20px; padding-inline: 16px; }
+  .stones { --sw: 112px; gap: 10px; padding-top: 50px; } .verge { height: 160px; background: linear-gradient(transparent 59px, var(--hill) 0); } .verge > svg { height: 60px; } .stones li::after { left: -5%; right: -5%; } .say p:not(.hour) { font-size: 16px; line-height: 1.4; } .go { font-size: 20px; padding-inline: 16px; }
   .row { grid-template-columns: 17px minmax(0, 1fr) auto; gap: 1px 14px; padding-bottom: 12px; } .row > span { grid-column: 2; font-size: 15px; line-height: 1.35; } .row > span + span { display: none; } .row b { grid-column: 3; grid-row: 1; font-size: 21px; }
   .filters { grid-template-columns: 1fr 1fr; } .filters label:nth-of-type(4) { grid-column: 1 / -1; }
   .about { padding-bottom: 330px; } .signs { grid-template-columns: 1fr; gap: 0; } .board h3 { font-size: 36px; } .signs li::after { height: 36px; } .believe { padding-top: 250px; }

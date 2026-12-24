@@ -49,7 +49,7 @@ let mids = [];
 const nearest = () => mids.reduce((b, m, i) => (Math.abs(m - road.scrollLeft) < Math.abs(mids[b] - road.scrollLeft) ? i : b), 0);
 // the stones stand along the brow of a hill, and the one in front of you is the closest
 function brow() {
-  const W = road.clientWidth, x = road.scrollLeft, sw = items[0].offsetWidth, drop = $(".verge").clientHeight * .4;
+  const W = road.clientWidth, x = road.scrollLeft, sw = items[0].offsetWidth, drop = $(".verge > svg").getBoundingClientRect().height * .4;
   mids.forEach((m, i) => {
     const d = (m - x) / (W / 2); if (Math.abs(d) > 1.35) return;
     const near = Math.max(0, 1 - Math.abs(m - x) / (sw * 1.25)), n = near * near * (3 - 2 * near);
