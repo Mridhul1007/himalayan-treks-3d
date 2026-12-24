@@ -1,4 +1,6 @@
 import { Land, getJSON, CALM } from "./land.js";
+import { hour, css, roadHour } from "./hours.js";
+import { flags, fire, mist, reveal } from "./scenes.js";
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -23,6 +25,7 @@ try { land = new Land(Object.assign(document.createElement("div"), { id: "labels
 catch (e) { console.warn("no WebGL", e); }        // the page still reads and filters without the mountains
 
 const ROAD = await getJSON("data/index.json");    // lowest trail first, so the road climbs
+const START = ROAD.findIndex((t) => t.id === FIRST); ROAD.forEach((t, i) => { t.hour = roadHour(i, START, ROAD.length - 1); });
 const byId = Object.fromEntries(ROAD.map((t) => [t.id, t]));
 const dayText = ([a, b]) => (b < 1 ? "Half a day" : a === b ? `${a} day${a > 1 ? "s" : ""}` : b >= 35 ? `${Math.round(a / 7)} to ${Math.round(b / 7)} weeks` : `${a} to ${b} days`);
 const stone = (t, tag = "a") => `<${tag} class="stone ${t.level}" ${tag === "a" ? `href="#${t.id}"` : ""} data-id="${t.id}"><span class="cap"${t.local ? ` lang="${t.local[0]}"` : ""}>${esc(t.local ? t.local[1] : t.place)}</span><b>${esc(t.name)}</b><i>${num(t.alt)} m</i></${tag}>`;
@@ -37,14 +40,32 @@ function pass(i, now) {                          // stone i is at the middle of 
   items[on]?.firstChild.classList.remove("on"); on = i; items[i].firstChild.classList.add("on");
   const t = ROAD[i]; go.href = `#${t.id}`; go.textContent = `Walk ${t.name}`;
   $("#prev").disabled = !i; $("#next").disabled = i === ROAD.length - 1;
-  clearTimeout(settle);
+  if (land && !openId) { land.goal.hour = t.hour; if (!now) land.pace = 1.5; }
+  hourLine(t); clearTimeout(settle);
   settle = setTimeout(() => { land?.show(t).catch((e) => console.warn(e)); [i + 1, i - 1].forEach((j) => ROAD[j] && land?.loadSmall(ROAD[j]).catch(() => {})); }, now ? 0 : 110);
 }
 const middle = (li) => li.offsetLeft + li.offsetWidth / 2 - road.clientWidth / 2;
-function nearest() { let best = 0, d = 1e9; items.forEach((li, i) => { const x = Math.abs(middle(li) - road.scrollLeft); if (x < d) { d = x; best = i; } }); return best; }
+let mids = [];
+const nearest = () => mids.reduce((b, m, i) => (Math.abs(m - road.scrollLeft) < Math.abs(mids[b] - road.scrollLeft) ? i : b), 0);
+// the stones stand along the brow of a hill, and the one in front of you is the closest
+function brow() {
+  const W = road.clientWidth, x = road.scrollLeft, sw = items[0].offsetWidth, drop = $(".verge").clientHeight * .4;
+  mids.forEach((m, i) => {
+    const d = (m - x) / (W / 2); if (Math.abs(d) > 1.35) return;
+    const near = Math.max(0, 1 - Math.abs(m - x) / (sw * 1.25)), n = near * near * (3 - 2 * near);
+    items[i].style.transform = `translate(${(d * sw * .16 * (1 - n) * 4 * Math.min(1, Math.abs(m - x) / sw)).toFixed(1)}px,${(d * d * drop).toFixed(1)}px) rotate(${(d * 7).toFixed(2)}deg) scale(${(.8 + n * .42).toFixed(3)})`;
+    items[i].style.zIndex = near > .5 ? 2 : 1;
+  });
+  $("#lane").style.strokeDashoffset = x;
+}
+const survey = () => { mids = items.map(middle); if (mids[1]) brow(); };
+/* what the light is doing, in words */
+const LIGHT = [[.06, "Before dawn on"], [.2, "First light on"], [.38, "Morning on"], [.6, "Midday over"], [.77, "Long gold light on"], [.9, "Last light on"], [2, "Stars over"]];
+let said = 0;
+function hourLine(t) { const el = $("#hour"), text = `${LIGHT.find((x) => t.hour < x[0])[1]} ${t.name}`; el.classList.remove("in"); clearTimeout(said); said = setTimeout(() => { el.textContent = text; el.classList.add("in"); }, 380); }
 function slideTo(i, smooth = true) { i = clamp(i, 0, ROAD.length - 1); road.scrollTo({ left: middle(items[i]), behavior: smooth && !CALM.matches ? "smooth" : "instant" }); if (!smooth) pass(i, true); }
 let raf = 0;
-road.addEventListener("scroll", () => { raf ||= requestAnimationFrame(() => { raf = 0; pass(nearest()); }); }, { passive: true });
+road.addEventListener("scroll", () => { raf ||= requestAnimationFrame(() => { raf = 0; brow(); pass(nearest()); }); }, { passive: true });
 road.addEventListener("click", (e) => {
   const li = e.target.closest("li"); if (!li) return; const i = items.indexOf(li);
   if (dragged) { e.preventDefault(); return; }
@@ -62,7 +83,7 @@ road.addEventListener("pointerdown", (e) => {
   addEventListener("pointermove", move); addEventListener("pointerup", up);
 });
 road.addEventListener("dragstart", (e) => e.preventDefault());
-addEventListener("resize", () => { if (!openId) slideTo(on, false); });
+addEventListener("resize", () => { if (!openId) { survey(); slideTo(on, false); } });
 
 /* ----------------------------------------------------------- the finder */
 const F = { q: $("#q"), month: $("#month"), days: $("#days"), where: $("#where"), pillar: null };
@@ -70,7 +91,12 @@ F.month.innerHTML = `<option value="">Any month</option>` + MONTHS.map((m, i) =>
 const areas = {}; ROAD.forEach((t) => { (areas[t.group] ||= new Set()).add(t.area); });
 F.where.innerHTML += ["India", "Nepal", "Around the world"].map((g) => `<optgroup label="${g}"><option value="g:${g}">All of ${g === "Around the world" ? "the rest of the world" : g}</option>${[...areas[g]].sort().map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("")}</optgroup>`).join("");
 $("#levels").innerHTML = LEVELS.map(([k, n]) => `<label class="${k}"><input type="checkbox" id="lv-${k}" value="${k}"><i class="pip"></i>${n}</label>`).join("");
-const profile = (t) => { const d = t.prof.map((a, i) => `${(i / 59 * 200).toFixed(1)},${(100 - a / 8849 * 98).toFixed(1)}`).join("L"); return `<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,100L${d}L200,100Z"/><path d="M${d}"/></svg>`; };
+// Every result is a ridge cut from the trail's real climb. Stacked, they make one landscape: pale and far at the top, dark and near below.
+const HILLS = [[0, 250, 226, 206], [.2, 243, 189, 152], [.42, 222, 129, 128], [.6, 158, 82, 140], [.78, 84, 52, 122], [1, 33, 25, 74]];
+const hill = (f) => { let i = 0; while (i < HILLS.length - 2 && f > HILLS[i + 1][0]) i++; const a = HILLS[i], b = HILLS[i + 1], k = (f - a[0]) / (b[0] - a[0]); return [1, 2, 3].map((j) => Math.round(a[j] + (b[j] - a[j]) * k)); };
+const bright = (c) => { const [r, g, b] = c.map((v) => (v /= 255) <= .04 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+const relief = (t) => Math.max(...t.prof) - Math.min(...t.prof);
+const ridge = (t) => { const lo = Math.min(...t.prof), k = (26 + 66 * Math.min(1, relief(t) / 3200)) / Math.max(60, relief(t)); return `<svg viewBox="0 0 590 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,101L${t.prof.map((a, i) => `${i * 10},${(96 - (a - lo) * k).toFixed(1)}`).join("L")}L590,101Z"/></svg>`; };
 const plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 ROAD.forEach((t) => { t.find = plain([t.name, t.area, t.group, t.local?.[1] || "", ...t.stops].join(" | ")); });
 let all = false;
@@ -83,15 +109,28 @@ function filter() {
   const G = ["India", "Nepal", "Around the world"], rank = (t) => (t.months >> now & 1 ? 0 : 10) + G.indexOf(t.group) + (t.level === "expedition" ? 20 : 0);
   hit.sort((a, b) => (busy ? 0 : rank(a) - rank(b)) || b.alt - a.alt);
   const show = all || busy ? hit : hit.slice(0, 12);
-  $("#count").innerHTML = `<span>${busy ? `${hit.length} ${hit.length === 1 ? "trail" : "trails"}${F.pillar != null ? ` that teach “${esc(PILLARS[F.pillar][0])}”` : ""}` : `In season now, in ${MONTHS[now]}, first`}</span>${busy ? `<button type="button" id="clear">Clear</button>` : ""}<small>Every profile is drawn to one scale, from sea level to the top of Everest.</small>`;
-  $("#list").innerHTML = show.map((t) => `<li><a class="${t.level}" href="#${t.id}"><i class="pip"></i><span><strong>${esc(t.name)}</strong><span>${esc(t.area)}<br>${dayText(t.days)}, ${num(t.alt)} m</span></span>${profile(t)}</a></li>`).join("") || `<li class="none">No trail fits all of that. Try more days or another month.</li>`;
+  $("#count").innerHTML = `<span>${busy ? `${hit.length} ${hit.length === 1 ? "trail" : "trails"}${F.pillar != null ? ` that teach “${esc(PILLARS[F.pillar][0])}”` : ""}` : `In season now, in ${MONTHS[now]}, first`}</span>${busy ? `<button type="button" id="clear">Clear</button>` : ""}<small>Each ridge is that trail’s real climb, start to finish.</small>`;
+  let prev = [251, 236, 226];
+  $("#list").innerHTML = show.map((t, i) => {
+    const c = hill(show.length < 2 ? .8 : (i + (12 - Math.min(12, show.length)) * .5) / (show.length - 1 + (12 - Math.min(12, show.length)) * .5)), li = `<li class="rv" style="--back:rgb(${prev});--c:rgb(${c});--i:${i % 12}"><a class="${t.level}${bright(c) < .2 ? " night" : ""}" href="#${t.id}">${ridge(t)}<span class="row"><i class="pip"></i><strong>${esc(t.name)}</strong><span>${esc(t.area)}</span><span>${dayText(t.days)}</span><b>${num(t.alt)} m</b></span></a></li>`;
+    prev = c; return li;
+  }).join("") || `<li class="none">No ridge fits all of that. Try more days or another month.</li>`;
+  $("#finder").style.setProperty("--near", hit.length ? `rgb(${prev})` : "rgb(33,25,74)"); reveal($$("#list .rv"));
   $("#more").hidden = show.length === hit.length;
 }
 $("#filters").addEventListener("input", filter); $("#filters").addEventListener("submit", (e) => { e.preventDefault(); $("#list").scrollIntoView({ block: "start" }); });
 function clear() { $("#filters").reset(); F.pillar = null; filter(); }
 $("#count").addEventListener("click", (e) => { if (e.target.id === "clear") clear(); });
 $("#more").onclick = () => { all = true; filter(); };
-$("#signs").innerHTML = PILLARS.map(([n, x], i) => `<li><div class="board"><h3>${n}</h3><p>${x}</p><a href="#finder" data-pillar="${i}">${ROAD.filter((t) => t.pillar === i).length} trails that teach it</a></div></li>`).join("");
+const ART = [
+  `<path class="f sky" d="M46 46c-12 0-19-8-17-18 2-9 11-13 19-10 4-12 24-15 32-4 9-6 24-1 24 12 9 2 12 20-3 20Z"/><path d="m44 58-7 15M62 58l-7 15M80 58l-7 15M98 58l-7 15"/><path class="f" d="M134 84c-6-13-3-27 6-28 9 0 11 13 5 27Zm2 6 10-1c2 8-1 13-5 13s-6-5-5-12ZM166 58c-3-13 2-26 11-25 9 2 8 16 0 28Zm0 6 10 2c0 8-4 13-8 12s-4-7-2-14Z"/>`,
+  `<path class="f snow" d="M100 8 178 104H22Z"/><path d="M100 8 78 34l12-4 10 8 9-9 13 5Z" fill="#fffaf0"/><path class="way" d="M34 98c40-2 112-2 112-12S62 82 62 72s62 0 62-10-40-2-40-12 30 0 26-12-8-10-10-20"/><path class="f red" d="M58 66a5 5 0 1 1 .1 0M52 82l2-13h8l3 13"/>`,
+  `<path class="f red" d="M66 40c0-20 68-20 68 0v54c0 8-68 8-68 0Z"/><path class="f sky" d="M74 66h52v30H74Z"/><path class="f snow" d="M70 20c0-9 60-9 60 0s-60 9-60 0Z"/><path d="M86 26V12q14-8 28 0v14M66 48H54v36h12M134 48h12v36h-12M92 66v10h16V66M84 40h32"/>`,
+  `<path class="f snow" d="M8 104 188 22v82Z"/><path class="way" d="M52 66q24 6 44-20t46-22"/><path class="f red" d="M52 52a6 6 0 1 1 .1 0M45 80l2-26h10l4 22"/><path class="f sky" d="M97 32a6 6 0 1 1 .1 0M90 60l2-26h10l4 21"/><path class="f yel" d="M143 11a6 6 0 1 1 .1 0M136 40l2-27h10l4 20"/><path d="m64 48 4 28M110 28l4 26M155 8l4 26"/>`,
+  `<path d="M14 100 26 10M186 100 174 10M26 14q74 46 148 0"/><path class="f sky" d="m40 21 21 8-3 26-22-7Z"/><path class="f snow" d="m66 31 21 4-1 26-22-3Z"/><path class="f red" opacity=".75" d="m92 36 20-1 2 26-22 1Z"/><path class="f grn" opacity=".5" d="m117 34 20-5 4 26-21 5Z"/><path class="f" opacity=".25" d="m142 27 19-8 6 25-20 8Z"/><path d="m60 74 3 6M92 82l2 7M126 78l3 8M152 70l5 7" opacity=".6"/>`,
+  `<path class="f red" d="M62 74a38 38 0 0 1 76 0Z"/><path d="M100 22V8M66 34 56 24M134 34l10-10M48 60l-14-5M152 60l14-5"/><path class="f snow" d="M4 104 46 62l20 16 30-24 34 28 24-16 42 38Z"/><path class="f yel" d="M86 84h30v14q0 8-15 8t-15-8ZM116 88q11 0 8 8-3 5-9 3"/><path d="M94 78q-5-6 0-11M106 78q-5-6 0-11"/>`,
+];
+$("#signs").innerHTML = PILLARS.map(([n, x], i) => `<li class="rv"><div class="board"><svg class="art" viewBox="0 0 200 110" aria-hidden="true">${ART[i]}</svg><h3>${n}</h3><p>${x}</p><a href="#finder" data-pillar="${i}">${ROAD.filter((t) => t.pillar === i).length} trails that teach it</a></div></li>`).join("");
 $("#signs").addEventListener("click", (e) => { const a = e.target.closest("[data-pillar]"); if (!a) return; clear(); F.pillar = +a.dataset.pillar; filter(); });
 filter();
 
@@ -116,7 +155,7 @@ function write(t, info, plan, feel) {
     ${t.local ? `<p class="local" lang="${t.local[0]}">${esc(t.local[1])}</p>` : ""}<h1 tabindex="-1">${esc(t.name)}</h1><p class="sub">${esc(info.subtitle)}</p><p>${esc(info.intro)}</p>
     <dl class="facts ${t.level}"><div><dt>Where</dt><dd>${esc(info.region)}</dd></div><div><dt>How long</dt><dd>${esc(st.duration)}</dd></div><div><dt>How hard</dt><dd><i class="pip"></i>${esc(st.difficulty)}</dd></div><div><dt>How high</dt><dd>${esc(st.maxAlt)}</dd></div><div><dt>How far</dt><dd>${esc(st.distance)}</dd></div><div><dt>When</dt><dd>${esc(st.season)}</dd></div></dl>
     <div class="acts"><button type="button" class="big" data-play>Start walking</button>${p ? `<button type="button" class="big plain" data-plan>Plan the trip</button>` : ""}</div></section>`;
-  html += S.map((s, i) => `<section class="stop${s.summit ? " summit" : ""}" data-stop="${i}"><div class="post"><p class="day">${s.day ? `Day<b>${s.day}</b>` : `Stop<b>${i + 1}</b>`}</p><div><h2>${esc(s.name)}</h2><p>${num(s.alt)} m<span class="km"></span></p></div></div>
+  html += S.map((s, i) => `<section class="stop rv${s.summit ? " summit" : ""}" data-stop="${i}"><div class="post"><p class="day">${s.day ? `Day<b>${s.day}</b>` : `Stop<b>${i + 1}</b>`}</p><div><h2>${esc(s.name)}</h2><p>${num(s.alt)} m<span class="km"></span></p></div></div>
     <p>${esc(s.text)}</p>${f[s.name] ? `<dl class="feel"><div><dt>In the body</dt><dd>${esc(f[s.name][0])}</dd></div><div><dt>In the mind</dt><dd>${esc(f[s.name][1])}</dd></div></dl>` : ""}<ul class="shots" hidden></ul></section>`).join("");
   html += `<section class="end"><div class="board"><p><small>What this trail teaches</small></p><h3>${esc(info.lesson[0])}</h3><p>${esc(info.lesson[1])}</p></div>`;
   if (p) {
@@ -131,26 +170,27 @@ function write(t, info, plan, feel) {
 async function open(id) {
   const t = byId[id];
   if (!openId) homeY = scrollY;
-  stop(); openId = id; T = null; S = []; marks = [];
+  stop(); openId = id; clearTimeout(settle); T = null; S = []; marks = [];
+  await mist.cover(t.name, t.local?.[1], t.local?.[0]); if (openId !== id) return;
   $("#home").hidden = true; $("#walk").hidden = false; story.innerHTML = ""; scrollTo(0, 0);
   $("#read").innerHTML = ""; $("#dock").style.visibility = "hidden"; $("#straight").hidden = true;
   document.title = `${t.name} trek in 3D · Social Himalayan Stoics`;
-  if (land) { land.close(); land.mount(pane); land.visible = true; land.mode = "walk"; land.active = null; land.morph.visible = land.roadLine.visible = land.roadCase.visible = false; land.dirty = 3; }
+  if (land) { land.close(); land.mount(pane); land.visible = true; land.mode = "walk"; land.active = null; land.morph.visible = land.roadLine.visible = land.roadCase.visible = false; land.goal.hour = land.now.hour = .06; land.pace = 3; land.dirty = 3; }
   wait.textContent = "Raising the ground…";
   try {
     const [treks, man, plan, feel] = await lookup(); if (openId !== id) return;
-    const info = treks.treks.find((x) => x.id === id);
-    write(t, info, plan, feel); $("h1", story).focus({ preventScroll: true }); track(`begin/${id}`); shots(id);
-    if (!land) { wait.textContent = "The 3D ground needs WebGL, which this browser has switched off."; return; }
+    const info = treks.treks.find((x) => x.id === id); mist.say(info.lesson[0]);
+    write(t, info, plan, feel); $("#story h1").focus({ preventScroll: true }); track(`begin/${id}`); shots(id);
+    if (!land) { wait.textContent = "The 3D ground needs WebGL, which this browser has switched off."; mist.clear(); reveal($$(".rv", story)); return; }
     const got = await land.open(id, man[id], info, () => openId === id); if (!got || openId !== id) return;
     T = got; wait.textContent = ""; T.stops.forEach((s, i) => { const e = $(`[data-stop="${i}"] .km`); if (e) e.textContent = i ? `, ${km(s.km)} km in` : ", the start"; });
-    plot(); measure(); read();
-  } catch (e) { console.warn(e); if (openId === id) wait.textContent = "This trail didn’t load. Check your connection and try again."; }
+    plot(); measure(); land.hold = true; await mist.clear(); if (openId !== id) return; land.hold = false; read(); reveal($$(".rv", story));
+  } catch (e) { console.warn(e); if (openId === id) { wait.textContent = "This trail didn’t load. Check your connection and try again."; mist.clear(0); } }
 }
 function home(anchor) {
-  if (openId) { stop(); openId = null; T = null; $("#walk").hidden = true; $("#home").hidden = false; document.title = title; story.innerHTML = "";
-    if (land) { land.road(); land.mount($("#hero-view")); }
-    slideTo(on < 0 ? ROAD.findIndex((t) => t.id === FIRST) : on, false); if (!anchor) scrollTo(0, homeY); }
+  if (openId) { mist.drop(); if (land) land.hold = false; stop(); openId = null; T = null; $("#walk").hidden = true; $("#home").hidden = false; document.title = title; story.innerHTML = "";
+    if (land) { land.road(); land.pace = 1.5; land.mount($("#hero-view")); } survey();
+    slideTo(on < 0 ? START : on, false); if (!anchor) scrollTo(0, homeY); }
   if (anchor) $(anchor)?.scrollIntoView();
 }
 const title = document.title;
@@ -173,6 +213,8 @@ function read() {
   const y = scrollY, p = where(y), n = marks.length - 1;
   land.goal.p = p;
   land.goal.over = y < marks[0].y ? clamp((marks[0].y - y) / Math.max(1, marks[0].y - marks.start), 0, 1) : clamp((y - marks.end + 120) / 200, 0, 1);
+  // the walk is one long day: it starts at sunrise, the summit gets the afternoon, and the last pages are read by starlight
+  const late = clamp((y - marks.end) / (innerHeight * .9), 0, 1); land.goal.hour = p > 0 ? .15 + p * .69 + late * .15 : .13;
   let i = 0; while (i < n && y >= marks[i + 1].y - 140) i++;
   const act = land.goal.over > .6 ? null : i; if (land.active !== act) { land.active = act; }
   land.dirty = 2; $("#dock").style.visibility = "visible";
@@ -184,7 +226,7 @@ let plotY = () => 50;
 function plot() {
   const lo = Math.min(...T.alt), hi = Math.max(...T.alt), pad = Math.max(0, 400 - (hi - lo)) / 2; plotY = (a) => 88 - (a - lo + pad) / (hi - lo + pad * 2) * 80;
   const n = 240, d = Array.from({ length: n + 1 }, (_, i) => `${(i / n * 1000).toFixed(1)},${plotY(land.altAt(i / n)).toFixed(1)}`).join("L");
-  $("#plot").innerHTML = `<defs><clipPath id="cut"><rect width="0" height="100"/></clipPath></defs><path class="a" d="M0,100L${d}L1000,100Z"/><path class="b" clip-path="url(#cut)" d="M0,100L${d}L1000,100Z"/>${T.stops.map((s) => `<path class="t" d="M${s.p * 1000},${plotY(s.alt)}V100"/>`).join("")}<path class="c" d="M${d}"/>`;
+  $("#plot").innerHTML = `<defs><linearGradient id="dayfill">${[.13, .3, .5, .7, .83, .9].map((h, i) => `<stop offset="${i / 5}" stop-color="${css(hour(h).low)}"/>`).join("")}</linearGradient><clipPath id="cut"><rect width="0" height="100"/></clipPath></defs><path class="a" d="M0,100L${d}L1000,100Z"/><path class="b" clip-path="url(#cut)" d="M0,100L${d}L1000,100Z"/>${T.stops.map((s) => `<path class="t" d="M${s.p * 1000},${plotY(s.alt)}V100"/>`).join("")}<path class="c" d="M${d}"/>`;
 }
 let tickRaf = 0;
 addEventListener("scroll", () => { if (openId) tickRaf ||= requestAnimationFrame(() => { tickRaf = 0; read(); }); else seen(); }, { passive: true });
@@ -258,7 +300,7 @@ box.addEventListener("click", (e) => { if (e.target.tagName === "FIGURE") box.cl
 box.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") flip(-1); if (e.key === "ArrowRight") flip(1); });
 
 /* ------------------------------------------------- addresses: #everest opens a trail, #finder a section */
-function seen() { if (land) land.visible = scrollY < innerHeight; }
+function seen() { if (land) land.visible = scrollY < innerHeight * 1.05; }
 function route() {
   let h = location.hash.slice(1); h = { idea: "believe", world: "finder", trails: "finder", "journey-start": "finder" }[h] || h;   // sections of the earlier site
   if (byId[h]) { if (h !== openId) open(h); } else home(["finder", "believe", "about", "top"].includes(h) && (!openId || h !== "top") ? `#${h}` : null);
@@ -266,8 +308,20 @@ function route() {
 // trail links in the footer have plain pages for search engines; here they open in place
 document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="treks/"]'), id = a?.getAttribute("href").split("/")[1]; if (byId[id] && !e.metaKey && !e.ctrlKey) { e.preventDefault(); location.hash = id; } });
 addEventListener("hashchange", route);
+/* the page takes its paper and its hill from the hour in the scene */
+let toned = -1;
+function tone(h) {
+  if (Math.abs(h - toned) < .003) return; toned = h; const k = hour(h), st = document.documentElement.style, dim = (c, f) => css(c.map((v, i) => v * f + [.05, .04, .12][i] * (1 - f)));
+  st.setProperty("--paper", css(k.paper)); st.setProperty("--hill", dim(k.haze.map((v, i) => v * k.shade[i]), .34)); st.setProperty("--stone", css(k.paper.map((v, i) => Math.min(1, v * (.72 + .28 * Math.min(1, k.light[i]))))));
+}
+if (land) land.onframe = (n) => tone(n.hour); else tone(.13);
+flags($("#flags")); fire($("#about"));
+reveal($$(".rv:not(#list *)"));
+survey(); addEventListener("load", () => { if (!openId) survey(); }); document.fonts?.ready.then(() => { if (!openId) survey(); });
+if (land) { land.pace = 5; }
+requestAnimationFrame(() => $("#home").classList.add("woke"));
 land?.mount($("#hero-view"));
-slideTo(ROAD.findIndex((t) => t.id === FIRST), false);
+slideTo(START, false);
 const asked = new URLSearchParams(location.search).get("trek");      // older shared links
 if (byId[asked] && !location.hash) history.replaceState(null, "", `${location.pathname}#${asked}`);
 route();

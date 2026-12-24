@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Himalayan Treks in 3D: 66 trail routes on a 3D map · Social Himalayan Stoics</title>
-  <meta name="claude:search" content="The website of Social Himalayan Stoics: 66 mountain trails on real 3D ground. A road of painted milestones, one per trail, runs along the foot of the first screen; sliding along it raises each mountain in turn. Opening a trail shows a 3D map with a walker who follows the reader's scroll, stop by stop, with day, altitude, photos, permits and a packing list. Looks like a Himalayan mountain road: whitewashed stones with yellow caps, clear blue sky, black painted lettering." />
-  <meta name="theme-color" content="#3d9edb" />
+  <meta name="claude:search" content="The website of Social Himalayan Stoics: 66 mountain trails on real 3D ground, told as one day in the mountains. The page opens before dawn, sunlight runs down a painted 3D peak, trails are listed as layered ridges, prayer flags blow at dusk, and it ends at a campfire under stars. Opening a trail shows a 3D map with a walker who follows the reader's scroll from sunrise to night, stop by stop, with day, altitude, photos, permits and a packing list." />
+  <meta name="theme-color" content="#1c2263" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="description" content="Walk 66 Himalayan treks on an interactive 3D map built from real elevation data: Everest Base Camp, Annapurna, Kedarkantha, Hampta Pass, Kashmir Great Lakes and more. Trail routes, altitudes, trek days, best seasons and permits, from Social Himalayan Stoics." />
   <link rel="canonical" href="https://mridhul1007.github.io/himalayan-treks-3d/" />
@@ -28,6 +28,7 @@
   <link rel="alternate" type="text/plain" title="Site summary for AI tools" href="llms.txt" />
   <link rel="sitemap" type="application/xml" href="sitemap.xml" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Social Himalayan Stoics", "slogan": "Unshaken, together.", "url": "https://mridhul1007.github.io/himalayan-treks-3d/", "logo": "https://mridhul1007.github.io/himalayan-treks-3d/favicon.svg", "@id": "https://mridhul1007.github.io/himalayan-treks-3d/#org"}, {"@type": "WebSite", "name": "Social Himalayan Stoics", "url": "https://mridhul1007.github.io/himalayan-treks-3d/", "@id": "https://mridhul1007.github.io/himalayan-treks-3d/#website", "publisher": {"@id": "https://mridhul1007.github.io/himalayan-treks-3d/#org"}, "description": "66 Himalayan and world treks on interactive 3D maps built from real elevation data."}, {"@type": "WebApplication", "@id": "https://mridhul1007.github.io/himalayan-treks-3d/#app", "name": "Himalayan Treks in 3D", "url": "https://mridhul1007.github.io/himalayan-treks-3d/", "description": "An interactive 3D map of 66 treks in India, Nepal and around the world. Pick a trail to fly its route camp to camp over real elevation data, with each stop's altitude, trek day and distance, the best season, permits and a packing list.", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript and WebGL", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "image": "https://mridhul1007.github.io/himalayan-treks-3d/assets/og.jpg", "publisher": {"@id": "https://mridhul1007.github.io/himalayan-treks-3d/#org"}, "keywords": "Himalayan treks, 3D trek map, trail routes, Everest Base Camp, Annapurna, Uttarakhand treks, Himachal treks, Nepal trekking", "about": [{"@type": "Thing", "name": "Trekking in the Himalayas"}, {"@type": "Place", "name": "Himalayas"}], "hasPart": {"@type": "CollectionPage", "name": "All 66 trails", "url": "https://mridhul1007.github.io/himalayan-treks-3d/treks/"}}]}</script>
+  <link rel="preload" href="assets/fonts/yatra-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/site.css" />
 </head>
@@ -44,21 +45,27 @@
       <section class="hero" id="top">
         <div class="view" id="hero-view"></div>
         <div class="say">
-          <h1>Walk it here first.</h1>
-          <p>66 treks across the Himalaya and beyond, on real 3D ground. Slide along the road and pick a milestone.</p>
+          <h1 aria-label="Walk it here first."><span>Walk</span> <span>it</span> <span>here</span> <span>first.</span></h1>
+          <p>66 trails, from a glen in Scotland to the roof of the world. Slide along the road. The higher you go, the later in the day it gets.</p>
+          <p class="hour" id="hour"></p>
         </div>
         <div class="road">
           <ul class="stones" id="stones" aria-label="Trails, from the lowest to the highest"></ul>
-          <div class="tar">
-            <button type="button" class="step" id="prev" aria-label="Previous trail"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
-            <a class="go" id="go" href="#kedarkantha">Walk Kedarkantha</a>
-            <button type="button" class="step" id="next" aria-label="Next trail"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+          <div class="verge">
+            <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="hill" d="M0 40Q500-40 1000 40V100H0Z"/><path class="lane" id="lane" d="M0 62Q500-18 1000 62"/></svg>
+            <div class="tar">
+              <button type="button" class="step" id="prev" aria-label="Previous trail"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+              <a class="go" id="go" href="#kedarkantha">Walk Kedarkantha</a>
+              <button type="button" class="step" id="next" aria-label="Next trail"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+            </div>
           </div>
         </div>
       </section>
 
       <section class="finder" id="finder">
-        <h2>Find a trail that fits you</h2>
+        <svg class="cloud" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74C90 30 170 66 250 48S420 6 520 40s150 14 240-8 150 34 240 20 130-30 200-6V120H0Z" opacity=".35"/><path d="M0 92C120 56 200 88 320 70s170-34 280-6 180 10 270-8 200 30 330 8V120H0Z" opacity=".55"/><path d="M0 108c140-30 260-6 380-18s210-20 320 0 220 2 300-8 130 14 200 6v34H0Z"/></svg>
+        <h2 class="rv">Which ridge is yours?</h2>
+        <p class="lede rv">Tell us when you can go and how long you have. The hills that fit stay standing.</p>
         <form class="filters" id="filters" role="search">
           <label class="f-q"><span>Trail, village or country</span><input type="search" id="q" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Try “lake” or “Namche”" /></label>
           <label><span>Going in</span><select id="month"></select></label>
@@ -68,26 +75,27 @@
         </form>
         <p class="count" id="count" aria-live="polite"></p>
         <ul class="list" id="list"></ul>
-        <button type="button" class="more" id="more">Show all trails</button>
+        <div class="more-row"><button type="button" class="more" id="more">Show all 66 ridges</button></div>
       </section>
 
       <section class="believe" id="believe">
-        <h2>Six signs we walk by</h2>
-        <p class="lede">Mountain roads in India are lined with painted signs that tell you to slow down. These are ours. Each trail teaches one of them.</p>
+        <div class="flags" id="flags"></div>
+        <h2 class="rv">Six signs we walk by</h2>
+        <p class="lede rv">Mountain roads in India are lined with painted signs that tell you to slow down. These are ours. Each trail teaches one of them.</p>
         <ul class="signs" id="signs"></ul>
       </section>
 
       <section class="about" id="about">
-        <h2>We’re not monks on a summit. We’re people in the middle of real lives, getting steadier side by side.</h2>
-        <div>
+        <h2 class="rv">We’re not monks on a summit. We’re people in the middle of real lives, getting steadier side by side.</h2>
+        <div class="who rv">
           <p>Social Himalayan Stoics is a community for people who want to live with the steadiness of the mountains: rooted, unhurried and hard to shake.</p>
           <p>We bring together the practical philosophy of the Stoics and the quiet resilience of Himalayan life, and we practise it in company, on trails, around fires and in honest conversation.</p>
         </div>
+        <p class="sign-off rv">The mountain doesn’t hurry.</p>
       </section>
     </main>
 
     <footer>
-      <p class="sign-off">The mountain doesn’t hurry.</p>
       <!-- trails:start -->
       <nav class="all-trails" aria-labelledby="all-trails-h">
         <h2 id="all-trails-h">66 Himalayan and world treks, mapped in 3D</h2>
@@ -125,9 +133,11 @@
     <main id="story"></main>
     <div class="dock" id="dock">
       <button type="button" id="play" aria-label="Walk the trail for me"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 2.5v11l9-5.500Z"/><path class="i-stop" d="M4 3h3v10H4ZM9 3h3v10H9Z"/></svg></button>
-      <div class="prof"><p id="read"></p><div class="plot"><svg id="plot" preserveAspectRatio="none" viewBox="0 0 1000 100" aria-hidden="true"></svg><i id="pin"></i><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Where you are on the trail" /></div></div>
+      <div class="prof"><p id="read"></p><div class="plot"><svg id="plot" class="daylight" preserveAspectRatio="none" viewBox="0 0 1000 100" aria-hidden="true"></svg><i id="pin"></i><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Where you are on the trail" /></div></div>
     </div>
   </div>
+
+  <div id="veil" hidden aria-hidden="true"><i></i><i></i><i></i><div><p class="v-local"></p><p class="v-name"></p><p class="v-say"></p></div></div>
 
   <dialog id="photo"><figure><img alt="" /><figcaption></figcaption></figure><button type="button" class="p-prev" aria-label="Previous photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" class="p-next" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><button type="button" class="p-close">Close</button></dialog>
 

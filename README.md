@@ -6,7 +6,7 @@
 
 ## The design
 
-The look comes from Himalayan roads: whitewashed milestones with painted caps, yellow signs in black lettering, tar and a clear sky.
+The site is one day in the mountains. The home page opens before dawn, sunlight runs down the peak, the trail finder is a stack of painted ridges, prayer flags blow at dusk and it ends at a fire under stars. Opening a trail does the same: you set out at sunrise and read the packing list at night. `js/hours.js` holds the colours of every hour; `js/scenes.js` draws the flags, the fire and the mist. Lettering is Yatra One, drawn after India's hand-painted signs, with Kalam for handwritten notes (both SIL OFL).
 
 - **The road.** The first screen is a road with one milestone per trail, lowest to highest. Sliding along it (swipe, drag, arrows, keyboard) makes the ground behind rise and fall into that trail's mountain. The cap colour is the difficulty: green easy, yellow moderate, orange hard, black expedition.
 - **The finder.** All 66 trails filtered by name or village, month, days, place and difficulty, each with its height profile drawn to one common scale.

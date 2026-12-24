@@ -5,6 +5,7 @@ import * as THREE from "../vendor/three/three.module.min.js";
 import { Line2 } from "../vendor/three/lines/Line2.js";
 import { LineGeometry } from "../vendor/three/lines/LineGeometry.js";
 import { LineMaterial } from "../vendor/three/lines/LineMaterial.js";
+import { hour } from "./hours.js";
 
 const EXAG = 1.3, SPAN = 20;            // vertical exaggeration; every trail's longer side is 20 units
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -19,28 +20,64 @@ const getHeights = async (url) => new Uint16Array(await get(url, "arrayBuffer"))
 
 /* ------------------------------------------------------------- the ground */
 // The sky is the same function in the backdrop and in the far ground, so mountains dissolve into it without a seam.
+// It is painted in layers: a graded sky with brush streaks, a sun or moon, and three far ridges, each paler than the last.
 const SKY = `
-  uniform vec2 res; uniform vec3 skyTop; uniform float horizon;
-  vec3 sky(){ float y = gl_FragCoord.y / res.y; return mix(vec3(1.), skyTop, smoothstep(horizon, 1.25, y)); }`;
-// Toward its edges the model turns back into the map it came from: colour fades, brown contour lines stay a little longer.
-const GROUND = `
-  uniform float near; uniform float far; uniform float every;
-  varying vec2 vUv; varying float vAlt; varying float vDist;
-  ${SKY}
-  float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+  uniform vec2 res; uniform float horizon, time, night, pan; uniform vec3 top, mid, low, haze, light, shade; uniform vec2 sun;
+  float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
   float grain(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1,0)), f.x), mix(hash(i + vec2(0,1)), hash(i + vec2(1,1)), f.x), f.y); }
+  float fbm(vec2 p){ return grain(p) * .55 + grain(p * 2.1 + 7.) * .28 + grain(p * 4.3 + 3.) * .17; }
+  vec3 sky(){
+    vec2 u = gl_FragCoord.xy / res; float asp = res.x / res.y, x = u.x * asp;
+    float y = (u.y - horizon) / (1. - horizon);
+    float stroke = fbm(vec2(x * 1.6 + pan, u.y * 26.)) - .5;
+    float g = y + stroke * .16;
+    vec3 c = mix(low, mid, smoothstep(.0, .5, g)); c = mix(c, top, smoothstep(.36, 1., g));
+    vec2 d = (u - vec2(sun.x, horizon + sun.y * (1. - horizon))) * vec2(asp, 1.); float r = length(d);
+    float day = 1. - night;
+    c += (light * .5) * exp(-r * 3.2) * day * .55;
+    // long thin clouds, lit from below
+    float k = smoothstep(.56, .8, fbm(vec2(x * 1.1 + pan + time * .006, u.y * 7. - time * .002))) * smoothstep(.02, .3, y) * smoothstep(1.1, .5, y);
+    c = mix(c, mix(low, vec3(1.), .25) , k * .5 * (1. - night * .75));
+    c = mix(c, mix(low, vec3(1., .96, .86), .82), smoothstep(.062, .056, r + stroke * .004) * day);
+    vec2 md = (u - vec2(.8, .8)) * vec2(asp, 1.); c = mix(c, vec3(.96, .95, .88), smoothstep(.034, .031, length(md)) * smoothstep(.034, .040, length(md + vec2(.016, -.010))) * smoothstep(.6, 1., night));
+    for (int i = 0; i < 3; i++) {
+      float f = float(i), X = x * (1.5 + f * .7) + pan * (1. + f * .8) + f * 13.7;
+      float peak = 1. - abs(grain(vec2(X, f)) * 2. - 1.); 
+      float h = horizon + (.17 - f * .055) * (.35 + peak) * (1. - horizon) + (grain(vec2(X * 5., f)) - .5) * .022 + (grain(vec2(X * 19., f)) - .5) * .007;
+      vec3 rc = mix(low, mix(haze * .75, shade * .62, .55), .30 + f * .17);
+      rc = mix(rc, haze, smoothstep(0., .14, h - u.y) * .75);
+      c = mix(c, rc, smoothstep(-.0016, .0016, h - u.y));
+    }
+    return c;
+  }`;
+// The ground is graded like gouache: a few flat tones with rough edges, warm where the sun reaches, blue-violet where it doesn't.
+const GROUND = `
+  uniform float near, far, line, mist;
+  varying vec2 vUv; varying float vH; varying float vDist;
+  ${SKY}
   vec3 ground(vec3 c){
-    // up close the picture runs out of detail, so a little scree and grass texture takes over
     float close = 1. - smoothstep(4., 15., vDist);
     if (close > 0.) c *= 1. + ((grain(vUv * 900.) - .5) * .2 + (grain(vUv * 2300.) - .5) * .22) * close;
-    vec2 q = abs(vUv - .5) * 2.;
-    float r = pow(pow(q.x, 5.) + pow(q.y, 5.), .2);
-    float body = 1. - smoothstep(.72, .9, r), paper = 1. - smoothstep(.86, .995, r);
-    float k = vAlt / every, w = fwidth(k);
-    float line = (1. - smoothstep(0., 1.3, abs(fract(k - .5) - .5) / max(w, 1e-4))) * (1. - smoothstep(.25, .6, w));
-    vec3 s = sky();
-    vec3 map = mix(s, vec3(.70, .43, .22), line * .6 * paper);
-    return mix(mix(map, c, body), s, smoothstep(near, far, vDist));
+    float lum = dot(c, vec3(.3, .59, .11));
+    float dab = grain(vUv * vec2(210., 150.)) * .6 + grain(vUv * vec2(520., 430.)) * .4 - .5;
+    float L = clamp(lum + dab * .13, 0., .999) * 6., tone = (floor(L) + smoothstep(.25, .75, fract(L)) + .15) / 6.;
+    c = mix(c, c * tone / max(lum, .04), .62);
+    c = mix(vec3(dot(c, vec3(.3, .59, .11))), c, 1.18);
+    // the edge of sunlight on the slope
+    float lit = smoothstep(line - .09, line + .09, vH + dab * .12), sunny = smoothstep(.14, .62, tone) * lit;
+    vec3 dark = c * shade + shade * .035, warm = c * light;
+    c = mix(dark, warm, sunny);
+    c += light * vec3(.30, .10, .06) * lum * lit * (1. - smoothstep(.0, .35, vH - line)) * step(-.35, line);
+    vec2 q = abs(vUv - .5) * 2.; float r = pow(pow(q.x, 4.) + pow(q.y, 4.), .25);
+    // mist lies in the valleys and over the edges of the sheet, and drifts
+    float drift = fbm(vUv * 7. + vec2(time * .018, -time * .007)) - .5;
+    float edge = smoothstep(.66, .97, r + drift * .34);
+    float low_ = mist * (1. - smoothstep(.02, .30, vH + drift * .5));
+    vec3 cloud = mix(haze, low, .22 + drift * .5);
+    c = mix(c, cloud, max(low_, 0.) * .85);
+    float away = max(smoothstep(near, far, vDist), smoothstep(.90, 1., r + drift * .12));
+    c = mix(c, cloud, edge);
+    return away > .001 ? mix(c, sky(), away) : c;
   }`;
 
 class Ground {
@@ -50,7 +87,7 @@ class Ground {
     this.S = SPAN / Math.max(this.W, this.H);
     this.sx = this.W * this.S; this.sz = this.H * this.S;
     let lo = 1e9; for (let i = 0; i < heights.length; i++) if (heights[i] < lo) lo = heights[i];
-    this.lo = lo; this.k = EXAG * this.S / 1000;
+    this.lo = lo; this.k = EXAG * this.S / 1000; let hi = 0; for (let i = 0; i < heights.length; i++) if (heights[i] > hi) hi = heights[i]; this.high = Math.max((hi - lo) * this.k, .01);
     this.y = new Float32Array(w * h);
     for (let i = 0; i < this.y.length; i++) this.y[i] = (heights[i] - lo) * this.k;
   }
@@ -72,26 +109,34 @@ export class Land {
     this.canvas.setAttribute("aria-hidden", "true");
     this.labelsEl = labels;
     this.gl = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true, powerPreference: "high-performance" });
-    this.gl.setPixelRatio(Math.min(devicePixelRatio, TOUCH ? 1.75 : 2));
+    this.gl.setPixelRatio(Math.min(devicePixelRatio, TOUCH ? 1.6 : 2));
     this.scene = new THREE.Scene();
     this.cam = new THREE.PerspectiveCamera(36, 1, .1, 200);
-    this.shared = { res: { value: new THREE.Vector2(1, 1) }, skyTop: { value: new THREE.Color().setRGB(.24, .62, .86, "") }, horizon: { value: .5 }, near: { value: 20 }, far: { value: 44 } };
+    this.shared = { res: { value: new THREE.Vector2(1, 1) }, horizon: { value: .5 }, near: { value: 20 }, far: { value: 44 }, time: { value: 0 }, pan: { value: 0 }, line: { value: 1 }, mist: { value: 0 }, night: { value: 1 }, sun: { value: new THREE.Vector2() } };
+    ["top", "mid", "low", "haze", "light", "shade"].forEach((k) => { this.shared[k] = { value: new THREE.Vector3() }; });
     const back = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: this.shared, depthTest: false, depthWrite: false,
-      vertexShader: "void main(){ gl_Position = vec4(position.xy, 1., 1.); }", fragmentShader: `${SKY} void main(){ gl_FragColor = vec4(sky(), 1.); }` }));
+      vertexShader: "void main(){ gl_Position = vec4(position.xy, 1., 1.); }", fragmentShader: `${SKY} void main(){ vec3 c = sky(); vec2 p = gl_FragCoord.xy / res.y * 95., i = floor(p); float s = hash(i), y = gl_FragCoord.y / res.y;
+        if (night > .05 && s > .955 && y > horizon + .17) { vec2 o = vec2(hash(i + 3.), hash(i + 9.)) * .7 + .15; c += vec3(1., .95, .85) * smoothstep(.16 * s, 0., length(fract(p) - o)) * night * (.55 + .45 * sin(time * 1.3 + s * 900.)) * smoothstep(horizon + .15, horizon + .4, y); }
+        gl_FragColor = vec4(c, 1.); }` }));
     back.frustumCulled = false; back.renderOrder = -10; this.scene.add(back);
-    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7a66, 2.2));
-    const sun = new THREE.DirectionalLight(0xfff0d8, 2); sun.position.set(-6, 6, 3); this.scene.add(sun);
+    this.soft = new THREE.HemisphereLight(0xffffff, 0x8a7a66, 2.2); this.scene.add(this.soft);
+    this.sun = new THREE.DirectionalLight(0xffffff, 2); this.sun.position.set(-6, 6, 3); this.scene.add(this.sun);
+    this.flock();
 
     this.small = new Map(); this.wanted = null; this.shown = null; this.queue = null;
     this.mode = "road"; this.labels = [];
-    this.now = { p: 0, over: 1, yaw: 0, zoom: 1 }; this.goal = { p: 0, over: 1, yaw: 0, zoom: 1 };
+    this.now = { p: 0, over: 1, yaw: 0, zoom: 1, hour: 0 }; this.goal = { p: 0, over: 1, yaw: 0, zoom: 1, hour: 0 }; this.pace = 3;
     this.head = 0; this.headGoal = 0; this.t = 0; this.visible = true; this.hold = false; this.dirty = 3;
     this.buildMorph();
     this.ro = new ResizeObserver(() => this.resize());
     this.canvas.addEventListener("webglcontextlost", (e) => e.preventDefault());
     this.canvas.addEventListener("webglcontextrestored", () => { this.dirty = 3; });
     let last = performance.now();
-    const loop = (t) => { requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000); last = t; if (this.visible && !this.hold && !document.hidden) this.tick(dt); };
+    const loop = (t) => {
+      requestAnimationFrame(loop); const gap = t - last, dt = Math.min(.05, gap / 1000); last = t;
+      // a slow device gets a slightly softer picture instead of a stuttering one
+      if (this.visible && gap < 400) { this.slow = (this.slow || 16) * .97 + gap * .03; if (this.slow > 30 && this.gl.getPixelRatio() > .9 && this.host && t > 6000) { this.gl.setPixelRatio(this.gl.getPixelRatio() * .82); this.resize(); this.slow = 16; } }
+      if (this.visible && !this.hold && !document.hidden) this.tick(dt); };
     requestAnimationFrame(loop);
   }
 
@@ -109,16 +154,16 @@ export class Land {
     const n = TOUCH ? 150 : 210, g = new THREE.PlaneGeometry(1, 1, n, n);
     const blank = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); blank.needsUpdate = true;
     const flat = this.heightTexture(new Float32Array(4), 2, 2);
-    this.mu = { ...this.shared, every: { value: 100 }, k: { value: 1 }, hA: { value: flat }, hB: { value: flat }, cA: { value: blank }, cB: { value: blank },
+    this.mu = { ...this.shared, k: { value: 1 }, hA: { value: flat }, hB: { value: flat }, cA: { value: blank }, cB: { value: blank },
       sA: { value: new THREE.Vector2(SPAN, SPAN) }, sB: { value: new THREE.Vector2(SPAN, SPAN) }, mA: { value: new THREE.Vector2(1, 0) }, mB: { value: new THREE.Vector2(1, 0) } };
     const m = new THREE.ShaderMaterial({ uniforms: this.mu, vertexShader: `
       uniform sampler2D hA, hB; uniform vec2 sA, sB, mA, mB; uniform float k;
-      varying vec2 vUv; varying float vAlt; varying float vDist;
+      varying vec2 vUv; varying float vH; varying float vDist;
       float H(sampler2D t, vec2 u){ ivec2 s = textureSize(t, 0); vec2 p = u * vec2(s - 1); ivec2 i = min(ivec2(p), s - 2); vec2 f = p - vec2(i);
         return mix(mix(texelFetch(t, i, 0).r, texelFetch(t, i + ivec2(1,0), 0).r, f.x), mix(texelFetch(t, i + ivec2(0,1), 0).r, texelFetch(t, i + ivec2(1,1), 0).r, f.x), f.y); }
       void main(){ vUv = uv; vec2 u = vec2(uv.x, 1. - uv.y);
         float a = H(hA, u), b = H(hB, u); vec2 s = mix(sA, sB, k);
-        vAlt = mix(a * mA.x + mA.y, b * mB.x + mB.y, k);
+        vH = mix(a / mA.x, b / mB.x, k);
         vec4 v = modelViewMatrix * vec4((uv.x - .5) * s.x, mix(a, b, k), (.5 - uv.y) * s.y, 1.);
         vDist = -v.z; gl_Position = projectionMatrix * v; }`,
       fragmentShader: `uniform sampler2D cA, cB; uniform float k; ${GROUND}
@@ -162,9 +207,8 @@ export class Land {
   startMorph(s) {
     const u = this.mu, first = !this.shown;
     u.hA.value = u.hB.value; u.cA.value = u.cB.value; u.sA.value.copy(u.sB.value); u.mA.value.copy(u.mB.value);
-    u.hB.value = s.tex; u.cB.value = s.map; u.sB.value.set(s.G.sx, s.G.sz); u.mB.value.set(1 / s.G.k, s.G.lo);
+    u.hB.value = s.tex; u.cB.value = s.map; u.sB.value.set(s.G.sx, s.G.sz); u.mB.value.set(s.G.high, 0);
     this.from = this.shown; this.shown = s;
-    u.every.value = s.G.S > 1 ? 50 : 100;
     this.morphing = CALM.matches ? 1 : 0; u.k.value = this.morphing;
     this.headGoal = s.head;
     while (this.headGoal - this.head > Math.PI) this.headGoal -= 2 * Math.PI;
@@ -200,16 +244,16 @@ export class Land {
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); g.setIndex(new THREE.BufferAttribute(idx, 1));
     T.group.add(new THREE.Mesh(g, new THREE.ShaderMaterial({
-      uniforms: { ...this.shared, every: { value: G.S > 1 ? 50 : 100 }, map: { value: map }, m: { value: new THREE.Vector2(1 / G.k, G.lo) } },
-      vertexShader: `uniform vec2 m; varying vec2 vUv; varying float vAlt; varying float vDist;
-        void main(){ vUv = uv; vAlt = position.y * m.x + m.y; vec4 v = modelViewMatrix * vec4(position, 1.); vDist = -v.z; gl_Position = projectionMatrix * v; }`,
+      uniforms: { ...this.shared, map: { value: map }, high: { value: G.high } },
+      vertexShader: `uniform float high; varying vec2 vUv; varying float vH; varying float vDist;
+        void main(){ vUv = uv; vH = position.y / high; vec4 v = modelViewMatrix * vec4(position, 1.); vDist = -v.z; gl_Position = projectionMatrix * v; }`,
       fragmentShader: `uniform sampler2D map; ${GROUND} void main(){ gl_FragColor = vec4(ground(texture2D(map, vUv).rgb), 1.); }` })));
 
     this.route(T, trek.routes, info);
     this.around(T, trek.context || {}, info);
     this.stopLabels(T, info, trek.routes);
     this.mode = "walk"; this.morph.visible = this.roadLine.visible = this.roadCase.visible = false;
-    Object.assign(this.goal, { p: 0, over: 1, yaw: 0, zoom: 1 }); Object.assign(this.now, this.goal);
+    Object.assign(this.goal, { p: 0, over: 1, yaw: 0, zoom: 1 }); Object.assign(this.now, { p: 0, over: 1, yaw: 0, zoom: 1.5 });
     this.dirty = 3;
     return T;
   }
@@ -283,7 +327,7 @@ export class Land {
     const solid = (geo, color, n) => { const m = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color }), n); T.group.add(m); return m; };
     if (houses.length) {
       const wall = new THREE.BoxGeometry(.055, .035, .04).translate(0, .017, 0), roof = new THREE.ConeGeometry(.046, .026, 4).rotateY(Math.PI / 4).scale(1, 1, .8).translate(0, .047, 0);
-      const A = solid(wall, 0xf4efe4, houses.length), B = solid(roof, 0xffffff, houses.length), roofs = [0x4d7ba8, 0x4d8468, 0xb0563f, 0x4d7ba8, 0x757a7d].map((c) => new THREE.Color(c));
+      const A = T.walls = solid(wall, 0xf4efe4, houses.length), B = solid(roof, 0xffffff, houses.length), roofs = [0x4d7ba8, 0x4d8468, 0xb0563f, 0x4d7ba8, 0x757a7d].map((c) => new THREE.Color(c));
       houses.forEach(([x, z, r, s], i) => { M.compose(V(x, G.at(x, z) - .004, z), Q.setFromAxisAngle(up, r), V(s * S, s * S, s * S)); A.setMatrixAt(i, M); B.setMatrixAt(i, M); B.setColorAt(i, roofs[i % 5]); });
     }
     // trees stand near the route only, where the camera goes; the forest beyond is painted on the ground
@@ -339,6 +383,9 @@ export class Land {
     const tall = this.h > this.w, n = this.now, g = this.goal; let moving = force;
     const ease = (k, rate) => { const d = g[k] - n[k]; if (Math.abs(d) > 1e-5) { n[k] += CALM.matches ? d : d * (1 - Math.exp(-dt * rate)); moving = true; } };
     ease("yaw", 9); ease("zoom", 8); ease("over", 3.2); ease("p", 4.5);
+    const dh = g.hour - n.hour; if (Math.abs(dh) > 1e-4) { n.hour += CALM.matches ? dh : dh * (1 - Math.exp(-dt / this.pace * 2)); moving = true; }
+    if (!CALM.matches) { this.t += dt; if ((this.idle = !this.idle)) moving = true; }      // mist drifts at half the frame rate when nothing else moves
+    this.light();
     if (this.mode === "road") {
       const s = this.shown; if (!s) { if (this.dirty) { this.dirty--; this.gl.render(this.scene, this.cam); } return; }
       if (this.morphing < 1) {
@@ -351,13 +398,13 @@ export class Land {
       const cnt = Math.round((this.grow ?? 1) * (s.pts.length - 1)); this.roadLine.geometry.instanceCount = this.roadCase.geometry.instanceCount = still ? cnt : 0;
       this.roadLine.visible = this.roadCase.visible = still && cnt > 0;
       this.head += (this.headGoal - this.head) * (1 - Math.exp(-dt * 2.4));
-      if (!CALM.matches) { this.t += dt; moving = true; }
+      if (!CALM.matches) moving = true;
       if (!moving && !this.dirty) return;
       const yaw = this.head + Math.sin(this.t * .09) * .22 + n.yaw, d = tall ? 23 : 15.5, lift = tall ? 9 : 5.4;
       const q = this.mu.k.value, top = this.from ? this.from.top.clone().lerp(s.top, q) : s.top;
-      const aim = V(top.x * .55, top.y * .62 + (tall ? -1.2 : .1), top.z * .55);
+      const aim = V(top.x * .55, top.y * .62 + (tall ? 1.5 : .1), top.z * .55);
       this.place(aim, yaw, d, lift, s.G);
-      this.shared.horizon.value = tall ? .42 : .46; this.shared.near.value = d * .95; this.shared.far.value = d * 1.95;
+      this.shared.horizon.value = tall ? .40 : .47; this.shared.near.value = d * .95; this.shared.far.value = d * 1.95;
     } else {
       const T = this.trail; if (!T) return;
       if (!moving && !this.dirty) return;
@@ -373,12 +420,35 @@ export class Land {
       const c = Math.max(0, Math.round(T.i)); [T.behind, T.casing, T.done].forEach((l) => { l.geometry.instanceCount = c; l.visible = c > 0; });
       T.walker.visible = n.over < .9 || n.p > 0;
     }
+    this.shared.pan.value = Math.sin(this.camYaw || 0) * .8;
+    this.fly();
     this.gl.render(this.scene, this.cam);
     this.placeLabels();
     if (this.dirty) this.dirty--;
     this.onframe?.(n);
   }
+  light() {                             // set every colour from the hour
+    const h = hour(this.now.hour), u = this.shared; this.sky = h;
+    ["top", "mid", "low", "haze", "light", "shade"].forEach((k) => u[k].value.fromArray(h[k]));
+    u.night.value = h.night[0]; u.mist.value = h.mist[0]; u.line.value = h.line; u.sun.value.fromArray(h.sun); u.time.value = this.t;
+    this.sun.color.setRGB(...h.light); this.sun.intensity = 2 * (1 - h.night[0] * .8); this.soft.color.setRGB(...h.shade.map((v) => v * 1.3)); this.soft.intensity = 2.2 - h.night[0] * .6;
+    const w = this.trail?.walls; if (w) w.material.emissive.setRGB(1, .55, .16).multiplyScalar(h.night[0] * 1.6);      // windows come on
+  }
+  flock() {                             // a few choughs, circling the high point
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(new Float32Array([0, 0, -.03, 0, 0, .035, .17, 0, .03, 0, 0, -.03, 0, 0, .035, -.17, 0, .03]), 3));
+    this.birds = Array.from({ length: 7 }, (_, i) => { const b = new THREE.Mesh(g.clone(), new THREE.MeshBasicMaterial({ color: 0x191433, side: THREE.DoubleSide })); b.k = i; this.scene.add(b); return b; });
+  }
+  fly() {
+    const T = this.trail, c = this.mode === "road" ? this.shown?.top : T?.stops?.length && T.pts[T.alt.indexOf(Math.max(...T.alt))], awake = this.sky.night[0] < .5 && !CALM.matches;
+    this.birds.forEach((b) => {
+      b.visible = !!c && awake; if (!b.visible) return;
+      const t = this.t * (.16 + b.k * .011) + b.k * .5, r = 2.1 + b.k * .28 + Math.sin(t * .7) * .5, s = this.cam.position.distanceTo(c) * .045;
+      b.position.set(c.x + Math.cos(t) * r, c.y + 1.3 + Math.sin(t * 1.3 + b.k) * .35 + b.k * .09, c.z + Math.sin(t) * r); b.rotation.set(0, -t + Math.PI, .25); b.scale.setScalar(s);
+      const beat = Math.sin(this.t * (5 + b.k * .3) + b.k * 2) * Math.max(0, Math.sin(this.t * .5 + b.k)) * .09 + .03, p = b.geometry.attributes.position; p.array[7] = p.array[16] = beat; p.needsUpdate = true;
+    });
+  }
   place(aim, yaw, back, lift, G) {
+    this.camYaw = yaw;
     // on a wide first screen the headline has the left, so the mountain moves right
     const off = this.mode === "road" && this.w > this.h * 1.2 ? -Math.round(this.w * .11) : 0;
     if (this.off !== off + this.w * this.h) { this.off = off + this.w * this.h; if (off) this.cam.setViewOffset(this.w, this.h, off, 0, this.w, this.h); else this.cam.clearViewOffset(); }

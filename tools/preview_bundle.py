@@ -62,6 +62,7 @@ for d in ("css", "vendor", "assets/fonts"):
 for f in ("data/index.json", "data/treks.json", "data/plan.json", "data/feel.json", "data/terrain/manifest.json", "favicon.svg"):
     (out / f).parent.mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / f, out / f)
 (out / "js").mkdir()
+for f in ("hours.js", "scenes.js"): shutil.copy(ROOT / "js" / f, out / "js" / f)
 (out / "js/pack.js").write_text(f"const GROUP = {json.dumps(group)};{HOOK}")
 land = 'import { packed } from "./pack.js";\n' + (ROOT / "js/land.js").read_text()
 land = swap(land, "const r = await fetch(url);", "const r = (await packed(url)) || await fetch(url);")
