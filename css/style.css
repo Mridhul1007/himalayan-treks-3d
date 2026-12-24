@@ -44,7 +44,7 @@ a { color: inherit; }
   font: 500 12px/1.2 var(--sans);
   white-space: nowrap;
   color: #fff;
-  text-shadow: 0 1px 3px rgba(0,0,0,.8), 0 0 10px rgba(0,0,0,.5);
+  text-shadow: 0 0 3px rgba(29,22,56,.95), 0 1px 5px rgba(29,22,56,.85), 0 0 12px rgba(29,22,56,.6);
   padding-bottom: 14px;
   transition: opacity .35s ease;
   will-change: transform, opacity;
@@ -57,7 +57,7 @@ a { color: inherit; }
 .label.peak { font-family: var(--serif); font-style: italic; font-size: 13px; color: #fff; }
 .label.peak::after { height: 8px; }
 .label.current { font-size: 14px; font-weight: 600; color: #fff; }
-.label.current small { color: #ffc89a; }
+.label.current small { color: #ffe9cf; font-weight: 500; }
 
 #progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 13; background: rgba(19,38,59,.08); }
 #progress-bar { height: 100%; width: 0; background: var(--accent); transition: background .6s; }
@@ -725,3 +725,17 @@ html:has(body.gallery-open) { overflow: hidden; }
   #gallery, .g-slide img, .g-head, .g-close, .g-nav, .g-foot, .g-thumbs button { transition-duration: .01s !important; transition-delay: 0s !important; }
   #gallery.in .g-slide.on.loaded img { animation: none; }
 }
+
+/* ---------- prayer flags: over the map, behind the words */
+.step:has(> .flags) { position: relative; }
+.step > .flags { position: absolute; top: 58px; left: 0; right: 0; height: clamp(150px, 18vw, 270px); pointer-events: none; }
+/* clear of the heading that sits straight on the sky */
+.pillars > .flags { -webkit-mask-image: linear-gradient(to right, transparent 62%, #000 80%); mask-image: linear-gradient(to right, transparent 62%, #000 80%); }
+@media (max-width: 1000px) { .pillars > .flags { display: none; } }
+.step > .flags ~ * { position: relative; z-index: 1; }
+.flags canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the six pillars arrive one after another */
+.pillar-grid li { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.step.in .pillar-grid li { opacity: 1; transform: none; }
+.pillar-grid li:nth-child(2) { transition-delay: .1s; } .pillar-grid li:nth-child(3) { transition-delay: .2s; } .pillar-grid li:nth-child(4) { transition-delay: .3s; } .pillar-grid li:nth-child(5) { transition-delay: .4s; } .pillar-grid li:nth-child(6) { transition-delay: .5s; }
+@media (prefers-reduced-motion: reduce) { .pillar-grid li { opacity: 1; transform: none; transition: none; } }
