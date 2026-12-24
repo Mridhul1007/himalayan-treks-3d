@@ -725,3 +725,17 @@ html:has(body.gallery-open) { overflow: hidden; }
   #gallery, .g-slide img, .g-head, .g-close, .g-nav, .g-foot, .g-thumbs button { transition-duration: .01s !important; transition-delay: 0s !important; }
   #gallery.in .g-slide.on.loaded img { animation: none; }
 }
+
+/* ---------- prayer flags: over the map, behind the words */
+.step:has(> .flags) { position: relative; }
+.step > .flags { position: absolute; top: 58px; left: 0; right: 0; height: clamp(150px, 18vw, 270px); pointer-events: none; }
+/* clear of the heading that sits straight on the sky */
+.pillars > .flags { -webkit-mask-image: linear-gradient(to right, transparent 62%, #000 80%); mask-image: linear-gradient(to right, transparent 62%, #000 80%); }
+@media (max-width: 1000px) { .pillars > .flags { display: none; } }
+.step > .flags ~ * { position: relative; z-index: 1; }
+.flags canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the six pillars arrive one after another */
+.pillar-grid li { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.step.in .pillar-grid li { opacity: 1; transform: none; }
+.pillar-grid li:nth-child(2) { transition-delay: .1s; } .pillar-grid li:nth-child(3) { transition-delay: .2s; } .pillar-grid li:nth-child(4) { transition-delay: .3s; } .pillar-grid li:nth-child(5) { transition-delay: .4s; } .pillar-grid li:nth-child(6) { transition-delay: .5s; }
+@media (prefers-reduced-motion: reduce) { .pillar-grid li { opacity: 1; transform: none; transition: none; } }

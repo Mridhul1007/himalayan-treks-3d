@@ -99,14 +99,14 @@ export function tint(m, lo, high) {
 /* a few choughs, circling the high point */
 export function flock() {
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(new Float32Array([0, 0, -.03, 0, 0, .035, .17, 0, .03, 0, 0, -.03, 0, 0, .035, -.17, 0, .03]), 3));
-  return Array.from({ length: 7 }, (_, i) => { const b = new THREE.Mesh(g.clone(), new THREE.MeshBasicMaterial({ color: 0x191433, side: THREE.DoubleSide })); b.k = i; b.visible = false; return b; });
+  return Array.from({ length: 12 }, (_, i) => { const b = new THREE.Mesh(g.clone(), new THREE.MeshBasicMaterial({ color: 0x191433, side: THREE.DoubleSide })); b.k = i; b.visible = false; return b; });
 }
 export function fly(birds, c, cam, unit, awake) {
   const t0 = paint.time.value;
   birds.forEach((b) => {
     b.visible = !!c && awake && !CALM.matches; if (!b.visible) return;
-    const t = t0 * (.16 + b.k * .011) + b.k * .5, r = (2.1 + b.k * .28 + Math.sin(t * .7) * .5) * unit;
-    b.position.set(c.x + Math.cos(t) * r, c.y + (1.3 + Math.sin(t * 1.3 + b.k) * .35 + b.k * .09) * unit, c.z + Math.sin(t) * r); b.rotation.set(0, -t + Math.PI, .25); b.scale.setScalar(cam.position.distanceTo(c) * .045);
+    const t = t0 * (.16 + b.k * .011) + b.k * .5, r = (1.8 + b.k * .24 + Math.sin(t * .7) * .5) * unit;
+    b.position.set(c.x + Math.cos(t) * r, c.y + (1.3 + Math.sin(t * 1.3 + b.k) * .35 + b.k * .09) * unit, c.z + Math.sin(t) * r); b.rotation.set(0, -t + Math.PI, .25); b.scale.setScalar(cam.position.distanceTo(c) * (.05 + (b.k % 4) * .006));
     const beat = Math.sin(t0 * (5 + b.k * .3) + b.k * 2) * Math.max(0, Math.sin(t0 * .5 + b.k)) * .09 + .03, p = b.geometry.attributes.position; p.array[7] = p.array[16] = beat; p.needsUpdate = true;
   });
 }

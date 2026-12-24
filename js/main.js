@@ -4,6 +4,7 @@ import { Line2 } from "../vendor/three/lines/Line2.js";
 import { LineGeometry } from "../vendor/three/lines/LineGeometry.js";
 import { LineMaterial } from "../vendor/three/lines/LineMaterial.js";
 import { paint, backdrop, groundMaterial, tint, flock, fly, light, css } from "./paint.js";
+import { flags } from "./flags.js";
 
 const EXAG = 1.3;                 // vertical exaggeration
 const SUMMIT_COLOR = "#ff6b5a";
@@ -767,7 +768,7 @@ function buildJourney(t) {
   const stops = landmarks(t);
   const walk = stops.filter((p) => !p.summit).length ? stops.filter((p) => !p.summit) : stops;   // summit pushes are extra
   const hi = walk.reduce((a, b) => (b.alt > a.alt ? b : a), walk[0]);
-  html += `<section class="step tight route-step" data-kind="end" style="--c:${t.accent}">${card(`
+  html += `<section class="step tight route-step" data-kind="end" style="--c:${t.accent}"><div class="flags" aria-hidden="true"></div>${card(`
     <p class="kicker">Trail's end · The whole route</p>
     <h3>You walked ${esc(t.name)}</h3>
     <p class="route-sum">${esc(walk[0].name)} to ${esc(walk.at(-1).name)} · ${stops.length} stops${T ? ` · ${T.totalKm.toFixed(0)} km traced` : ""} · highest ${esc(hi.name)}, ${fmt(hi.alt)} m</p>
@@ -944,6 +945,7 @@ function collectSteps() {
   io && io.disconnect();
   io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { threshold: 0.2 });
   steps.forEach((s) => io.observe(s.el));
+  $$(".step > .flags:empty").forEach(flags);
 }
 
 // regions in display order: India, Nepal, then the rest of the world
