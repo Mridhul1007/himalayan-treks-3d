@@ -44,7 +44,7 @@ a { color: inherit; }
   font: 500 12px/1.2 var(--sans);
   white-space: nowrap;
   color: #fff;
-  text-shadow: 0 1px 3px rgba(0,0,0,.8), 0 0 10px rgba(0,0,0,.5);
+  text-shadow: 0 0 3px rgba(29,22,56,.95), 0 1px 5px rgba(29,22,56,.85), 0 0 12px rgba(29,22,56,.6);
   padding-bottom: 14px;
   transition: opacity .35s ease;
   will-change: transform, opacity;
@@ -57,7 +57,7 @@ a { color: inherit; }
 .label.peak { font-family: var(--serif); font-style: italic; font-size: 13px; color: #fff; }
 .label.peak::after { height: 8px; }
 .label.current { font-size: 14px; font-weight: 600; color: #fff; }
-.label.current small { color: #ffc89a; }
+.label.current small { color: #ffe9cf; font-weight: 500; }
 
 #progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 13; background: rgba(19,38,59,.08); }
 #progress-bar { height: 100%; width: 0; background: var(--accent); transition: background .6s; }

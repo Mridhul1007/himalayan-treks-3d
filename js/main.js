@@ -3,10 +3,11 @@ import * as THREE from "../vendor/three/three.module.min.js";
 import { Line2 } from "../vendor/three/lines/Line2.js";
 import { LineGeometry } from "../vendor/three/lines/LineGeometry.js";
 import { LineMaterial } from "../vendor/three/lines/LineMaterial.js";
+import { paint, backdrop, groundMaterial, tint, flock, fly, light, css } from "./paint.js";
 
 const EXAG = 1.3;                 // vertical exaggeration
 const SUMMIT_COLOR = "#ff6b5a";
-const SIL_DARK = new THREE.Color(0x0d121c);
+const ROUTE = 0xffcf00;             // the walked route: yellow on a dark edge, so it reads at every hour
 
 // Look and feel per trek: snowline (m), arid tint (0..1), sun azimuth (deg)
 const BIOME = {
@@ -67,20 +68,15 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, LITE ? 1.5 : 2));
 renderer.setSize(VW, VH, false);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0xa9c8e8, 30, 120);
+scene.add(backdrop());
+const birds = flock(); scene.add(...birds);
 const camera = new THREE.PerspectiveCamera(42, VW / VH, 0.05, 400);
 
 const hemi = new THREE.HemisphereLight(0xc4d8ff, 0x4a3f30, 1.35);
 scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xffe2c0, 2.6);
-sun.castShadow = true;
-sun.shadow.mapSize.set(LITE ? 1024 : 2048, LITE ? 1024 : 2048);
-sun.shadow.bias = -0.0008;
-sun.shadow.normalBias = 0.04;
+const sun = new THREE.DirectionalLight(0xfff4e6, 2.6);
 scene.add(sun, sun.target);
 
 /* ---------------------------------------------------------------- terrain */
@@ -117,6 +113,8 @@ class Trek {
             + h[(r0 + 1) * w + c0] * (1 - fc) * fr + h[(r0 + 1) * w + c0 + 1] * fc * fr;
     return v / 1000 * EXAG;
   }
+  // inside the part of the model that is not yet dissolving into mist
+  inside(x, z) { return (Math.abs(x / this.W * 2) ** 4 + Math.abs(z / this.H * 2) ** 4) ** 0.25 < 0.74; }
   world(lon, lat, lift = 0) {
     const [x, z] = this.xz(lon, lat);
     return new THREE.Vector3(x, this.heightAt(x, z) + lift, z);
@@ -189,27 +187,20 @@ class Trek {
     }
     g.setAttribute("color", new THREE.BufferAttribute(col, 3));
 
-    this.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, flatShading: false, transparent: true, opacity: 1 });
-    const mesh = new THREE.Mesh(g, this.material);
-    mesh.castShadow = true; mesh.receiveShadow = true;
-    this.group.add(mesh);
-
-    // skirt: a dark base under the model so it reads as a sculpted block
-    const base = new THREE.Mesh(new THREE.BoxGeometry(this.W, 0.4, this.H),
-      new THREE.MeshStandardMaterial({ color: 0x1a2233, roughness: 1, transparent: true }));
-    base.position.y = this.meta.minAlt / 1000 * EXAG - 0.2;
-    this.group.add(base);
-    this.baseMat = base.material;
+    const lo = this.lo = this.meta.minAlt / 1000 * EXAG; let top = 0;
+    for (let i = 0; i < w * h; i++) if (this.h[i] > this.h[top]) top = i;
+    this.top = new THREE.Vector3(pos[top * 3], pos[top * 3 + 1], pos[top * 3 + 2]);
+    this.material = groundMaterial(lo, Math.max(this.top.y - lo, 0.01), Math.max(this.W, this.H) / 20);
+    this.group.add(new THREE.Mesh(g, this.material));
   }
 
-  // detailed surface (baked by tools/bake_textures.py), loaded when the trek is first shown
+  // the lit surface (baked by tools/bake_light.py), loaded when the trek is first shown
   loadTextures() {
     if (this.texLoading) return; this.texLoading = true;
-    const L = new THREE.TextureLoader(), id = this.info.id, aniso = renderer.capabilities.getMaxAnisotropy();
-    Promise.all([L.loadAsync(`${HEAVY_BASE}data/tex/${id}_color.jpg`), L.loadAsync(`${HEAVY_BASE}data/tex/${id}_normal.jpg`)]).then(([col, nrm]) => {
-      col.colorSpace = THREE.SRGBColorSpace; col.anisotropy = aniso; nrm.anisotropy = aniso;
-      Object.assign(this.material, { map: col, normalMap: nrm, normalMapType: THREE.ObjectSpaceNormalMap, vertexColors: false });
-      this.material.needsUpdate = true;
+    const id = this.info.id;
+    new THREE.TextureLoader().loadAsync(`${HEAVY_BASE}data/land/${id}.jpg`).then((map) => {
+      map.colorSpace = THREE.NoColorSpace; map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      this.material.uniforms.map.value = map; this.material.uniforms.has.value = 1;
     }).catch((e) => console.warn("texture", id, e));
   }
 
@@ -231,7 +222,7 @@ class Trek {
       for (let i = 0; i < n; i++) {
         const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * spread;
         const x = c.x + Math.cos(a) * d, z = c.z + Math.sin(a) * d;
-        houses.push([x, this.heightAt(x, z), z, rnd() * Math.PI, 1.15 + rnd() * 0.6]);
+        if (this.inside(x, z)) houses.push([x, this.heightAt(x, z), z, rnd() * Math.PI, 1.15 + rnd() * 0.6]);
       }
       if (name && !known.has(name)) {
         this.addLabel(host, name, "", c.clone().add(new THREE.Vector3(0, 0.12, 0)), "village");
@@ -251,8 +242,7 @@ class Trek {
         M.compose(P.set(x, y - 0.004, z), Q.setFromAxisAngle(up, rot), S.set(sc, sc, sc));
         W.setMatrixAt(i, M); R.setMatrixAt(i, M); R.setColorAt(i, roofs[i % roofs.length]);
       });
-      W.castShadow = R.castShadow = true;
-      this.ctxGroup.add(W, R); this.ctxMats.push(wm, rm);
+      this.ctxGroup.add(W, R); this.ctxMats.push(wm, rm); this.walls = wm;
     }
 
     // sights: small markers coloured by kind
@@ -295,7 +285,8 @@ class Trek {
     named.userData.base = 0.75; minor.userData.base = 0.5;
     const labelled = new Set();
     trails.forEach((t) => {
-      const pts = t.line.map(([lo, la]) => this.world(lo, la, 0.03));
+      const pts = t.line.map(([lo, la]) => this.world(lo, la, 0.03)).filter((p) => this.inside(p.x, p.z));
+      if (pts.length < 2) return;
       const g = new LineGeometry(); g.setPositions(pts.flatMap((p) => [p.x, p.y, p.z]));
       const line = new Line2(g, t.name ? named : minor); line.computeLineDistances(); this.ctxGroup.add(line);
       if (t.name && !labelled.has(t.name)) {
@@ -312,7 +303,7 @@ class Trek {
       const x = (rnd() - 0.5) * this.W, z = (rnd() - 0.5) * this.H;
       const y = this.heightAt(x, z), alt = y / EXAG * 1000;
       const line = tree + (rnd() - 0.5) * 300;
-      if (alt > line || alt < 900) continue;
+      if (alt > line || alt < 900 || !this.inside(x, z)) continue;
       const sl = Math.hypot(this.heightAt(x + 0.05, z) - this.heightAt(x - 0.05, z), this.heightAt(x, z + 0.05) - this.heightAt(x, z - 0.05)) / 0.1;
       if (sl > 1.1 || rnd() < 0.25) continue;
       trees.push([x, y, z, 0.7 + rnd() * 0.6]);
@@ -329,10 +320,12 @@ class Trek {
       });
       this.ctxGroup.add(T); this.ctxMats.push(tm);
     }
+    this.ctxMats.forEach((m) => tint(m, this.lo, this.top.y - this.lo));
   }
 
   dispose() {
     scene.remove(this.group);
+    this.material.uniforms.map.value?.dispose();
     this.group.traverse((o) => {
       if (o.geometry) o.geometry.dispose();
       const ms = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
@@ -359,14 +352,16 @@ class Trek {
 
       // ghost: the whole route, faint
       const gg = new LineGeometry(); gg.setPositions(flat);
-      const ghost = new Line2(gg, new LineMaterial({ color, linewidth: 1.5, transparent: true, opacity: 0.32, dashed: true, dashSize: 0.12, gapSize: 0.1, resolution: res, worldUnits: false }));
+      const ghost = new Line2(gg, new LineMaterial({ color: 0xfffaf0, linewidth: 2, transparent: true, opacity: 0.8, dashed: true, dashSize: 0.12, gapSize: 0.1, resolution: res, worldUnits: false, depthWrite: false }));
       ghost.computeLineDistances();
       // live: revealed progressively
       const lg = new LineGeometry(); lg.setPositions(flat);
-      const live = new Line2(lg, new LineMaterial({ color, linewidth: 4, transparent: true, opacity: 1, resolution: res, worldUnits: false }));
+      const live = new Line2(lg, new LineMaterial({ color: seg.type === "summit" ? SUMMIT_COLOR : ROUTE, linewidth: 5, transparent: true, opacity: 1, resolution: res, worldUnits: false, depthWrite: false }));
       live.computeLineDistances();
+      const casing = new Line2(lg, new LineMaterial({ color: 0x1d1638, linewidth: 9, transparent: true, opacity: 1, resolution: res, worldUnits: false, depthWrite: false }));
+      casing.renderOrder = 1; live.renderOrder = 2;
       lg.instanceCount = 0;
-      this.group.add(ghost, live);
+      this.group.add(ghost, casing, live);
 
       // distances along the line
       const cum = [0];
@@ -386,7 +381,7 @@ class Trek {
         this.group.add(m);
         dots.push(m);
       });
-      this.segs.push({ seg, R, pts, ghost, live, cum, dots, color, mats: [ghost.material, live.material] });
+      this.segs.push({ seg, R, pts, ghost, live, casing, cum, dots, color, mats: [ghost.material, live.material, casing.material] });
     });
 
     // hiker beacon at the head of the line
@@ -444,8 +439,8 @@ class Trek {
       const f = clamp(P - si, 0, 1);
       const count = Math.round(f * (n - 1));
       S.live.geometry.instanceCount = count;
-      S.mats[0].opacity = 0.32 * opacity; S.mats[1].opacity = opacity;
-      S.ghost.visible = S.live.visible = opacity > 0.02;
+      S.mats[0].opacity = 0.8 * opacity; S.mats[1].opacity = S.mats[2].opacity = opacity;
+      S.ghost.visible = S.live.visible = S.casing.visible = opacity > 0.02;
       S.dots.forEach((d, wi) => {
         const reached = S.R.waypoints[wi].i <= count + 1 && P > si - 0.001;
         d.material.opacity = (reached ? 1 : 0.35) * opacity;
@@ -463,12 +458,8 @@ class Trek {
     this.halo.material.opacity = 0.35 * opacity; this.beacon.material.opacity = opacity; this.beacon.material.transparent = true;
   }
 
-  // 0 = full colour, 1 = dark silhouette against the sky
-  setSilhouette(k) {
-    this.ctxGroup.visible = k < 0.5;   // houses, pins and trees would glow in the dusk silhouette
-    this.material.color.setRGB(1, 1, 1).lerp(SIL_DARK, k);
-    this.baseMat.color.set(0x1a2233).lerp(SIL_DARK, k);
-  }
+  // behind the brand sections (k near 1) the houses, pins and trees are left out
+  setSilhouette(k) { this.ctxGroup.visible = k < 0.5; }
 
   // camera states
   overview(focusSeg = null) {
@@ -623,7 +614,7 @@ class Globe {
   setProgress(P, opacity) {
     this.beacon.visible = this.hiId != null;
   }
-  setSilhouette(k) { this.material.color.copy(this.baseColor).lerp(SIL_DARK, k); }
+  setSilhouette() {}
   dispose() {}
 }
 
@@ -880,6 +871,7 @@ let globeFocus = null;        // [lat, lon] the sphere turns towards
 let steps = [], current = null, pending = null, hudStep = null;
 const camPos = new THREE.Vector3(), camTgt = new THREE.Vector3();
 const want = { cam: new THREE.Vector3(), tgt: new THREE.Vector3() };
+let wantHour = 0, curHour = 0;   // the time of day on the map (js/hours.js); the page opens before dawn
 let wantP = 0, curP = 0, fadeWant = 0, fadeCur = 1;
 let wantSil = 0, curSil = 0, wantRoute = 0, curRoute = 0;
 let wantLift = 0, curLift = 0, lastLift = NaN;
@@ -931,17 +923,19 @@ function prune() {
 // camera keyframe for a step, computed on demand (the brand sections follow `preview`)
 function stateOf(el) {
   const k = el.dataset.kind;
-  if (k === "hero") { const T = treks[BRAND]; return { T, ...T.hero(), P: 0, sil: 0.15, route: 0 }; }
-  if (k === "idea") { const T = treks[BRAND]; const o = T.overview(); return { T, ...o, P: 0, sil: 0.45, route: 0 }; }
-  if (k === "pillars") { const T = treks[BRAND]; const o = T.hero(); return { T, cam: o.cam.clone().lerp(T.silhouette().cam, 0.5), tgt: o.tgt, P: 0, sil: 0.75, route: 0 }; }
-  if (k === "globe") { const T = GLOBE; return { T, ...T.view(globeFocus), P: 0, sil: 0, route: 0 }; }
-  if (k === "picker") { const T = treks[preview] || treks[shown] || treks[journeyId] || treks[BRAND]; return { T, ...T.silhouette(), P: 0, sil: 1, route: 0 }; }
+  if (k === "hero") { const T = treks[BRAND]; return { T, ...T.hero(), P: 0, sil: 0.15, hour: 0.13, route: 0 }; }
+  if (k === "idea") { const T = treks[BRAND]; const o = T.overview(); return { T, ...o, P: 0, sil: 0.45, hour: 0.3, route: 0 }; }
+  if (k === "pillars") { const T = treks[BRAND]; const o = T.hero(); return { T, cam: o.cam.clone().lerp(T.silhouette().cam, 0.5), tgt: o.tgt, P: 0, sil: 0.75, hour: 0.68, route: 0 }; }
+  if (k === "globe") { const T = GLOBE; return { T, ...T.view(globeFocus), P: 0, sil: 0, hour: 1, route: 0 }; }
+  if (k === "picker") { const T = treks[preview] || treks[shown] || treks[journeyId] || treks[BRAND]; return { T, ...T.silhouette(), P: 0, sil: 1, hour: 0.84, route: 0 }; }
   const T = treks[journeyId];
-  if (k === "overview") return { T, ...T.overview(), P: 0, sil: 0, route: 1 };
-  if (k === "segment") return { T, ...T.overview(+el.dataset.seg), P: +el.dataset.seg, sil: 0, route: 1 };
-  if (k === "end") return { T, ...T.routeView(), P: T.segs.length, sil: 0, route: 1 };
+  const day = (P) => 0.16 + 0.68 * P / T.segs.length;   // the walk is one long day: sunrise at the trailhead, last light at the end
+  if (k === "overview") return { T, ...T.overview(), hour: 0.13, P: 0, sil: 0, route: 1 };
+  if (k === "segment") return { T, ...T.overview(+el.dataset.seg), hour: day(+el.dataset.seg), P: +el.dataset.seg, sil: 0, route: 1 };
+  if (k === "end") return { T, ...T.routeView(), hour: 0.88, P: T.segs.length, sil: 0, route: 1 };
   const si = +el.dataset.seg, wi = +el.dataset.wp, S = T.segs[si];
-  return { T, ...T.at(si, wi), P: si + S.R.waypoints[wi].i / (S.pts.length - 1), sil: 0, route: 1 };
+  const P = si + S.R.waypoints[wi].i / (S.pts.length - 1);
+  return { T, ...T.at(si, wi), P, hour: day(P), sil: 0, route: 1 };
 }
 
 let io;
@@ -1406,10 +1400,6 @@ function activate(T) {
   const span = Math.max(T.W, T.H);
   sun.position.set(Math.sin(az) * span, span * 0.85, Math.cos(az) * span);
   sun.target.position.set(0, 0, 0);
-  const cam = sun.shadow.camera; const half = span * 0.75;
-  Object.assign(cam, { left: -half, right: half, top: half, bottom: -half, near: 0.1, far: span * 3 });
-  cam.updateProjectionMatrix();
-  scene.fog.near = span * 0.9; scene.fog.far = span * 3.2;
   $("#hud-trek").textContent = T.info.name;
   if (T.segs.length) drawProfile(T);
 }
@@ -1426,14 +1416,14 @@ function onScroll() {
   const a = stateOf(A.el), b = stateOf(B.el);
   if (a.T === b.T) {
     want.cam.lerpVectors(a.cam, b.cam, t); want.tgt.lerpVectors(a.tgt, b.tgt, t);
-    wantP = a.P + (b.P - a.P) * t; wantSil = a.sil + (b.sil - a.sil) * t; wantRoute = a.route + (b.route - a.route) * t;
+    wantP = a.P + (b.P - a.P) * t; wantSil = a.sil + (b.sil - a.sil) * t; wantRoute = a.route + (b.route - a.route) * t; wantHour = a.hour + (b.hour - a.hour) * t;
     const la = liftOf(A), lb = A === B ? la : liftOf(B);
     wantLiftX = la[0] + (lb[0] - la[0]) * t; wantLift = la[1] + (lb[1] - la[1]) * t;
     fadeWant = 0; pending = a.T;
   } else {
     // crossing between treks: fade out, swap terrain, fade in
     const S = t < 0.5 ? a : b;
-    want.cam.copy(S.cam); want.tgt.copy(S.tgt); wantP = S.P; wantSil = S.sil; wantRoute = S.route;
+    want.cam.copy(S.cam); want.tgt.copy(S.tgt); wantP = S.P; wantSil = S.sil; wantRoute = S.route; wantHour = S.hour;
     [wantLiftX, wantLift] = liftOf(t < 0.5 ? A : B);
     fadeWant = 1 - Math.abs(t - 0.5) * 2; pending = S.T;
   }
@@ -1495,14 +1485,14 @@ function frame() {
 
   // when the screen is dark, swap terrain and snap the camera
   if (pending && pending !== current && fadeCur > 0.85) {
-    activate(pending); camPos.copy(want.cam); camTgt.copy(want.tgt); curP = wantP; curSil = wantSil; curRoute = wantRoute; curLift = wantLift; curLiftX = wantLiftX;
+    activate(pending); if (time > 4) curHour = wantHour; camPos.copy(want.cam); camTgt.copy(want.tgt); curP = wantP; curSil = wantSil; curRoute = wantRoute; curLift = wantLift; curLiftX = wantLiftX;
   }
   const crossing = pending && pending !== current;
   fadeCur += ((crossing ? 1 : fadeWant) - fadeCur) * (crossing ? 1 - Math.exp(-dt * 10) : k);
   $("#fade").style.opacity = fadeCur.toFixed(3);
 
   camPos.lerp(want.cam, k); camTgt.lerp(want.tgt, k);
-  curP += (wantP - curP) * k; curSil += (wantSil - curSil) * k; curRoute += (wantRoute - curRoute) * k;
+  curP += (wantP - curP) * k; curSil += (wantSil - curSil) * k; curRoute += (wantRoute - curRoute) * k; curHour += (wantHour - curHour) * (1 - Math.exp(-dt * (time < 9 ? 0.7 : 2.2)));
   curLift += (wantLift - curLift) * k; curLiftX += (wantLiftX - curLiftX) * k;
   if (replayAt >= 0) {
     const e = (time - replayAt) / REPLAY_S;
@@ -1531,8 +1521,11 @@ function frame() {
 
   current.setProgress(curP, curRoute);
   current.setSilhouette(curSil * 0.92);
-  $("#glow").style.opacity = (curSil * (1 - fadeCur)).toFixed(3);
-  hemi.intensity = 1.35 * (1 - curSil * 0.7); sun.intensity = 2.6 * (1 - curSil * 0.85);
+  const span = Math.max(current.W, current.H), sky = light(curHour, dt, camera, camTgt, span, curLift, renderer);
+  paint.ridges.value = current === GLOBE ? 0 : 1;
+  if (current.walls) current.walls.emissive.setRGB(1, 0.55, 0.16).multiplyScalar(sky.night[0] * 1.6);   // windows come on after dark
+  fly(birds, current.top, camera, span / 20, sky.night[0] < 0.5);
+  if (fadeCur > 0.01) $("#fade").style.background = css(sky.haze);
   const bs = clamp(camera.position.distanceTo(current.beacon.position) * 0.018, 0.4, 3);
   current.beacon.scale.setScalar(bs);
   current.halo.scale.setScalar(1 + Math.sin(time * 3) * 0.25);
@@ -1566,7 +1559,7 @@ function frame() {
     L.sx = (v.x + 1) / 2 * VW; L.sy = (1 - v.y) / 2 * VH;
     const vis = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
     const dist = camera.position.distanceTo(L.pos);
-    let o = vis ? clamp(1.4 - dist / (Math.max(current.W, current.H) * 1.6), 0.25, 1) : 0;
+    let o = vis ? clamp(1.4 - dist / (Math.max(current.W, current.H) * 1.6), 0.55, 1) : 0;
     if (L.kind === "region") {
       const facing = v2.copy(L.pos).normalize().dot(v3.copy(camera.position).normalize());
       o = vis ? clamp((facing - 0.25) / 0.3, 0, 1) * (L.area ? (L.hi ? 1 : 0) : 1) : 0;
