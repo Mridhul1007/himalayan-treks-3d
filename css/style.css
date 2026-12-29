@@ -148,6 +148,10 @@ a { color: inherit; }
 .plan div { font-size: 13.5px; line-height: 1.45; }
 .plan dt, .gear h4 { font: 600 10.5px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 2px; }
 .plan dd { margin: 0; color: var(--ink-2); }
+.plan .acclim strong { display: block; font: 600 15px/1.35 var(--sans); color: var(--ink); margin-bottom: 2px; }
+.altitude p { font-size: 13px; line-height: 1.5; margin: 4px 0 0; }
+.card .acclim-stop { font-size: 13.5px; line-height: 1.45; margin: 8px 0; padding: 9px 12px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.acclim-stop b { display: block; font: 600 10.5px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 2px; }
 .gear { margin: 4px 0 10px; font-size: 13px; }
 .gear summary { cursor: pointer; font: 600 13px var(--sans); color: var(--accent-ink); padding: 6px 0; }
 .gear-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin-top: 6px; max-height: 42vh; overflow: auto; overscroll-behavior: contain; }

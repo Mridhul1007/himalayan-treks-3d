@@ -1,5 +1,10 @@
 {
  "note": "Permit rules and fees change often. Confirm with the issuing office or your operator before you travel. Last checked December 2026.",
+ "acclim": {
+  "rule": "Above 3,000 m, sleep no more than about 500 m higher each night, with a rest day every 3 to 4 days. If you get a headache, nausea or dizziness, don't go higher; go down if it gets worse. This is general guidance, not medical advice: ask a doctor before a high trek.",
+  "source": "Wilderness Medical Society guideline, 2024",
+  "url": "https://journals.sagepub.com/doi/10.1016/j.wem.2023.05.013"
+ },
  "order": [
   "day",
   "lodge",
@@ -138,13 +143,27 @@
    "add": [
     "Microspikes from December to March (snow above Deurali)",
     "Leech socks and salt in the monsoon"
-   ]
+   ],
+   "acclim": {
+    "days": "1 day on the trail",
+    "note": "Deurali to Annapurna Base Camp is a 900 m climb, too much for one night's rest. Splitting it adds one day to the plan here.",
+    "stops": {
+     "Machhapuchhre Base Camp": "Sleep here at 3,700 m and walk up to Annapurna Base Camp the next morning, instead of doing both in a day."
+    }
+   }
   },
   "annapurna-summit": {
    "reach": "Fly to Pokhara, then a helicopter to Annapurna North Base Camp, or drive to Lete and walk in 5–6 days over the Thulo Bugin pass.",
    "permits": "An Annapurna I climbing permit from Nepal's Department of Tourism, applied for through a registered expedition operator, plus the ACAP fee, a garbage deposit and a liaison officer.",
    "kit": "expedition",
-   "add": []
+   "add": [],
+   "acclim": {
+    "days": "Two or more rotations before the summit push",
+    "note": "Climbers go up to the higher camps and back to base camp at least twice before the summit push. The expedition leader sets the schedule around weather and avalanche risk.",
+    "stops": {
+     "Annapurna North Base Camp": "Base for every rotation: climb to a higher camp, come back down to rest, then go higher."
+    }
+   }
   },
   "everest": {
    "reach": "Fly Kathmandu to Lukla (35 min). In the busy spring and autumn months most flights leave from Ramechhap, a 4–5 h drive from Kathmandu. Or drive to Salleri and walk in 4–5 days.",
@@ -153,13 +172,28 @@
    "add": [
     "Nepali rupees in cash (few ATMs past Namche)",
     "Buffer day for Lukla flight delays"
-   ]
+   ],
+   "acclim": {
+    "days": "2 days on the trail",
+    "note": "One at Namche Bazaar and one at Dingboche. Both are already in the days shown here.",
+    "stops": {
+     "Namche Bazaar": "Stay 2 nights. Hike up to the Everest View Hotel (about 3,880 m) on the free day and sleep back in Namche.",
+     "Dingboche": "Stay 2 nights. Climb part of Nangkartshang ridge on the free day, then come back down to sleep."
+    }
+   }
   },
   "everest-summit": {
    "reach": "Fly to Lukla and walk 8–10 days to Everest Base Camp, acclimatising on the way.",
    "permits": "An Everest climbing permit, US$15,000 per climber in spring on the South Col route (since September 2025), through a registered operator, plus Sagarmatha National Park and Khumbu fees, a garbage deposit and a liaison officer.",
    "kit": "expedition",
-   "add": []
+   "add": [],
+   "acclim": {
+    "days": "3 to 4 weeks of rotations",
+    "note": "Teams usually make about two rotations from base camp to the upper camps before the summit push. The five days shown here are only that final push, after acclimatising.",
+    "stops": {
+     "Everest Base Camp": "Home between rotations. Expect 3 to 4 weeks from arriving here to being ready for the summit push."
+    }
+   }
   },
   "dolpo": {
    "reach": "Fly Kathmandu to Nepalgunj, then an early flight to Juphal (weather-dependent: keep buffer days). Ringmo is 2–3 days' walk.",
@@ -168,7 +202,16 @@
    "add": [
     "Buffer days for the Juphal flight",
     "Full camping kit: no lodges beyond Phoksundo"
-   ]
+   ],
+   "acclim": {
+    "days": "3 days on the trail",
+    "note": "One each at Phoksundo Lake, Shey Gompa and Dho Tarap, before or between the 5,000 m passes. All three fit in the days shown here.",
+    "stops": {
+     "Phoksundo Lake": "Stay 2 nights at Ringmo before heading for the Kang La. Walk the lakeside trail on the free day.",
+     "Shey Gompa": "Stay 2 nights to recover from the Kang La and visit the monastery.",
+     "Dho Tarap": "Take a full free day here before the Numa La and Baga La."
+    }
+   }
   },
   "kedarkantha": {
    "reach": "Train or fly to Dehradun, then 7–8 h by shared taxi or bus via Mussoorie and Purola to Sankri.",
@@ -177,7 +220,14 @@
    "add": [
     "Microspikes and gaiters for snow (December to March)",
     "Sleeping bag to −10 °C in winter"
-   ]
+   ],
+   "acclim": {
+    "days": "1 night at Sankri first",
+    "note": "No rest day is needed on the trail if you climb in stages.",
+    "stops": {
+     "Sankri": "Sleep a night here before you start, rather than walking straight after the long drive."
+    }
+   }
   },
   "hampta": {
    "reach": "Bus overnight from Delhi to Manali (12–14 h) or fly to Bhuntar. Jobra is a 1 h drive up the Rohtang road.",
@@ -185,7 +235,15 @@
    "kit": "camp",
    "add": [
     "Strapped sandals for river crossings"
-   ]
+   ],
+   "acclim": {
+    "days": "1 to 2 nights in Manali first",
+    "note": "The trail starts at 3,050 m and crosses the pass on day 3, so do your adjusting before it.",
+    "stops": {
+     "Jobra": "Spend 1 to 2 nights in Manali (about 2,050 m) before driving up here.",
+     "Balu ka Ghera": "The best place for a spare day if anyone has a headache. Don't cross the pass with symptoms."
+    }
+   }
   },
   "roopkund": {
    "reach": "Train to Kathgodam, then 9–10 h by road via Gwaldam to Lohajung.",
@@ -193,7 +251,15 @@
    "kit": "high",
    "add": [
     "Ice axe or microspikes for Junargali"
-   ]
+   ],
+   "acclim": {
+    "days": "1 day on the trail",
+    "note": "The climb from Didna to the meadows gains over 1,000 m, and the lake is above 5,000 m. The rest day adds one day to the plan here.",
+    "stops": {
+     "Bedni Bugyal": "Stay 2 nights. Walk higher along the ridge on the free day and come back to sleep.",
+     "Bhagwabasa": "Turn around here if you have a headache or nausea. The lake is another 700 m up."
+    }
+   }
   },
   "vof": {
    "reach": "Train or fly to Rishikesh or Dehradun, 9–10 h by road to Govindghat, a shared jeep to Pulna, then walk to Ghangaria.",
@@ -202,7 +268,14 @@
    "add": [
     "Good rain gear: monsoon is peak bloom",
     "Leech socks and salt in the monsoon"
-   ]
+   ],
+   "acclim": {
+    "days": "No extra day needed",
+    "note": "You sleep at Ghangaria (3,050 m) throughout and come back down each day.",
+    "stops": {
+     "Ghangaria": "Visit the Valley of Flowers first and leave the higher climb to Hemkund for the day after."
+    }
+   }
   },
   "kgl": {
    "reach": "Fly to Srinagar, then 2.5 h by taxi to Sonamarg and the Shitkadi trailhead.",
@@ -211,7 +284,15 @@
    "add": [
     "Strapped sandals for river crossings",
     "Several ID photocopies"
-   ]
+   ],
+   "acclim": {
+    "days": "1 night at Sonamarg, 1 day on the trail",
+    "note": "The first camps climb quickly from 2,730 m to about 3,500 m. The rest day adds one day to the plan here.",
+    "stops": {
+     "Shitkadi (Sonamarg)": "Sleep a night at Sonamarg before you start.",
+     "Vishansar Lake": "Stay 2 nights before Gadsar Pass, the highest point. Kishansar Lake makes an easy free-day walk."
+    }
+   }
   },
   "acircuit": {
    "reach": "Bus or jeep from Kathmandu or Pokhara to Besisahar (6–7 h), then a jeep up the Marsyangdi to Chame. Leave from Jomsom by flight or bus to Pokhara.",
@@ -220,13 +301,25 @@
    "add": [
     "Start the Thorong La crossing by 5 am",
     "Buff against wind and dust below Muktinath"
-   ]
+   ],
+   "acclim": {
+    "days": "1 to 2 days on the trail",
+    "note": "At Manang, before the Thorong La. One is already in the days shown here; take the second if you came up by jeep.",
+    "stops": {
+     "Manang": "Stay 2 to 3 nights. Walk up toward Gangapurna Lake or Ice Lake on the free day and sleep back in the village.",
+     "Thorong Phedi": "Sleep here rather than at High Camp if you feel the altitude at all."
+    }
+   }
   },
   "poonhill": {
    "reach": "From Pokhara, 1.5 h by jeep to Nayapul (or on to Ulleri).",
    "permits": "Annapurna Conservation Area permit (Nepal Tourism Board, Kathmandu or Pokhara). Foreign trekkers must walk with a licensed guide, booked through a registered agency, who arranges the TIMS card.",
    "kit": "lodge",
-   "add": []
+   "add": [],
+   "acclim": {
+    "days": "No extra day needed",
+    "note": "The highest night is at Ghorepani (2,860 m), and Poon Hill is a short morning climb from there."
+   }
   },
   "mardi": {
    "reach": "From Pokhara, 45 min by taxi to Kande.",
@@ -234,7 +327,14 @@
    "kit": "lodge",
    "add": [
     "Microspikes from December to March"
-   ]
+   ],
+   "acclim": {
+    "days": "No extra day needed",
+    "note": "Climb it in stages, with a night at Low Camp, rather than going from Forest Camp to High Camp in one day.",
+    "stops": {
+     "High Camp": "Go no higher than here with a headache or nausea. The base camp is another 900 m up."
+    }
+   }
   },
   "langtang": {
    "reach": "Bus or jeep from Kathmandu to Syabrubesi, 7–8 h on a rough road.",
@@ -242,7 +342,14 @@
    "kit": "lodge",
    "add": [
     "Microspikes for Tserko Ri outside summer"
-   ]
+   ],
+   "acclim": {
+    "days": "1 day on the trail",
+    "note": "At Kyanjin Gompa. It is already in the days shown here; add another if you want to climb Tserko Ri.",
+    "stops": {
+     "Kyanjin Gompa": "Stay at least 2 nights. Use Kyanjin Ri as the acclimatisation hike and leave Tserko Ri (4,984 m) for the day after."
+    }
+   }
   },
   "manaslu": {
    "reach": "Jeep from Kathmandu to Machha Khola or Jagat (8–10 h). Leave from Dharapani by jeep to Besisahar.",
@@ -250,7 +357,15 @@
    "kit": "high",
    "add": [
     "Start the Larkya La crossing by 4 am"
-   ]
+   ],
+   "acclim": {
+    "days": "1 to 2 days on the trail",
+    "note": "One at Samagaun, already in the days shown here. A second at Samdo adds a day and makes the Larkya La safer.",
+    "stops": {
+     "Samagaun": "Stay 2 nights. Hike toward Manaslu Base Camp or Birendra Tal on the free day.",
+     "Samdo": "A second free day here is well worth it before Dharamsala and the pass."
+    }
+   }
   },
   "gokyo": {
    "reach": "Fly Kathmandu (or Ramechhap) to Lukla, then walk 2 days to Namche Bazaar.",
@@ -259,7 +374,15 @@
    "add": [
     "Nepali rupees in cash (few ATMs past Namche)",
     "Buffer day for Lukla flight delays"
-   ]
+   ],
+   "acclim": {
+    "days": "2 days on the trail",
+    "note": "One at Namche Bazaar, already in the days shown here, and one at Machhermo, which adds a day.",
+    "stops": {
+     "Namche Bazaar": "Stay 2 nights. Hike up to the Everest View Hotel (about 3,880 m) on the free day and sleep back in Namche.",
+     "Machhermo": "Stay 2 nights. This side of the valley gains height faster than it feels."
+    }
+   }
   },
   "mustang": {
    "reach": "Fly Pokhara to Jomsom (20 min) or 7–8 h by jeep; Kagbeni is an hour north.",
@@ -268,7 +391,15 @@
    "add": [
     "Buff or scarf for wind and dust",
     "Strong sun protection"
-   ]
+   ],
+   "acclim": {
+    "days": "1 day at Kagbeni, 1 at Lo Manthang",
+    "note": "The flight or drive to Jomsom gains height fast, and the trail then stays between 3,500 and 4,000 m for days.",
+    "stops": {
+     "Kagbeni": "Take a free day here or in Jomsom before you start climbing.",
+     "Lo Manthang": "Stay at least 2 nights. It is the usual rest day, with the old city to explore."
+    }
+   }
   },
   "triund": {
    "reach": "Train to Pathankot or fly to Kangra (Gaggal), then 1 h to McLeod Ganj; walk from Dharamkot or Galu temple.",
@@ -276,7 +407,14 @@
    "kit": "camp",
    "add": [
     "Microspikes for Indrahar Pass in spring"
-   ]
+   ],
+   "acclim": {
+    "days": "None for Triund, 1 night there before Indrahar",
+    "note": "Triund itself is low enough for a day walk. Indrahar Pass is 2,260 m above McLeod Ganj, so don't rush it.",
+    "stops": {
+     "Triund": "Sleep here before going on to Lahesh Cave and the pass."
+    }
+   }
   },
   "bhrigu": {
    "reach": "From Manali, 40 min by taxi up the Rohtang road to Gulaba.",
@@ -284,13 +422,28 @@
    "kit": "camp",
    "add": [
     "Microspikes in May and early June"
-   ]
+   ],
+   "acclim": {
+    "days": "1 to 2 nights in Manali first",
+    "note": "The lake is at 4,300 m, only three days from the road.",
+    "stops": {
+     "Gulaba": "Spend 1 to 2 nights in Manali (about 2,050 m) before starting.",
+     "Rola Kholi": "Go up to the lake and come back down to sleep, not the other way round."
+    }
+   }
   },
   "beaskund": {
    "reach": "From Manali, 30 min by taxi to Solang Nala.",
    "permits": "No permit: just the forest camping fee, arranged by operators.",
    "kit": "camp",
-   "add": []
+   "add": [],
+   "acclim": {
+    "days": "1 night in Manali first",
+    "note": "The trail climbs in easy stages after that.",
+    "stops": {
+     "Solang": "Sleep a night in Manali or Solang before you start."
+    }
+   }
   },
   "kheerganga": {
    "reach": "Bus to Bhuntar, then a local bus up the Parvati valley via Kasol to Barshaini (2–3 h).",
@@ -298,7 +451,11 @@
    "kit": "lodge",
    "add": [
     "Swimwear for the hot spring pool"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "The highest point is under 3,000 m. Climb at an easy pace and drink plenty of water."
+   }
   },
   "prashar": {
    "reach": "Bus from Delhi or Chandigarh to Mandi, then 1.5 h by taxi to Baggi.",
@@ -306,7 +463,11 @@
    "kit": "day",
    "add": [
     "Warm jacket: the lake ridge is cold even in summer"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "The lake is at 2,730 m, low enough for most people to sleep at without preparation."
+   }
   },
   "chandratal": {
    "reach": "From Manali, 4–5 h through the Atal Tunnel and along the Kunzum road to Batal (open roughly June to October).",
@@ -314,7 +475,15 @@
    "kit": "camp",
    "add": [
     "Strong sun protection"
-   ]
+   ],
+   "acclim": {
+    "days": "2 to 3 nights on the way up",
+    "note": "The road takes you from Manali to 4,000 m in a day, which is the main risk here. Coming from Kaza and Spiti, you will already be adjusted.",
+    "stops": {
+     "Batal": "Before coming here, spend 1 to 2 nights in Manali and one around Sissu or Keylong (about 3,100 m).",
+     "Chandratal": "The camps are above 4,200 m. If you feel ill and it gets worse, go down rather than waiting it out."
+    }
+   }
   },
   "miyar": {
    "reach": "From Manali, 4–5 h through the Atal Tunnel to Udaipur in Lahaul, then 2 h to the road end at Khanjar.",
@@ -322,7 +491,14 @@
    "kit": "camp",
    "add": [
     "Strapped sandals for river crossings"
-   ]
+   ],
+   "acclim": {
+    "days": "1 to 2 nights in Lahaul first",
+    "note": "The trail starts high, at 3,500 m, but climbs gently after that.",
+    "stops": {
+     "Khanjar": "Spend 1 to 2 nights around Keylong (about 3,100 m) or Udaipur before you start."
+    }
+   }
   },
   "harkidun": {
    "reach": "Train or fly to Dehradun, then 7–8 h by road via Mussoorie and Purola to Sankri.",
@@ -330,7 +506,14 @@
    "kit": "camp",
    "add": [
     "Microspikes and gaiters for snow (December to March)"
-   ]
+   ],
+   "acclim": {
+    "days": "No extra day needed",
+    "note": "The valley climbs slowly over four days. Sleep a night at Sankri before you start.",
+    "stops": {
+     "Osla": "A pleasant place for a spare day if you want an easier climb."
+    }
+   }
   },
   "brahmatal": {
    "reach": "Train to Kathgodam, then 9–10 h by road via Gwaldam to Lohajung.",
@@ -339,7 +522,11 @@
    "add": [
     "Microspikes and gaiters for snow (December to March)",
     "Sleeping bag to −10 °C in winter"
-   ]
+   ],
+   "acclim": {
+    "days": "No extra day needed",
+    "note": "The camps rise in easy steps. Sleep a night at Lohajung before you start."
+   }
   },
   "kuari": {
    "reach": "Train or fly to Rishikesh or Dehradun, 9–10 h by road to Joshimath, then 30 min to Dhak.",
@@ -347,7 +534,14 @@
    "kit": "camp",
    "add": [
     "Microspikes and gaiters for snow (December to March)"
-   ]
+   ],
+   "acclim": {
+    "days": "1 night at Joshimath first",
+    "note": "No rest day is needed on the trail if you climb in stages.",
+    "stops": {
+     "Dhak": "Sleep a night at Joshimath (about 1,890 m) before you start."
+    }
+   }
   },
   "kedarnath": {
    "reach": "Train or fly to Rishikesh or Dehradun, 7–9 h by road to Sonprayag, then a shared jeep to Gaurikund.",
@@ -355,7 +549,15 @@
    "kit": "lodge",
    "add": [
     "Good rain gear: the weather turns fast"
-   ]
+   ],
+   "acclim": {
+    "days": "1 night on the way up",
+    "note": "Gaurikund to Kedarnath gains 1,600 m, and most people do it in a day. Splitting the climb is much easier on the body and adds one day.",
+    "stops": {
+     "Linchauli": "Sleep here at about 3,000 m and finish the climb the next morning.",
+     "Kedarnath": "If you came up in one day, or by helicopter, rest a day here before going on to Vasuki Tal (4,135 m)."
+    }
+   }
   },
   "tungnath": {
    "reach": "Train or fly to Rishikesh or Dehradun, then 8 h by road via Rudraprayag and Ukhimath to Chopta.",
@@ -364,7 +566,14 @@
    "add": [
     "Down jacket, beanie and gloves for sunrise on Chandrashila",
     "Microspikes in winter"
-   ]
+   ],
+   "acclim": {
+    "days": "1 night at Chopta first",
+    "note": "It is a short climb, and a night at 2,680 m makes it easier.",
+    "stops": {
+     "Chopta": "Sleep here before walking up, rather than driving in and climbing the same day."
+    }
+   }
   },
   "gaumukh": {
    "reach": "Train or fly to Rishikesh or Dehradun, then about 10 h by road via Uttarkashi to Gangotri.",
@@ -372,7 +581,15 @@
    "kit": "camp",
    "add": [
     "Category 4 sunglasses for the glacier"
-   ]
+   ],
+   "acclim": {
+    "days": "2 days",
+    "note": "One at Gangotri before you start and one at Bhojbasa before Tapovan. Each adds a day to the plan here.",
+    "stops": {
+     "Gangotri": "Stay 2 nights. The road brings you straight up to 3,100 m.",
+     "Bhojbasa": "Stay 2 nights and visit Gaumukh in between. Tapovan is another 670 m up."
+    }
+   }
   },
   "pindari": {
    "reach": "Train to Kathgodam, then 6–7 h by road via Bageshwar to Kharkiya or Loharkhet.",
@@ -380,7 +597,11 @@
    "kit": "lodge",
    "add": [
     "Sleeping bag: rest houses are basic"
-   ]
+   ],
+   "acclim": {
+    "days": "No extra day needed",
+    "note": "The trail gains height gradually over four days."
+   }
   },
   "darma": {
    "reach": "Train to Kathgodam or Tanakpur, about 10 h by road to Dharchula, then 3 h by jeep to Sobla or Dugtu.",
@@ -388,7 +609,14 @@
    "kit": "camp",
    "add": [
     "Strapped sandals for river crossings"
-   ]
+   ],
+   "acclim": {
+    "days": "No extra day needed",
+    "note": "The road and trail climb gradually to Dugtu, and you sleep there while visiting the glacier.",
+    "stops": {
+     "Dugtu": "Sleep here at 3,210 m, walk up to Panchachuli Base Camp for the day and come back down."
+    }
+   }
   },
   "dayara": {
    "reach": "Train or fly to Dehradun, then 6–7 h by road via Uttarkashi to Raithal.",
@@ -396,7 +624,11 @@
    "kit": "camp",
    "add": [
     "Microspikes and gaiters for snow (December to March)"
-   ]
+   ],
+   "acclim": {
+    "days": "No extra day needed",
+    "note": "The climb is spread over easy days. Sleep a night at Raithal before you start."
+   }
   },
   "tarsar": {
    "reach": "Fly to Srinagar, then 3 h by taxi via Pahalgam to Aru.",
@@ -404,7 +636,15 @@
    "kit": "camp",
    "add": [
     "Strapped sandals for river crossings"
-   ]
+   ],
+   "acclim": {
+    "days": "1 night at Aru first",
+    "note": "The camps then rise by about 500 m a night, so walk slowly and take a spare day if you need it.",
+    "stops": {
+     "Aru": "Sleep a night here or in Pahalgam before you start.",
+     "Shekwas": "The place for a spare day if anyone feels the altitude before Tarsar."
+    }
+   }
   },
   "markha": {
    "reach": "Fly to Leh and rest two days to acclimatise; Chilling is 2 h by road.",
@@ -413,7 +653,15 @@
    "add": [
     "Strong sun protection: the air is thin and dry",
     "Strapped sandals for river crossings"
-   ]
+   ],
+   "acclim": {
+    "days": "2 to 3 days in Leh first",
+    "note": "Leh is at about 3,500 m, and flying in from the plains gives your body no time to adjust. These days come before day 1.",
+    "stops": {
+     "Chilling": "Spend 2 to 3 days in Leh before you start, and do very little on the first.",
+     "Hankar": "Nimaling is 780 m higher. Add a night here if you still feel the altitude."
+    }
+   }
   },
   "goechala": {
    "reach": "Fly to Bagdogra or take a train to New Jalpaiguri, then 7–8 h by road to Yuksom.",
@@ -421,13 +669,24 @@
    "kit": "camp",
    "add": [
     "Sleeping bag to −10 °C"
-   ]
+   ],
+   "acclim": {
+    "days": "1 day on the trail",
+    "note": "At Dzongri, after the 1,000 m climb from Tshoka. It is already in the days shown here.",
+    "stops": {
+     "Dzongri": "Stay 2 nights. Climb Dzongri Top for the sunrise on the free day and come back to sleep."
+    }
+   }
   },
   "sandakphu": {
    "reach": "Fly to Bagdogra or take a train to New Jalpaiguri, 3 h by road to Darjeeling, then 1 h to Manebhanjan.",
    "permits": "Singalila National Park entry at Manebhanjan, where you also hire the local guide, who is mandatory. Foreign nationals carry a passport: the trail crosses into Nepal.",
    "kit": "lodge",
-   "add": []
+   "add": [],
+   "acclim": {
+    "days": "No extra day needed",
+    "note": "The ridge rises gradually. If you drive up to Sandakphu instead of walking, take the first day easy."
+   }
   },
   "dzukou": {
    "reach": "Fly or take a train to Dimapur, 2–3 h by road to Kohima, then 45 min to Viswema.",
@@ -435,7 +694,11 @@
    "kit": "lodge",
    "add": [
     "Sleeping bag: the rest house is a bare dormitory"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "The valley is at about 2,450 m, below the height where altitude usually causes trouble."
+   }
   },
   "netravati": {
    "reach": "Overnight bus from Bengaluru or Mangaluru to Kalasa, then a local jeep to Samse.",
@@ -443,7 +706,11 @@
    "kit": "day",
    "add": [
     "Leech socks and salt in the monsoon"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "This trail stays low enough that altitude is rarely a problem. Pace yourself and drink plenty of water."
+   }
   },
   "tadiandamol": {
    "reach": "Bus to Madikeri in Coorg, then 1 h by road to Kakkabe.",
@@ -451,7 +718,11 @@
    "kit": "day",
    "add": [
     "Leech socks and salt in the monsoon"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "This trail stays low enough that altitude is rarely a problem. Pace yourself and drink plenty of water."
+   }
   },
   "kudremukh": {
    "reach": "Overnight bus from Bengaluru to Kalasa, then a jeep to Mullodi.",
@@ -459,7 +730,11 @@
    "kit": "day",
    "add": [
     "Leech socks and salt in the monsoon"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "This trail stays low enough that altitude is rarely a problem. Pace yourself and drink plenty of water."
+   }
   },
   "kumaraparvatha": {
    "reach": "Train or overnight bus from Bengaluru to Kukke Subramanya (6–7 h).",
@@ -468,13 +743,21 @@
    "add": [
     "3 L of water: there is little on the trail",
     "Leech socks and salt in the monsoon"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "This trail stays low enough that altitude is rarely a problem. Pace yourself and drink plenty of water."
+   }
   },
   "mullayanagiri": {
    "reach": "Bus to Chikkamagaluru, then 30 min by road to Sarpadhari.",
    "permits": "None for the walk. Vehicles on the summit road are regulated on busy days.",
    "kit": "day",
-   "add": []
+   "add": [],
+   "acclim": {
+    "days": "Not needed",
+    "note": "This trail stays low enough that altitude is rarely a problem. Pace yourself and drink plenty of water."
+   }
   },
   "chembra": {
    "reach": "Bus or drive from Kozhikode or Mysuru to Meppadi in Wayanad, then 15 min to the trailhead.",
@@ -482,7 +765,11 @@
    "kit": "day",
    "add": [
     "Leech socks and salt in the monsoon"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "This trail stays low enough that altitude is rarely a problem. Pace yourself and drink plenty of water."
+   }
   },
   "meesapulimala": {
    "reach": "Bus to Munnar, then a KFDC jeep to the base camp.",
@@ -490,7 +777,11 @@
    "kit": "lodge",
    "add": [
     "Leech socks and salt in the monsoon"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "The summit is 2,640 m and you sleep lower."
+   }
   },
   "agasthyarkoodam": {
    "reach": "Train or fly to Thiruvananthapuram, then 1.5 h by road to Bonacaud.",
@@ -499,13 +790,21 @@
    "add": [
     "Sleeping bag and mat for the Athirumala shelter",
     "Leech socks and salt in the monsoon"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "This trail stays low enough that altitude is rarely a problem. Pace yourself and drink plenty of water."
+   }
   },
   "kalsubai": {
    "reach": "Train to Igatpuri or Kasara, then a bus or shared jeep to Bari.",
    "permits": "A small sanctuary entry fee at Bari.",
    "kit": "day",
-   "add": []
+   "add": [],
+   "acclim": {
+    "days": "Not needed",
+    "note": "This trail stays low enough that altitude is rarely a problem. Pace yourself and drink plenty of water."
+   }
   },
   "harishchandragad": {
    "reach": "Bus from Pune or Mumbai via Rajur to Pachnai or Khireshwar (5–6 h).",
@@ -513,13 +812,24 @@
    "kit": "day",
    "add": [
     "Sleeping bag if you stay overnight in the caves"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "This trail stays low enough that altitude is rarely a problem. Pace yourself and drink plenty of water."
+   }
   },
   "druk": {
    "reach": "Fly into Paro, or cross by road from India at Phuentsholing.",
    "permits": "A Bhutan visa and the Sustainable Development Fee (US$100 a night; ₹1,200 a night for Indians), with a licensed Bhutanese operator and guide, who arrange the route permits.",
    "kit": "camp",
-   "add": []
+   "add": [],
+   "acclim": {
+    "days": "2 nights in Paro first",
+    "note": "The first day climbs 1,000 m to a camp near 3,500 m, so arrive adjusted.",
+    "stops": {
+     "Ta Dzong, Paro": "Spend 2 nights in Paro. The walk up to Tiger's Nest (about 3,120 m) is a good warm-up."
+    }
+   }
   },
   "tmb": {
    "reach": "Fly to Geneva, then 1–1.5 h by shuttle or bus to Chamonix and Les Houches.",
@@ -527,7 +837,11 @@
    "kit": "lodge",
    "add": [
     "Euros and Swiss francs in cash"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "This trail stays low enough that altitude is rarely a problem. Pace yourself and drink plenty of water."
+   }
   },
   "altavia1": {
    "reach": "Fly to Venice or Innsbruck, then train and bus via Dobbiaco to Lago di Braies. At the end, a bus from La Pissa to Belluno and a train to Venice.",
@@ -535,7 +849,11 @@
    "kit": "lodge",
    "add": [
     "Euros in cash: not every rifugio takes cards"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "This trail stays low enough that altitude is rarely a problem. Pace yourself and drink plenty of water."
+   }
   },
   "gr20": {
    "reach": "Fly or take the ferry to Calvi, then a taxi or shuttle to Calenzana. From Conca, a shuttle to Porto-Vecchio.",
@@ -544,7 +862,11 @@
    "add": [
     "Gloves for the chains and slabs",
     "Euros in cash"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "This trail stays low enough that altitude is rarely a problem. Pace yourself and drink plenty of water."
+   }
   },
   "laugavegur": {
    "reach": "Fly to Keflavík, then a highland bus from Reykjavík to Landmannalaugar (about 4 h, summer only). Buses leave Þórsmörk for Reykjavík.",
@@ -553,7 +875,11 @@
    "add": [
     "River-crossing sandals",
     "Windproof and waterproof shell"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "This trail stays low enough that altitude is rarely a problem. Pace yourself and drink plenty of water."
+   }
   },
   "whw": {
    "reach": "Train from Glasgow Queen Street to Milngavie (25 min). From Fort William, train or bus back to Glasgow.",
@@ -561,7 +887,11 @@
    "kit": "lodge",
    "add": [
     "Midge head net and repellent (Jun to Aug)"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "This trail stays low enough that altitude is rarely a problem. Pace yourself and drink plenty of water."
+   }
   },
   "hauteroute": {
    "reach": "Fly to Geneva, then shuttle to Chamonix. From Zermatt, train to Visp and on to Geneva or Zurich.",
@@ -570,7 +900,11 @@
    "add": [
     "Swiss francs in cash",
     "Microspikes early in the season"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "The passes reach almost 3,000 m, but you sleep lower most nights."
+   }
   },
   "kilimanjaro": {
    "reach": "Fly to Kilimanjaro International Airport, 1 h by road to Moshi; your operator drives you to Machame Gate.",
@@ -578,13 +912,28 @@
    "kit": "high",
    "add": [
     "Summit night: −15 °C with wind"
-   ]
+   ],
+   "acclim": {
+    "days": "1 day on the trail",
+    "note": "Choose the 7-day version, shown here. It adds a night at Karanga that the 6-day climb skips, and guides report more people reaching the top with it.",
+    "stops": {
+     "Lava Tower": "The acclimatisation climb: up to 4,630 m for lunch, then down to Barranco to sleep.",
+     "Barranco Camp": "Next night at Karanga (4,035 m), not straight on to Barafu."
+    }
+   }
   },
   "inca": {
    "reach": "Fly to Cusco and rest two days; your operator drives you via Ollantaytambo to Km 82.",
    "permits": "Permits are capped at 500 people a day, staff included, and sold only through licensed operators, often months ahead. Bring the passport you booked with. Closed every February.",
    "kit": "camp",
-   "add": []
+   "add": [],
+   "acclim": {
+    "days": "2 days in Cusco or the Sacred Valley first",
+    "note": "Cusco is at about 3,400 m. The Sacred Valley is lower and an easier place for the first nights.",
+    "stops": {
+     "Km 82": "Spend at least 2 days in Cusco or the Sacred Valley before you start."
+    }
+   }
   },
   "wtrek": {
    "reach": "Fly to Punta Arenas or Puerto Natales, bus to the park, then the catamaran across Lago Pehoé.",
@@ -592,7 +941,11 @@
    "kit": "lodge",
    "add": [
     "Windproof shell: gusts can top 100 km/h"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "This trail stays low enough that altitude is rarely a problem. Pace yourself and drink plenty of water."
+   }
   },
   "salkantay": {
    "reach": "Fly to Cusco and rest two days; operators drive via Mollepata to Soraypampa (about 4 h). Back from Aguas Calientes by train to Ollantaytambo or Cusco.",
@@ -600,7 +953,15 @@
    "kit": "camp",
    "add": [
     "Rain shell for the cloud forest"
-   ]
+   ],
+   "acclim": {
+    "days": "2 to 3 days in Cusco or the Sacred Valley first",
+    "note": "The first night is already at 3,870 m, with the 4,600 m pass the next day.",
+    "stops": {
+     "Soraypampa": "Come here only after 2 to 3 days in Cusco (about 3,400 m) or the Sacred Valley.",
+     "Humantay Lake": "A good acclimatisation climb: up to 4,200 m, then back to Soraypampa to sleep."
+    }
+   }
   },
   "santacruz": {
    "reach": "Bus from Lima to Huaraz (about 8 h) and rest there two days, then a colectivo via Caraz to Cashapampa.",
@@ -608,7 +969,14 @@
    "kit": "camp",
    "add": [
     "Warm sleeping bag: nights below freezing"
-   ]
+   ],
+   "acclim": {
+    "days": "2 days in Huaraz first",
+    "note": "Huaraz is at about 3,050 m, with day walks to high lakes that prepare you for the 4,750 m pass.",
+    "stops": {
+     "Cashapampa": "Spend 2 days in Huaraz before you start, with a day walk such as Laguna Churup."
+    }
+   }
   },
   "fitzroy": {
    "reach": "Fly to El Calafate, then a bus to El Chaltén (about 3 h).",
@@ -616,7 +984,11 @@
    "kit": "camp",
    "add": [
     "Windproof shell: Patagonian gusts top 100 km/h"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "This trail stays low enough that altitude is rarely a problem. Pace yourself and drink plenty of water."
+   }
   },
   "rim2rim": {
    "reach": "Fly to Las Vegas or Phoenix. A seasonal shuttle runs between the South and North Rims (about 4.5 h).",
@@ -625,7 +997,11 @@
    "add": [
     "Water bottles for 3 to 4 L, and electrolytes",
     "Sun hat: over 40 °C at the bottom in summer"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "The North Rim is at about 2,500 m. A night there before you start helps; heat is the bigger danger on this trail."
+   }
   },
   "halfdome": {
    "reach": "Fly to Fresno or San Francisco, then drive or take the YARTS bus to Yosemite Valley.",
@@ -634,7 +1010,11 @@
    "add": [
     "Grippy gloves for the cables",
     "Headlamp for the dawn start"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "The top is below 2,700 m. A night in Yosemite Valley first is plenty."
+   }
   },
   "wonderland": {
    "reach": "Fly to Seattle, then about 2.5 h by car to Longmire. Rent a car; there is no public transport.",
@@ -642,7 +1022,11 @@
    "kit": "camp",
    "add": [
     "Microspikes until mid July"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "This trail stays low enough that altitude is rarely a problem. Pace yourself and drink plenty of water."
+   }
   },
   "berglake": {
    "reach": "Fly to Edmonton or Kamloops, then drive to Mount Robson Visitor Centre (about 4 h from Edmonton, near Valemount).",
@@ -650,7 +1034,11 @@
    "kit": "camp",
    "add": [
     "Bear spray"
-   ]
+   ],
+   "acclim": {
+    "days": "Not needed",
+    "note": "This trail stays low enough that altitude is rarely a problem. Pace yourself and drink plenty of water."
+   }
   },
   "fuji": {
    "reach": "Bus from Shinjuku in Tokyo to the Fuji Subaru Line 5th Station (about 2.5 h).",
@@ -658,7 +1046,15 @@
    "kit": "lodge",
    "add": [
     "Warm layers: the summit is near 0 °C at sunrise"
-   ]
+   ],
+   "acclim": {
+    "days": "1 night in a mountain hut",
+    "note": "Sleeping partway up instead of climbing through the night makes altitude sickness less likely.",
+    "stops": {
+     "Fuji Subaru Line 5th Station": "Wait here for an hour or so before you start walking.",
+     "7th Station": "Sleep in a hut here or at the 8th Station, then climb to the summit in the morning."
+    }
+   }
   },
   "ruinsara": {
    "reach": "Dehradun to Sankri, about 200 km and 9 to 10 h by road, then a 12 km jeep track to Taluka.",
@@ -666,7 +1062,14 @@
    "kit": "camp",
    "add": [
     "Cash (no ATM at Sankri)"
-   ]
+   ],
+   "acclim": {
+    "days": "No extra day needed",
+    "note": "The only big step is the last one, 590 m up to the lake.",
+    "stops": {
+     "Devsu Thach": "Pause a day here if you feel the altitude before going up to Ruinsara Tal."
+    }
+   }
   },
   "sundardhunga": {
    "reach": "Train to Kathgodam, about 8 h by road to Bageshwar and Kapkot, then a jeep toward Kharkiya and a short walk to Khati.",
@@ -675,7 +1078,14 @@
    "add": [
     "Strapped sandals for river crossings",
     "Helmet for the landslip sections"
-   ]
+   ],
+   "acclim": {
+    "days": "1 day on the trail",
+    "note": "At Kathalia, already in the days shown here: the Maiktoli visit is the acclimatisation hike.",
+    "stops": {
+     "Kathalia": "Stay 2 nights. Walk up to Maiktoli Base Camp in between and sleep back here before Baluni Top."
+    }
+   }
   },
   "pinbhaba": {
    "reach": "Shimla to Kafnu, about 210 km and 8 to 9 h by road via Wangtu. From Mudh, 2 h by road to Kaza.",
@@ -683,7 +1093,14 @@
    "kit": "high",
    "add": [
     "Strapped sandals for river crossings"
-   ]
+   ],
+   "acclim": {
+    "days": "1 day on the trail",
+    "note": "At Phutsirang, before the pass. It adds one day to the plan here.",
+    "stops": {
+     "Phutsirang": "Stay 2 nights. Walk a little toward the pass on the free day and come back to sleep."
+    }
+   }
   },
   "tirthan": {
    "reach": "Bus to Aut on the Delhi–Manali road, then about 1.5 h by taxi through Banjar to Gushaini.",
@@ -691,7 +1108,14 @@
    "kit": "camp",
    "add": [
     "Binoculars for the birds"
-   ]
+   ],
+   "acclim": {
+    "days": "1 day on the trail",
+    "note": "The trail climbs from 2,070 m to 3,250 m on day 2, then keeps going. The rest day adds one day to the plan here.",
+    "stops": {
+     "Nada Thach": "Stay 2 nights before going up to Majhoni."
+    }
+   }
   },
   "warwan": {
    "reach": "Srinagar to Inshan, about 6 h by road over Margan Top, open roughly June to October. From Panikhar, 2 to 3 h to Kargil.",
@@ -700,7 +1124,14 @@
    "add": [
     "Rope, harness and crampons (via the guide)",
     "Strapped sandals for river crossings"
-   ]
+   ],
+   "acclim": {
+    "days": "1 day on the trail",
+    "note": "At Kaintal, before the 900 m climb over Bhot Kol. It adds one day to the plan here.",
+    "stops": {
+     "Kaintal": "Stay 2 nights before the glacier crossing."
+    }
+   }
   },
   "zemu": {
    "reach": "Fly to Bagdogra, 5 h by road to Gangtok, then about 6 h to Lachen. The Lachen road is often cut by landslides, so check it first.",
@@ -708,7 +1139,16 @@
    "kit": "high",
    "add": [
     "Leech socks for the lower forest"
-   ]
+   ],
+   "acclim": {
+    "days": "1 night at Lachen, 2 days on the trail",
+    "note": "The day at Jakthang adds one to the plan here; the one at Rest Camp is already in it.",
+    "stops": {
+     "Lachen": "Sleep a night here before you start.",
+     "Jakthang": "Stay 2 nights. It is the last camp below 4,000 m.",
+     "Rest Camp": "Stay 2 nights before Green Lake."
+    }
+   }
   },
   "narphu": {
    "reach": "Bus or jeep from Kathmandu or Pokhara to Besisahar (6–7 h), then a jeep up the Marsyangdi to Koto (4–5 h). Leave by jeep from Manang.",
@@ -717,7 +1157,16 @@
    "add": [
     "Start the Kang La crossing by 5 am",
     "Buff against wind and dust"
-   ]
+   ],
+   "acclim": {
+    "days": "2 days on the trail",
+    "note": "One at Phu and one at Nar, before the Kang La. Both are already in the days shown here.",
+    "stops": {
+     "Meta": "The road brings you up fast, so this is a big first climb. Add a night here if you feel it.",
+     "Phu": "Stay 2 nights. Walk toward Himlung Base Camp on the free day and sleep back in Phu.",
+     "Nar": "Stay 2 nights before the Kang La."
+    }
+   }
   },
   "tsum": {
    "reach": "Jeep from Kathmandu to Machha Khola or, when the road is open, Jagat (8–10 h).",
@@ -725,7 +1174,14 @@
    "kit": "lodge",
    "add": [
     "Modest clothes for the monasteries"
-   ]
+   ],
+   "acclim": {
+    "days": "No extra day needed",
+    "note": "The valley climbs gently, by less than 500 m between the higher villages. If you take a rest day anyway, take it at Nile.",
+    "stops": {
+     "Nile": "A good place to pause if you feel the altitude before Mu Gompa."
+    }
+   }
   },
   "rolwaling": {
    "reach": "Bus or jeep from Kathmandu through Charikot to Chhetchhet, 8–9 h.",
@@ -734,7 +1190,15 @@
    "add": [
     "Microspikes above Na outside summer",
     "Sleeping bag to about −10 °C"
-   ]
+   ],
+   "acclim": {
+    "days": "1 to 2 days on the trail",
+    "note": "The trail jumps 900 m from Dongang to Beding. A rest day there adds one day to the plan here.",
+    "stops": {
+     "Beding": "Stay 2 nights after the big climb from Dongang.",
+     "Na": "Stay 2 nights and visit Tsho Rolpa as a day walk, sleeping back here."
+    }
+   }
   },
   "makalu": {
    "reach": "Fly Kathmandu to Tumlingtar (about 1 h), then a jeep to Num, 5–6 h on a rough road.",
@@ -743,7 +1207,15 @@
    "add": [
     "Leech socks for the lower forest",
     "Spare days for snow on Shipton La"
-   ]
+   ],
+   "acclim": {
+    "days": "2 days on the trail",
+    "note": "One at Khongma Danda, already in the days shown here, and one at Langmale Kharka, which adds a day.",
+    "stops": {
+     "Khongma Danda": "Stay 2 nights. You have just climbed 1,400 m from Tashigaon and the Shipton La is next.",
+     "Langmale Kharka": "Stay 2 nights before base camp, or visit base camp as a day walk and sleep back here."
+    }
+   }
   },
   "limi": {
    "reach": "Fly Kathmandu to Nepalgunj, then an early flight to Simikot (about 50 min, weather-dependent: keep buffer days).",
@@ -752,7 +1224,16 @@
    "add": [
     "Buffer days for the Simikot flight",
     "Full camping kit: few lodges after Yalbang"
-   ]
+   ],
+   "acclim": {
+    "days": "2 days on the trail",
+    "note": "One before the Nara La and one before the Nyalu La.",
+    "stops": {
+     "Simikot": "You fly in to nearly 3,000 m. Keep the first day short; the trail drops from here.",
+     "Yari": "Stay 2 nights before the Nara La (4,560 m).",
+     "Jang": "Take a free day here or at the hot springs beyond before the Nyalu La (4,990 m)."
+    }
+   }
   }
  }
 }

@@ -3,7 +3,7 @@
 
 Writes, for search engines and link previews:
   treks/index.html          every trail, grouped by region
-  treks/<id>/index.html     one plain page per trail: intro, stats, getting there, permits, gear, stops, and a link into the 3D view
+  treks/<id>/index.html     one plain page per trail: intro, stats, acclimatisation, getting there, permits, gear, stops, and a link into the 3D view
   assets/og/<id>.jpg        a 1200x630 link-preview card per trail (top-down terrain, the route, the name)
   sitemap.xml, robots.txt, llms.txt
   index.html                the plain list of every trail in the 3D page's footer, between its trails markers
@@ -88,6 +88,21 @@ def plan_html(t, P):
   <h3 class="gear-title">Gear bag <small>{e(bag['label'])} kit · {e(bag['pack'])} · {e(bag['weight'])}</small></h3>
   <div class="gear">{cols}</div>
   <p class="plan-note">{e(P['note'])}</p>"""
+
+
+def acclim_of(t, P):
+    """the trail's recommended acclimatisation (days, note, advice by stop name), or {}"""
+    return ((P and P["treks"].get(t["id"])) or {}).get("acclim", {})
+
+
+def acclim_html(t, P):
+    a = acclim_of(t, P)
+    if not a:
+        return ""
+    R = P["acclim"]
+    return f"""<h2>Recommended acclimatisation</h2>
+  <div class="acclim"><strong>{e(a['days'])}</strong><p>{e(a['note'])}</p></div>
+  <p class="plan-note">{e(R['rule'])} <a href="{e(R['url'])}">{e(R['source'])}</a></p>"""
 
 
 def group_of(t):
@@ -232,8 +247,9 @@ def trek_page(t, L, by_area, has_img, P=None, cols=()):
         ],
     }
     extra = f'  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n  <script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>\n'
+    rest = acclim_of(t, P).get("stops", {})
     stop_html = "".join(
-        f'<li class="{"summit" if p["summit"] else ""}"><h3>{e(p["name"])} <small>{int(p["alt"]):,} m</small></h3>{f'<p class="when">{e(day_km(t, p))}</p>' if day_km(t, p) else ""}<p>{e(p.get("text", ""))}</p></li>'
+        f'<li class="{"summit" if p["summit"] else ""}"><h3>{e(p["name"])} <small>{int(p["alt"]):,} m</small></h3>{f'<p class="when">{e(day_km(t, p))}</p>' if day_km(t, p) else ""}<p>{e(p.get("text", ""))}</p>{f'<p class="acclim-stop"><b>Acclimatisation</b>{e(rest[p["name"]])}</p>' if p["name"] in rest else ""}</li>'
         for p in ss)
     seg_notes = "".join(f'<p class="note"><strong>{e(s["name"])}.</strong> {e(s["note"])}</p>' for s in t["segments"] if s.get("note"))
     near = [x for x in by_area[t["area"]] if x["id"] != t["id"]][:6]
@@ -258,6 +274,7 @@ def trek_page(t, L, by_area, has_img, P=None, cols=()):
     <div><dt>Best season</dt><dd>{e(st['season'])}</dd></div>
   </dl>
   {f'<aside class="lesson"><span>What this trail teaches{f" · <b>{VALUES[les[0]]}</b>" if les[0] in VALUES else ""}</span><strong>{e(les[0])}</strong><p>{e(les[1])}</p></aside>' if les else ''}
+  {acclim_html(t, P)}
   {plan_html(t, P)}
   <h2>The route, stop by stop</h2>
   <ol class="stops">{stop_html}</ol>
@@ -534,11 +551,11 @@ def home_trails(treks, by_area):
             f'{rows}\n      </nav>\n      ')
 
 
-def llms_txt(treks, by_area, cols):
+def llms_txt(treks, by_area, cols, P=None):
     out = [f"# {BRAND}: Himalayan treks in 3D", "",
            f"> {BRAND} is a community joining Stoic philosophy with Himalayan mountain life. Its website shows {len(treks)} treks "
            "of India, Nepal and around the world as interactive 3D maps built from real elevation data: pick a trail and the camera "
-           "flies its route camp to camp, with each stop's altitude, trek day and distance, the best season, permits and a packing list.", "",
+           "flies its route camp to camp, with each stop's altitude, trek day and distance, the best season, recommended acclimatisation, permits and a packing list.", "",
            "The 3D page needs JavaScript and WebGL. Every trail also has a plain HTML page with the same facts, listed below; those are the "
            "pages to read and cite. Routes and camps are approximate and not for navigation.", "",
            "## Main pages", "",
@@ -553,7 +570,8 @@ def llms_txt(treks, by_area, cols):
             for t in ts:
                 st = t["stats"]
                 out.append(f'- [{t["name"]}]({SITE}treks/{t["id"]}/): {t["subtitle"]}. {area}, {t["country"]}; '
-                           f'{st["duration"]}, up to {st["maxAlt"]}, {st["difficulty"].lower()}; season {st["season"]}')
+                           f'{st["duration"]}, up to {st["maxAlt"]}, {st["difficulty"].lower()}; season {st["season"]}'
+                           + (f'; acclimatisation: {acclim_of(t, P)["days"].lower()}' if acclim_of(t, P) else ""))
     out += ["", "## Lists by month, region and level", ""]
     out += [f"- [{h1}]({SITE}treks/{path}/)" for path, h1, *_ in cols]
     out += ["", "## Optional", "",
@@ -589,7 +607,7 @@ def main():
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     (ROOT / "robots.txt").write_text(robots_txt())
-    (ROOT / "llms.txt").write_text(llms_txt(treks, by_area, cols))
+    (ROOT / "llms.txt").write_text(llms_txt(treks, by_area, cols, P))
     home = ROOT / "index.html"
     h = home.read_text()
     a, b = "<!-- trails:start -->", "<!-- trails:end -->"
