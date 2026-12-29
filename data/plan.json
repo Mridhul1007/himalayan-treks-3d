@@ -659,6 +659,56 @@
    "add": [
     "Warm layers: the summit is near 0 °C at sunrise"
    ]
+  },
+  "ruinsara": {
+   "reach": "Dehradun to Sankri, about 200 km and 9 to 10 h by road, then a 12 km jeep track to Taluka.",
+   "permits": "A Govind wildlife sanctuary permit, checked at Sankri. Go with a registered local guide.",
+   "kit": "camp",
+   "add": [
+    "Cash (no ATM at Sankri)"
+   ]
+  },
+  "sundardhunga": {
+   "reach": "Train to Kathgodam, about 8 h by road to Bageshwar and Kapkot, then a jeep toward Kharkiya and a short walk to Khati.",
+   "permits": "A forest entry permit from the forest office in Bageshwar; allow several days. Hire a guide who has walked the upper valley this season.",
+   "kit": "camp",
+   "add": [
+    "Strapped sandals for river crossings",
+    "Helmet for the landslip sections"
+   ]
+  },
+  "pinbhaba": {
+   "reach": "Shimla to Kafnu, about 210 km and 8 to 9 h by road via Wangtu. From Mudh, 2 h by road to Kaza.",
+   "permits": "Forest permission and registration at Kafnu, with photo ID. Foreign nationals should ask about an Inner Line Permit in Reckong Peo.",
+   "kit": "high",
+   "add": [
+    "Strapped sandals for river crossings"
+   ]
+  },
+  "tirthan": {
+   "reach": "Bus to Aut on the Delhi–Manali road, then about 1.5 h by taxi through Banjar to Gushaini.",
+   "permits": "A Great Himalayan National Park permit from the office at Sai Ropa, with a daily fee and a guide.",
+   "kit": "camp",
+   "add": [
+    "Binoculars for the birds"
+   ]
+  },
+  "warwan": {
+   "reach": "Srinagar to Inshan, about 6 h by road over Margan Top, open roughly June to October. From Panikhar, 2 to 3 h to Kargil.",
+   "permits": "Carry photo ID for the checkpoints. Rules vary, so ask the Kishtwar district administration and use a registered guide; the pass is a glacier crossing.",
+   "kit": "high",
+   "add": [
+    "Rope, harness and crampons (via the guide)",
+    "Strapped sandals for river crossings"
+   ]
+  },
+  "zemu": {
+   "reach": "Fly to Bagdogra, 5 h by road to Gangtok, then about 6 h to Lachen. The Lachen road is often cut by landslides, so check it first.",
+   "permits": "Restricted area: no independent trekking. A registered Sikkim agency arranges the trekking, forest and army clearances. Foreign nationals need extra permits; apply months ahead.",
+   "kit": "high",
+   "add": [
+    "Leech socks for the lower forest"
+   ]
   }
  }
 }

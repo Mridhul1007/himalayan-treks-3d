@@ -38,7 +38,8 @@ def tile(z, x, y):
 def bake(trek, max_grid=None, out_path=None, maxz=14):
     MAX_GRID_ = max_grid or MAX_GRID
     pts = [p for s in trek["segments"] for p in s["points"]]
-    lats = [p["lat"] for p in pts]; lons = [p["lon"] for p in pts]
+    ext = trek.get("frame", [])   # optional [lat, lon] points off the route that must be on the map, such as the peak a trail walks toward
+    lats = [p["lat"] for p in pts] + [q[0] for q in ext]; lons = [p["lon"] for p in pts] + [q[1] for q in ext]
     lat0 = (min(lats) + max(lats)) / 2
     dlat = PAD_KM / 110.57; dlon = PAD_KM / (111.32 * math.cos(math.radians(lat0)))
     s, n = min(lats) - dlat, max(lats) + dlat
