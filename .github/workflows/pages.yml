@@ -22,13 +22,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Prepare site
+      - name: Prepare forwarding pages
         run: |
+          # the site now lives at himalayanstoics.github.io; this address only forwards old links there
           mkdir _site
-          cp -r index.html google98f4147d3093ec90.html favicon.svg robots.txt sitemap.xml llms.txt css js data vendor treks assets _site/
-          # data/osm is raw OpenStreetMap input for tools/build_routes.py; the page never loads it
-          rm -r _site/data/osm
-          du -sh _site
+          python3 tools/build_forwarding.py https://himalayanstoics.github.io/ _site
+          cp google98f4147d3093ec90.html _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
