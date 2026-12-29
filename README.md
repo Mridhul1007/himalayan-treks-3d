@@ -2,7 +2,7 @@
 
 *Unshaken, together.* The website of Social Himalayan Stoics, a community that brings Stoic philosophy and the steadiness of Himalayan life together.
 
-**Live site: [mridhul1007.github.io/himalayan-treks-3d](https://mridhul1007.github.io/himalayan-treks-3d/)**, 72 Himalayan and world treks on an interactive 3D map. Every trail in plain text: [all trails](https://mridhul1007.github.io/himalayan-treks-3d/treks/).
+**Live site: [mridhul1007.github.io/himalayan-treks-3d](https://mridhul1007.github.io/himalayan-treks-3d/)**, 77 Himalayan and world treks on an interactive 3D map. Every trail in plain text: [all trails](https://mridhul1007.github.io/himalayan-treks-3d/treks/).
 
 The page scrolls through:
 1. **The brand**, over a 3D model of the Everest region.
@@ -42,7 +42,7 @@ It also writes `sitemap.xml`, `robots.txt`, `llms.txt` and the plain list of eve
 
 ## Treks
 
-72 trails, grouped by region.
+77 trails, grouped by region.
 
 **India**
 - Uttarakhand: Kedarkantha, Roopkund, Valley of Flowers and Hemkund Sahib, Har Ki Dun, Brahmatal, Kuari Pass, Kedarnath, Tungnath and Chandrashila, Gaumukh and Tapovan, Pindari Glacier, Darma Valley, Dayara Bugyal, Ruinsara Valley, Sundardhunga Valley
@@ -54,10 +54,11 @@ It also writes `sitemap.xml`, `robots.txt`, `llms.txt` and the plain list of eve
 - Sahyadri (Maharashtra): Kalsubai, Harishchandragad
 
 **Nepal**
-- Annapurna region: Annapurna Base Camp, Annapurna I Summit, Annapurna Circuit, Ghorepani Poon Hill, Mardi Himal
-- Everest region: Everest Base Camp, Everest Summit, Gokyo Lakes
+- Annapurna region: Annapurna Base Camp, Annapurna I Summit, Annapurna Circuit, Ghorepani Poon Hill, Mardi Himal, Nar Phu Valley
+- Everest region: Everest Base Camp, Everest Summit, Gokyo Lakes, Rolwaling Valley, Makalu Barun Valley
 - Mustang and Dolpo: Shey Phoksundo and Upper Dolpo, Upper Mustang
-- Langtang and Manaslu: Langtang Valley, Manaslu Circuit
+- Langtang and Manaslu: Langtang Valley, Manaslu Circuit, Tsum Valley
+- Humla: Limi Valley
 
 **Around the world**
 - Bhutan: Druk Path

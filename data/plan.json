@@ -709,6 +709,50 @@
    "add": [
     "Leech socks for the lower forest"
    ]
+  },
+  "narphu": {
+   "reach": "Bus or jeep from Kathmandu or Pokhara to Besisahar (6–7 h), then a jeep up the Marsyangdi to Koto (4–5 h). Leave by jeep from Manang.",
+   "permits": "A Nar Phu Restricted Area Permit and the Annapurna Conservation Area permit, through a registered agency with a licensed guide.",
+   "kit": "high",
+   "add": [
+    "Start the Kang La crossing by 5 am",
+    "Buff against wind and dust"
+   ]
+  },
+  "tsum": {
+   "reach": "Jeep from Kathmandu to Machha Khola or, when the road is open, Jagat (8–10 h).",
+   "permits": "A Tsum Valley Restricted Area Permit and the Manaslu Conservation Area permit, through a registered agency with a licensed guide. Ask your agency about the trail past Lokpa, rebuilt after the October 2026 floods.",
+   "kit": "lodge",
+   "add": [
+    "Modest clothes for the monasteries"
+   ]
+  },
+  "rolwaling": {
+   "reach": "Bus or jeep from Kathmandu through Charikot to Chhetchhet, 8–9 h.",
+   "permits": "The Gaurishankar Conservation Area permit. Some agencies also list a restricted area permit for Rolwaling, so confirm with yours. Foreign trekkers must walk with a licensed guide.",
+   "kit": "lodge",
+   "add": [
+    "Microspikes above Na outside summer",
+    "Sleeping bag to about −10 °C"
+   ]
+  },
+  "makalu": {
+   "reach": "Fly Kathmandu to Tumlingtar (about 1 h), then a jeep to Num, 5–6 h on a rough road.",
+   "permits": "Makalu Barun National Park entry, plus a local municipality permit. Foreign trekkers must walk with a licensed guide, booked through a registered agency.",
+   "kit": "high",
+   "add": [
+    "Leech socks for the lower forest",
+    "Spare days for snow on Shipton La"
+   ]
+  },
+  "limi": {
+   "reach": "Fly Kathmandu to Nepalgunj, then an early flight to Simikot (about 50 min, weather-dependent: keep buffer days).",
+   "permits": "A Humla Restricted Area Permit through a registered agency with a licensed guide. You walk close to the Tibetan border, so carry your passport.",
+   "kit": "high",
+   "add": [
+    "Buffer days for the Simikot flight",
+    "Full camping kit: few lodges after Yalbang"
+   ]
   }
  }
 }

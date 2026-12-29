@@ -7,7 +7,7 @@ writes data/terrain/<id>.bin (little-endian uint16 metres) plus a manifest.
 
 Usage: python3 tools/bake_terrain.py [trek ids...]   (no ids: all treks)
 """
-import io, json, math, os, struct, urllib.request
+import heapq, io, json, math, os, struct, urllib.request
 import numpy as np
 from PIL import Image
 
@@ -33,6 +33,67 @@ def tile(z, x, y):
             open(path, "wb").write(r.read())
     a = np.asarray(Image.open(path).convert("RGB"), dtype=np.float64)
     return a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768
+
+
+def fill_pits(a, cell_km2):
+    """Patch false holes in the DEM: hollows with no way out that are far too deep for their size.
+
+    The Himalayan source data has some, hundreds to thousands of metres deep, on steep snow and rock.
+    A priority flood finds every hollow; the ones that can't be real are redrawn from the ground
+    around them. Broad, shallower hollows (a gorge blocked by one bad cell) are left alone.
+    """
+    h, w = a.shape
+    full = np.full(a.shape, np.inf); edge = np.zeros(a.shape, bool)
+    edge[0] = edge[-1] = edge[:, 0] = edge[:, -1] = True
+    full[edge] = a[edge]
+    q = [(float(a[r, c]), int(r), int(c)) for r, c in np.argwhere(edge)]
+    heapq.heapify(q)
+    A = a.tolist(); F = full.tolist(); inf = float("inf")
+    around = [(dr, dc) for dr in (-1, 0, 1) for dc in (-1, 0, 1) if dr or dc]
+    while q:
+        z, r, c = heapq.heappop(q)
+        for dr, dc in around:
+            y, x = r + dr, c + dc
+            if 0 <= y < h and 0 <= x < w and F[y][x] == inf:
+                v = A[y][x]
+                F[y][x] = v if v > z else z
+                heapq.heappush(q, (F[y][x], y, x))
+    depth = np.array(F) - a
+    low = depth > 60
+    seen = np.zeros(a.shape, bool); n = 0
+    for s in map(tuple, np.argwhere(depth > 300)):
+        if seen[s]:
+            continue
+        stack, cells = [s], []
+        seen[s] = True
+        while stack:
+            r, c = stack.pop(); cells.append((r, c))
+            for y, x in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+                if 0 <= y < h and 0 <= x < w and low[y, x] and not seen[y, x]:
+                    seen[y, x] = True; stack.append((y, x))
+        cells = np.array(cells); km2 = len(cells) * cell_km2; deep = depth[cells[:, 0], cells[:, 1]].max()
+        if not (km2 < 0.3 or (km2 < 3 and deep > 700)):
+            continue
+        n += 1
+        g = max(2, round(0.12 / math.sqrt(cell_km2)))   # take the hole's walls out with it
+        r0, c0 = np.maximum(cells.min(0) - g - 2, 0); r1, c1 = np.minimum(cells.max(0) + g + 3, (h, w))
+        sub = a[r0:r1, c0:c1]; hole = np.zeros(sub.shape, bool)
+        hole[cells[:, 0] - r0, cells[:, 1] - c0] = True
+        for _ in range(g):
+            p = np.pad(hole, 1); hole = hole | p[2:, 1:-1] | p[:-2, 1:-1] | p[1:-1, 2:] | p[1:-1, :-2]
+        if hole.all():
+            continue
+        v = np.where(hole, np.nan, sub); todo = hole.copy()
+        nb = lambda v: np.stack([(p := np.pad(v, 1, mode="edge"))[2:, 1:-1], p[:-2, 1:-1], p[1:-1, 2:], p[1:-1, :-2]])
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            while todo.any():
+                m = np.nanmean(nb(v), axis=0); ok = todo & ~np.isnan(m); v[ok] = m[ok]; todo &= ~ok
+        for _ in range(4 * max(sub.shape)):
+            v[hole] = nb(v).mean(axis=0)[hole]
+        a[r0:r1, c0:c1] = v
+    return n
 
 
 def bake(trek, max_grid=None, out_path=None, maxz=14):
@@ -96,6 +157,10 @@ def bake(trek, max_grid=None, out_path=None, maxz=14):
     med = np.median(np.stack([pd[2 + dy:pd.shape[0] - 2 + dy, 2 + dx:pd.shape[1] - 2 + dx] for dy in range(-2, 3) for dx in range(-2, 3)]), axis=0)
     spike = np.abs(out - med) > 1200
     out[spike] = med[spike]
+    # a second pass catches what a deeper hole next door was hiding
+    holes = sum(fill_pits(out, wkm * hkm / (gw * gh)) for _ in range(2))
+    if holes:
+        print(f"   {trek['id']}: {holes} false holes patched")
     if out_path is not None:
         np.save(out_path, out.astype(np.float32))
     out = np.clip(out, 0, 65535).astype("<u2")
