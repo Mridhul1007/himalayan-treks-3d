@@ -42,13 +42,14 @@ def get(params, refresh=False):
     if os.path.exists(path) and not refresh:
         return json.load(open(path))
     url = API + "?" + urllib.parse.urlencode(params)
-    for attempt in range(10):
+    for attempt in range(20):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=40) as r:
                 d = json.load(r)
             break
         except Exception as e:   # rate limited or a network hiccup: back off and try again
-            wait = min(120, 10 * 2 ** attempt)
+            asked = (getattr(e, "headers", None) or {}).get("Retry-After", "")
+            wait = int(asked) + 2 if asked.isdigit() else min(120, 10 * 2 ** attempt)   # Commons says how long to wait
             print(f"    retry in {wait}s ({e})", file=sys.stderr)
             time.sleep(wait)
     else:

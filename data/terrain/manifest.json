@@ -335,6 +335,34 @@
   "minAlt": 3046,
   "maxAlt": 6153
  },
+ "pinbhaba": {
+  "id": "pinbhaba",
+  "w": 320,
+  "h": 512,
+  "north": 32.0042202224835,
+  "south": 31.56837977751651,
+  "west": 77.84829759763468,
+  "east": 78.16660240236531,
+  "widthKm": 30.119,
+  "heightKm": 48.191,
+  "zoom": 12,
+  "minAlt": 1247,
+  "maxAlt": 6104
+ },
+ "tirthan": {
+  "id": "tirthan",
+  "w": 512,
+  "h": 320,
+  "north": 31.76338925973623,
+  "south": 31.58841074026377,
+  "west": 77.3748222483223,
+  "east": 77.70157775167769,
+  "widthKm": 30.956,
+  "heightKm": 19.347,
+  "zoom": 12,
+  "minAlt": 1386,
+  "maxAlt": 5556
+ },
  "harkidun": {
   "id": "harkidun",
   "w": 512,
@@ -461,6 +489,34 @@
   "minAlt": 1411,
   "maxAlt": 3937
  },
+ "ruinsara": {
+  "id": "ruinsara",
+  "w": 512,
+  "h": 320,
+  "north": 31.192336123625008,
+  "south": 30.959363876374994,
+  "west": 78.1933582489714,
+  "east": 78.6256417510286,
+  "widthKm": 41.216,
+  "heightKm": 25.76,
+  "zoom": 12,
+  "minAlt": 1605,
+  "maxAlt": 6288
+ },
+ "sundardhunga": {
+  "id": "sundardhunga",
+  "w": 320,
+  "h": 512,
+  "north": 30.296020222483495,
+  "south": 30.066879777516508,
+  "west": 79.83192228350457,
+  "east": 79.99647771649543,
+  "widthKm": 15.835,
+  "heightKm": 25.336,
+  "zoom": 12,
+  "minAlt": 1680,
+  "maxAlt": 6790
+ },
  "tarsar": {
   "id": "tarsar",
   "w": 512,
@@ -488,6 +544,20 @@
   "zoom": 11,
   "minAlt": 3156,
   "maxAlt": 6359
+ },
+ "warwan": {
+  "id": "warwan",
+  "w": 512,
+  "h": 450,
+  "north": 34.16392022248349,
+  "south": 33.76707977751651,
+  "west": 75.46054403236694,
+  "east": 76.00095596763306,
+  "widthKm": 49.894,
+  "heightKm": 43.879,
+  "zoom": 11,
+  "minAlt": 2426,
+  "maxAlt": 6011
  },
  "goechala": {
   "id": "goechala",
@@ -530,6 +600,20 @@
   "zoom": 13,
   "minAlt": 956,
   "maxAlt": 3014
+ },
+ "zemu": {
+  "id": "zemu",
+  "w": 512,
+  "h": 320,
+  "north": 27.881402368876692,
+  "south": 27.60099763112331,
+  "west": 88.09675134750285,
+  "east": 88.60024865249714,
+  "widthKm": 49.607,
+  "heightKm": 31.004,
+  "zoom": 12,
+  "minAlt": 1765,
+  "maxAlt": 8369
  },
  "netravati": {
   "id": "netravati",
