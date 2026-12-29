@@ -1410,6 +1410,131 @@
    ]
   },
   {
+   "id": "narphu",
+   "name": "Nar Phu Valley",
+   "subtitle": "Two stone villages behind the Annapurnas, and out over Kang La",
+   "region": "Manang, Gandaki",
+   "country": "Nepal",
+   "area": "Annapurna region",
+   "accent": "#c9b07a",
+   "stats": {
+    "duration": "10 to 12 days",
+    "maxAlt": "about 5,300 m (Kang La)",
+    "distance": "about 60 km from Koto to Ngawal",
+    "difficulty": "Hard",
+    "season": "Mar to May, Sep to Nov"
+   },
+   "intro": "Almost everyone on the Annapurna Circuit walks past the mouth of this valley at Koto without noticing it. A narrow gorge opens, after a day or so, into dry high country with two old villages, Phu and Nar, close to the Tibetan border. The way out is over Kang La, with the whole Annapurna range in front of you, and down to the busy trail again.",
+   "lesson": [
+    "Weather and footsteps",
+    "The famous path and the quiet one leave from the same bridge. The valley doesn't call out to anyone. You notice it, or you don't, and that part is yours."
+   ],
+   "biome": {
+    "snow": 5300,
+    "arid": 0.55,
+    "sun": 205,
+    "tree": 3900
+   },
+   "peaks": [
+    [
+     "Kang Guru",
+     28.6582,
+     84.3009,
+     6981
+    ],
+    [
+     "Annapurna II",
+     28.535,
+     84.1218,
+     7937
+    ],
+    [
+     "Pisang Peak",
+     28.6487,
+     84.1881,
+     6091
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Koto to Ngawal",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Koto",
+       "lat": 28.5522,
+       "lon": 84.2593,
+       "alt": 2610,
+       "landmark": true,
+       "text": "A small village on the Annapurna Circuit, just before Chame. Permits are checked here, then the trail crosses the Marsyangdi and enters the gorge of the Nar Khola.",
+       "day": 1
+      },
+      {
+       "name": "Meta",
+       "lat": 28.6554,
+       "lon": 84.2373,
+       "alt": 3600,
+       "landmark": true,
+       "text": "The trees end and the valley opens. Meta is a winter settlement for families from Nar, on a shelf high above the river.",
+       "day": 2
+      },
+      {
+       "name": "Kyang",
+       "lat": 28.7171,
+       "lon": 84.2621,
+       "alt": 3880,
+       "landmark": true,
+       "text": "A cluster of stone houses on a wide dry terrace, empty for much of the year. Khampa fighters from Tibet used these valleys as bases until the 1970s.",
+       "day": 3
+      },
+      {
+       "name": "Phu",
+       "lat": 28.773,
+       "lon": 84.2728,
+       "alt": 4080,
+       "landmark": true,
+       "text": "Flat-roofed stone houses stacked up a hill at the end of the valley, with the old monastery of Tashi Lhakhang across the stream. Spend a second night here to get used to the height.",
+       "day": 3
+      },
+      {
+       "name": "Nar Phedi",
+       "lat": 28.669,
+       "lon": 84.2293,
+       "alt": 3490,
+       "day": 5
+      },
+      {
+       "name": "Nar",
+       "lat": 28.6811,
+       "lon": 84.1986,
+       "alt": 4150,
+       "landmark": true,
+       "text": "The larger of the two villages, in a bowl of barley fields hidden from the gorge below, with several small monasteries and long mani walls.",
+       "day": 5
+      },
+      {
+       "name": "Kang La",
+       "lat": 28.6884,
+       "lon": 84.1241,
+       "alt": 5300,
+       "landmark": true,
+       "text": "A steep, stony pass hung with prayer flags. Annapurna II, Gangapurna and Tilicho Peak fill the view south. Snow can close it from December to March.",
+       "day": 7
+      },
+      {
+       "name": "Ngawal",
+       "lat": 28.649,
+       "lon": 84.1013,
+       "alt": 3660,
+       "landmark": true,
+       "text": "More than 1,600 m down from the pass, back on the upper Annapurna Circuit trail. Manang and the road are a short walk away.",
+       "day": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "langtang",
    "name": "Langtang Valley",
    "subtitle": "The valley of glaciers north of Kathmandu",
@@ -1640,6 +1765,118 @@
    ]
   },
   {
+   "id": "tsum",
+   "name": "Tsum Valley",
+   "subtitle": "A valley sworn to harm nothing, behind the Ganesh Himal",
+   "region": "Gorkha, Gandaki",
+   "country": "Nepal",
+   "area": "Langtang and Manaslu",
+   "accent": "#c7a3cf",
+   "stats": {
+    "duration": "12 to 16 days",
+    "maxAlt": "about 3,700 m (Mu Gompa)",
+    "distance": "about 42 km each way from Jagat",
+    "difficulty": "Moderate",
+    "season": "Mar to May, Sep to Nov"
+   },
+   "intro": "Tsum opens off the Manaslu trail at Lokpa and runs north-east to the Tibetan border. Its people promised about a century ago not to kill any living thing in the valley, and the promise still holds. The walk climbs from a hot, deep gorge to wide barley fields, long mani walls and monasteries. Floods cut the trail in October 2026; it reopened later that month over temporary bridges, so check before you go.",
+   "lesson": [
+    "The rope team",
+    "A whole valley agreed to be gentle and has kept to it for generations. Nobody could do that alone. It works because each person knows the others are holding their end."
+   ],
+   "biome": {
+    "snow": 5000,
+    "arid": 0.25,
+    "sun": 205,
+    "tree": 3900
+   },
+   "peaks": [
+    [
+     "Yangra (Ganesh I)",
+     28.3917,
+     85.127,
+     7422
+    ],
+    [
+     "Chamar",
+     28.5551,
+     84.9437,
+     7100
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Jagat to Mu Gompa",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Jagat",
+       "lat": 28.3514,
+       "lon": 84.8959,
+       "alt": 1340,
+       "landmark": true,
+       "text": "A stone-paved village above the Budhi Gandaki, where permits for the restricted area are checked. Its name means customs post, from the days of the salt trade with Tibet.",
+       "day": 1
+      },
+      {
+       "name": "Philim",
+       "lat": 28.3933,
+       "lon": 84.8966,
+       "alt": 1570,
+       "landmark": true,
+       "text": "A large Gurung village among millet and maize terraces. Beyond it the gorge narrows and the houses thin out.",
+       "day": 1
+      },
+      {
+       "name": "Lokpa",
+       "lat": 28.4421,
+       "lon": 84.9185,
+       "alt": 1900,
+       "landmark": true,
+       "text": "Here the Tsum trail leaves the Manaslu Circuit and turns up the Shiar Khola through pine and rhododendron. This is the stretch the 2026 floods hit hardest.",
+       "day": 2
+      },
+      {
+       "name": "Chumling",
+       "lat": 28.474,
+       "lon": 84.9627,
+       "alt": 2360,
+       "landmark": true,
+       "text": "The first village of lower Tsum, with an old monastery, tidy stone lanes and orchards. Ganesh Himal stands over it to the south-east.",
+       "day": 3
+      },
+      {
+       "name": "Chhokang Paro",
+       "lat": 28.4896,
+       "lon": 85.0422,
+       "alt": 3040,
+       "landmark": true,
+       "text": "The gorge ends and upper Tsum opens out: broad fields, long mani walls and chortens. The cave of Piren Phu, where the poet-saint Milarepa is said to have meditated, is on the hillside a little further on.",
+       "day": 4
+      },
+      {
+       "name": "Nile",
+       "lat": 28.5437,
+       "lon": 85.1055,
+       "alt": 3330,
+       "landmark": true,
+       "text": "One of the last villages, with stone houses built close together against the wind and yaks on the slopes above.",
+       "day": 5
+      },
+      {
+       "name": "Mu Gompa",
+       "lat": 28.5838,
+       "lon": 85.1162,
+       "alt": 3680,
+       "landmark": true,
+       "text": "The largest monastery in Tsum, alone near the head of the valley with snow peaks on three sides. Tibet is a day's walk beyond, over passes that traders once used.",
+       "day": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "gokyo",
    "name": "Gokyo Lakes",
    "subtitle": "Turquoise lakes beside the Ngozumpa glacier",
@@ -1752,6 +1989,269 @@
    ]
   },
   {
+   "id": "rolwaling",
+   "name": "Rolwaling Valley",
+   "subtitle": "Under Gaurishankar to the glacier lake of Tsho Rolpa",
+   "region": "Dolakha, Bagmati",
+   "country": "Nepal",
+   "area": "Everest region",
+   "accent": "#7fc4c9",
+   "stats": {
+    "duration": "9 to 12 days",
+    "maxAlt": "about 4,580 m (Tsho Rolpa)",
+    "distance": "about 27 km each way from Chhetchhet",
+    "difficulty": "Moderate to hard",
+    "season": "Mar to May, Oct to Nov"
+   },
+   "intro": "One ridge west of the Khumbu and a world quieter. The trail climbs steeply from the Tama Koshi to the Sherpa village of Simigaon, follows the Rolwaling river through forest beneath Gaurishankar, and comes out at Beding and Na, high villages known for the climbers they have raised. Above Na, behind a wall of moraine, lies Tsho Rolpa, one of Nepal's largest glacier lakes.",
+   "lesson": [
+    "Slowly, slowly",
+    "The people of this valley have stood on the highest summits on Earth, and at home they still walk uphill at an easy, even pace. Speed was never the secret."
+   ],
+   "biome": {
+    "snow": 5000,
+    "arid": 0.1,
+    "sun": 205,
+    "tree": 3900
+   },
+   "peaks": [
+    [
+     "Gaurishankar",
+     27.9674,
+     86.3345,
+     7134
+    ],
+    [
+     "Melungtse",
+     27.9715,
+     86.4306,
+     7181
+    ],
+    [
+     "Chekigo",
+     27.908,
+     86.4149,
+     6257
+    ],
+    [
+     "Tsoboje",
+     27.8814,
+     86.4892,
+     6685
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Chhetchhet to Tsho Rolpa",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Chhetchhet",
+       "lat": 27.8712,
+       "lon": 86.221,
+       "alt": 1410,
+       "landmark": true,
+       "text": "The road from Kathmandu stops here beside the Tama Koshi. The trail crosses the river on a long bridge and goes straight up.",
+       "day": 1
+      },
+      {
+       "name": "Simigaon",
+       "lat": 27.8719,
+       "lon": 86.2306,
+       "alt": 1980,
+       "landmark": true,
+       "text": "A village of Sherpa and Tamang families spread over terraces high above the river, with a small monastery at the top.",
+       "day": 1
+      },
+      {
+       "name": "Dongang",
+       "lat": 27.904,
+       "lon": 86.2902,
+       "alt": 2810,
+       "landmark": true,
+       "text": "A clearing with a few lodges beside the Rolwaling river, in thick forest of fir and rhododendron where red pandas live.",
+       "day": 2
+      },
+      {
+       "name": "Beding",
+       "lat": 27.9028,
+       "lon": 86.3755,
+       "alt": 3710,
+       "landmark": true,
+       "text": "The main village of the valley, stone houses pressed against the cliff around a monastery. Many well-known climbing Sherpas come from here.",
+       "day": 3
+      },
+      {
+       "name": "Na",
+       "lat": 27.8815,
+       "lon": 86.4268,
+       "alt": 4190,
+       "landmark": true,
+       "text": "The summer village, where potatoes and barley grow on a wide flat floor ringed with ice peaks. Most trekkers sleep two nights here to adjust.",
+       "day": 4
+      },
+      {
+       "name": "Tsho Rolpa",
+       "lat": 27.868,
+       "lon": 86.457,
+       "alt": 4580,
+       "landmark": true,
+       "text": "A long grey-green lake held in by moraine and fed by the Trakarding glacier. Engineers cut a channel in 2000 to lower it, because a burst would flood the valley below. Turn back here; the way on over Tashi Lapcha is a climb.",
+       "day": 5
+      }
+     ]
+    }
+   ],
+   "frame": [
+    [
+     27.9674,
+     86.3345
+    ]
+   ]
+  },
+  {
+   "id": "makalu",
+   "name": "Makalu Barun Valley",
+   "subtitle": "From rice terraces to the foot of the fifth-highest mountain",
+   "region": "Sankhuwasabha, Koshi",
+   "country": "Nepal",
+   "area": "Everest region",
+   "accent": "#a5b5e3",
+   "stats": {
+    "duration": "16 to 20 days",
+    "maxAlt": "about 4,850 m (Makalu Base Camp)",
+    "distance": "about 45 km each way from Num",
+    "difficulty": "Hard",
+    "season": "Apr to May, Oct to Nov"
+   },
+   "intro": "The wildest of the great base camp walks. It drops to the Arun river, climbs out through Rai and Sherpa villages, and spends days crossing the ridge of Shipton La with no village at all. Beyond it is the Barun valley, a trench of cliffs, waterfalls and untouched forest that ends beneath the great granite pyramid of Makalu.",
+   "lesson": [
+    "Choose the cold morning",
+    "The trail climbs 4,000 m, gives some of it back, and asks for it again. Nobody ends up here by accident. You choose it each day at first light, and by the end the choosing comes easily."
+   ],
+   "biome": {
+    "snow": 5000,
+    "arid": 0.05,
+    "sun": 205,
+    "tree": 4000
+   },
+   "peaks": [
+    [
+     "Makalu",
+     27.8897,
+     87.0883,
+     8485
+    ],
+    [
+     "Chamlang",
+     27.777,
+     86.9811,
+     7319
+    ],
+    [
+     "Tutse",
+     27.7729,
+     87.0994,
+     6758
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Num to Makalu Base Camp",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Num",
+       "lat": 27.557,
+       "lon": 87.2845,
+       "alt": 1540,
+       "landmark": true,
+       "text": "A ridge-top village above the Arun gorge, reached by jeep from Tumlingtar. The first day goes all the way down to the river and all the way up the other side.",
+       "day": 1
+      },
+      {
+       "name": "Seduwa",
+       "lat": 27.5877,
+       "lon": 87.2696,
+       "alt": 1560,
+       "landmark": true,
+       "text": "The entrance to Makalu Barun National Park, where permits are checked, among terraces of rice, millet and cardamom.",
+       "day": 1
+      },
+      {
+       "name": "Tashigaon",
+       "lat": 27.6265,
+       "lon": 87.2324,
+       "alt": 2110,
+       "landmark": true,
+       "text": "The last village, a Sherpa settlement of wooden houses. For the next several days there are only seasonal lodges and herders' huts.",
+       "day": 2
+      },
+      {
+       "name": "Khongma Danda",
+       "lat": 27.6534,
+       "lon": 87.2075,
+       "alt": 3520,
+       "landmark": true,
+       "text": "A lodge on the ridge after a long, steep climb through rhododendron forest. Most people rest a day here. On a clear morning you can see as far as Kangchenjunga.",
+       "day": 3
+      },
+      {
+       "name": "Shipton La",
+       "lat": 27.6935,
+       "lon": 87.2048,
+       "alt": 4190,
+       "landmark": true,
+       "text": "The high point of the ridge, named for Eric Shipton, who explored this way in 1952. Small dark lakes lie on either side, and snow here can stop the walk in early spring.",
+       "day": 5
+      },
+      {
+       "name": "Dobate",
+       "lat": 27.7185,
+       "lon": 87.2107,
+       "alt": 3620,
+       "landmark": true,
+       "text": "A forest camp on the far side of the pass. The descent from here to the Barun river crosses landslide slopes, so go early and keep moving.",
+       "day": 5
+      },
+      {
+       "name": "Yangle Kharka",
+       "lat": 27.7597,
+       "lon": 87.1652,
+       "alt": 3640,
+       "landmark": true,
+       "text": "A flat meadow under huge rock walls, with a small monastery and waterfalls in every direction. Cave shrines on the cliffs bring pilgrims in August.",
+       "day": 6
+      },
+      {
+       "name": "Langmale Kharka",
+       "lat": 27.798,
+       "lon": 87.125,
+       "alt": 4430,
+       "landmark": true,
+       "text": "The trees are gone and the valley turns west. Peaks over 6,000 m stand on both sides, and Makalu comes into view soon after.",
+       "day": 7
+      },
+      {
+       "name": "Makalu Base Camp",
+       "lat": 27.8353,
+       "lon": 87.0761,
+       "alt": 4850,
+       "landmark": true,
+       "text": "A stony flat beside the Barun glacier, with the south face of Makalu (8,485 m) filling the sky. A climb up the ridge behind camp adds Everest and Lhotse to the view.",
+       "day": 8
+      }
+     ]
+    }
+   ],
+   "frame": [
+    [
+     27.8897,
+     87.0883
+    ]
+   ]
+  },
+  {
    "id": "mustang",
    "name": "Upper Mustang",
    "subtitle": "To the walled city of Lo Manthang",
@@ -1840,6 +2340,148 @@
        "landmark": true,
        "text": "The walled capital of Lo, with its royal palace and three monasteries famous for their 15th-century murals.",
        "day": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "limi",
+   "name": "Limi Valley",
+   "subtitle": "A loop through Humla's old Tibetan villages in the far north-west",
+   "region": "Humla, Karnali",
+   "country": "Nepal",
+   "area": "Humla",
+   "accent": "#d8a878",
+   "stats": {
+    "duration": "17 to 20 days",
+    "maxAlt": "about 4,990 m (Nyalu La)",
+    "distance": "about 115 km from Simikot to Nyalu La",
+    "difficulty": "Hard",
+    "season": "Jun to Sep"
+   },
+   "intro": "The far north-west corner of Nepal, closer to Mount Kailash than to Kathmandu. The trail follows the Karnali river along the old salt and pilgrim road, crosses Nara La to the Tibetan border at Hilsa, then turns into Limi, where three stone villages have kept a very old way of living. A rough jeep road now touches parts of the route, but few walkers come.",
+   "lesson": [
+    "Carry only what matters",
+    "Traders walked this road for centuries with salt one way and grain the other, and every load was counted in what a goat or a back could bear. It is still a good way to decide what comes with you."
+   ],
+   "biome": {
+    "snow": 5200,
+    "arid": 0.6,
+    "sun": 205,
+    "tree": 3800
+   },
+   "peaks": [],
+   "segments": [
+    {
+     "name": "Simikot to Nyalu La",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Simikot",
+       "lat": 29.9729,
+       "lon": 81.8202,
+       "alt": 2980,
+       "landmark": true,
+       "text": "The capital of Humla, on a shelf above the Karnali with a short airstrip. Most trekkers fly in from Nepalgunj.",
+       "day": 1
+      },
+      {
+       "name": "Dharapuri",
+       "lat": 30.0054,
+       "lon": 81.7666,
+       "alt": 2380,
+       "landmark": true,
+       "text": "A riverside village after a long drop from Simikot, in pine and walnut trees. The trail follows the Karnali upstream from here.",
+       "day": 1
+      },
+      {
+       "name": "Kermi",
+       "lat": 30.0516,
+       "lon": 81.6989,
+       "alt": 2870,
+       "landmark": true,
+       "text": "The first of the Buddhist villages, flat-roofed and south-facing, with hot springs on the hill above.",
+       "day": 2
+      },
+      {
+       "name": "Yalbang",
+       "lat": 30.0578,
+       "lon": 81.6249,
+       "alt": 3000,
+       "landmark": true,
+       "text": "Home to Namkha Khyung Dzong, the largest monastery in Humla, where monks and nuns come to study from both sides of the border.",
+       "day": 3
+      },
+      {
+       "name": "Tumkot",
+       "lat": 30.0827,
+       "lon": 81.5154,
+       "alt": 3250,
+       "day": 4
+      },
+      {
+       "name": "Yari",
+       "lat": 30.1125,
+       "lon": 81.4331,
+       "alt": 3750,
+       "landmark": true,
+       "text": "The last village before the pass, in a dry side valley. From here the land looks like Tibet: brown, open and treeless.",
+       "day": 4
+      },
+      {
+       "name": "Nara La",
+       "lat": 30.0833,
+       "lon": 81.4167,
+       "alt": 4560,
+       "landmark": true,
+       "text": "A windy pass marked with a great cairn and prayer flags. The descent on the other side drops more than 900 m to the Karnali, with the Tibetan plateau ahead.",
+       "day": 5
+      },
+      {
+       "name": "Hilsa",
+       "lat": 30.1518,
+       "lon": 81.3334,
+       "alt": 3650,
+       "landmark": true,
+       "text": "A small border settlement where a bridge crosses the Karnali to Tibet. Pilgrims pass through on the way to Mount Kailash. The Limi trail turns away and climbs east.",
+       "day": 5
+      },
+      {
+       "name": "Til",
+       "lat": 30.2216,
+       "lon": 81.4526,
+       "alt": 3940,
+       "landmark": true,
+       "text": "The first and smallest of the three Limi villages, tucked in a side valley under a glacier, above terraces of barley.",
+       "day": 7
+      },
+      {
+       "name": "Halji",
+       "lat": 30.2239,
+       "lon": 81.514,
+       "alt": 3740,
+       "landmark": true,
+       "text": "The largest village in Limi, built around the monastery of Rinchen Ling, one of the oldest in Nepal. Floods from a glacier lake above have damaged its fields more than once.",
+       "day": 8
+      },
+      {
+       "name": "Jang",
+       "lat": 30.2406,
+       "lon": 81.5951,
+       "alt": 3990,
+       "landmark": true,
+       "text": "The highest of the three villages, with hot springs beside the river. Past it the valley widens into summer pasture, with yaks, wild asses and very few people.",
+       "day": 9
+      },
+      {
+       "name": "Nyalu La",
+       "lat": 30.1618,
+       "lon": 81.7071,
+       "alt": 4990,
+       "landmark": true,
+       "text": "The highest point of the walk, looking back north toward the ranges on the Tibetan border and south over Humla. From the pass it is about two days down to Kermi and the trail you came in on.",
+       "day": 12
       }
      ]
     }

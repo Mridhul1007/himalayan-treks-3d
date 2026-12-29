@@ -1,13 +1,13 @@
 # Social Himalayan Stoics: Himalayan treks in 3D
 
-> Social Himalayan Stoics is a community joining Stoic philosophy with Himalayan mountain life. Its website shows 72 treks of India, Nepal and around the world as interactive 3D maps built from real elevation data: pick a trail and the camera flies its route camp to camp, with each stop's altitude, trek day and distance, the best season, permits and a packing list.
+> Social Himalayan Stoics is a community joining Stoic philosophy with Himalayan mountain life. Its website shows 77 treks of India, Nepal and around the world as interactive 3D maps built from real elevation data: pick a trail and the camera flies its route camp to camp, with each stop's altitude, trek day and distance, the best season, permits and a packing list.
 
 The 3D page needs JavaScript and WebGL. Every trail also has a plain HTML page with the same facts, listed below; those are the pages to read and cite. Routes and camps are approximate and not for navigation.
 
 ## Main pages
 
 - [3D trek map](https://mridhul1007.github.io/himalayan-treks-3d/): the community's idea, its six values, the mountains of every region, and the 3D trail picker
-- [All 72 trails](https://mridhul1007.github.io/himalayan-treks-3d/treks/): every trail grouped by region, with duration, highest point and difficulty
+- [All 77 trails](https://mridhul1007.github.io/himalayan-treks-3d/treks/): every trail grouped by region, with duration, highest point and difficulty
 - [Open a trail in 3D](https://mridhul1007.github.io/himalayan-treks-3d/?trek=everest): add ?trek=<id> to the home page to open a trail's 3D journey directly
 
 ## Trails
@@ -59,13 +59,18 @@ The 3D page needs JavaScript and WebGL. Every trail also has a plain HTML page w
 - [Annapurna Circuit](https://mridhul1007.github.io/himalayan-treks-3d/treks/acircuit/): Over Thorong La, from green Manang to dry Mustang. Annapurna region, Nepal; 12 to 18 days (full circuit), up to 5,416 m (Thorong La), moderate to hard; season Mar to May, Oct to Nov
 - [Ghorepani Poon Hill](https://mridhul1007.github.io/himalayan-treks-3d/treks/poonhill/): Sunrise over Dhaulagiri and Annapurna. Annapurna region, Nepal; 4 to 5 days, up to 3,210 m (Poon Hill), easy to moderate; season Oct to Apr (rhododendrons in Mar and Apr)
 - [Mardi Himal](https://mridhul1007.github.io/himalayan-treks-3d/treks/mardi/): A ridge walk to the foot of Machhapuchhre. Annapurna region, Nepal; 5 to 6 days, up to 4,500 m (Upper viewpoint), moderate; season Mar to May, Oct to Dec
+- [Nar Phu Valley](https://mridhul1007.github.io/himalayan-treks-3d/treks/narphu/): Two stone villages behind the Annapurnas, and out over Kang La. Annapurna region, Nepal; 10 to 12 days, up to about 5,300 m (Kang La), hard; season Mar to May, Sep to Nov
 - [Everest Base Camp](https://mridhul1007.github.io/himalayan-treks-3d/treks/everest/): Through the Khumbu to the foot of Everest. Everest region, Nepal; 12 to 14 days, up to 5,644 m (Kala Patthar), moderate to hard; season Mar to May, Oct to Dec
 - [Everest Summit](https://mridhul1007.github.io/himalayan-treks-3d/treks/everest-summit/): Through the Icefall and up the South Col to the top of the world. Everest region, Nepal; about 2 months (expedition), up to 8,849 m (Everest), extreme (8,000 m expedition); season Apr to May
 - [Gokyo Lakes](https://mridhul1007.github.io/himalayan-treks-3d/treks/gokyo/): Turquoise lakes beside the Ngozumpa glacier. Everest region, Nepal; 10 to 12 days, up to 5,357 m (Gokyo Ri), moderate to hard; season Mar to May, Oct to Dec
+- [Rolwaling Valley](https://mridhul1007.github.io/himalayan-treks-3d/treks/rolwaling/): Under Gaurishankar to the glacier lake of Tsho Rolpa. Everest region, Nepal; 9 to 12 days, up to about 4,580 m (Tsho Rolpa), moderate to hard; season Mar to May, Oct to Nov
+- [Makalu Barun Valley](https://mridhul1007.github.io/himalayan-treks-3d/treks/makalu/): From rice terraces to the foot of the fifth-highest mountain. Everest region, Nepal; 16 to 20 days, up to about 4,850 m (Makalu Base Camp), hard; season Apr to May, Oct to Nov
 - [Shey Phoksundo and Upper Dolpo](https://mridhul1007.github.io/himalayan-treks-3d/treks/dolpo/): Turquoise lake, crystal mountain, hidden land. Mustang and Dolpo, Nepal; about 20 to 25 days (full circuit), up to 5,360 m (Kang La), hard, remote, camping only; season May to Oct (rain-shadow)
 - [Upper Mustang](https://mridhul1007.github.io/himalayan-treks-3d/treks/mustang/): To the walled city of Lo Manthang. Mustang and Dolpo, Nepal; 10 to 14 days, up to about 4,000 m (passes), moderate; season Mar to Nov (rain-shadow)
 - [Langtang Valley](https://mridhul1007.github.io/himalayan-treks-3d/treks/langtang/): The valley of glaciers north of Kathmandu. Langtang and Manaslu, Nepal; 7 to 8 days, up to 4,984 m (Tserko Ri), moderate; season Mar to May, Oct to Nov
 - [Manaslu Circuit](https://mridhul1007.github.io/himalayan-treks-3d/treks/manaslu/): Around the eighth-highest mountain. Langtang and Manaslu, Nepal; 13 to 16 days (full circuit), up to 5,106 m (Larkya La), hard; season Mar to May, Sep to Nov
+- [Tsum Valley](https://mridhul1007.github.io/himalayan-treks-3d/treks/tsum/): A valley sworn to harm nothing, behind the Ganesh Himal. Langtang and Manaslu, Nepal; 12 to 16 days, up to about 3,700 m (Mu Gompa), moderate; season Mar to May, Sep to Nov
+- [Limi Valley](https://mridhul1007.github.io/himalayan-treks-3d/treks/limi/): A loop through Humla's old Tibetan villages in the far north-west. Humla, Nepal; 17 to 20 days, up to about 4,990 m (Nyalu La), hard; season Jun to Sep
 - [Druk Path](https://mridhul1007.github.io/himalayan-treks-3d/treks/druk/): Paro to Thimphu over high lakes. Bhutan, Bhutan; 5 to 6 days, up to 4,200 m (Labana La), moderate; season Mar to May, Sep to Nov
 - [Tour du Mont Blanc](https://mridhul1007.github.io/himalayan-treks-3d/treks/tmb/): Around Mont Blanc through France, Italy and Switzerland. Europe, France, Italy and Switzerland; 10 to 11 days, up to 2,537 m (Grand Col Ferret), moderate to hard; season Mid Jun to mid Sep
 - [Alta Via 1](https://mridhul1007.github.io/himalayan-treks-3d/treks/altavia1/): Hut to hut through the Dolomites. Europe, Italy; 8 to 11 days, up to 2,752 m (Rifugio Lagazuoi), moderate to hard; season Late Jun to late Sep
