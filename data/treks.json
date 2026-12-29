@@ -2406,6 +2406,202 @@
    ]
   },
   {
+   "id": "pinbhaba",
+   "name": "Pin Bhaba Valley",
+   "subtitle": "From the green Bhaba valley over the pass to the desert of Pin",
+   "region": "Kinnaur to Spiti, Himachal Pradesh",
+   "country": "India",
+   "area": "Himachal Pradesh",
+   "accent": "#d3b27c",
+   "stats": {
+    "duration": "7 to 8 days",
+    "maxAlt": "about 4,890 m (Bhaba Pass)",
+    "distance": "about 50 km",
+    "difficulty": "Moderate to hard",
+    "season": "Jun to Sep"
+   },
+   "intro": "Two valleys that share a ridge and almost nothing else. The Bhaba side, in Kinnaur, is forest, streams and thick pasture. Then you cross Bhaba Pass, and the Pin side, in Spiti, is bare rock in reds, browns and purples with hardly a tree. Few trails in India change so completely in a single day.",
+   "lesson": [
+    "Prayer flags fade",
+    "In one morning the green valley is gone and a brown one has taken its place. Neither was there to keep. Seeing that clearly is what lets you enjoy each one while you're in it."
+   ],
+   "biome": {
+    "snow": 5000,
+    "arid": 0.5,
+    "sun": 205,
+    "tree": 3500
+   },
+   "peaks": [],
+   "segments": [
+    {
+     "name": "Kafnu to Mudh",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Kafnu",
+       "lat": 31.6136,
+       "lon": 78.0247,
+       "alt": 2400,
+       "landmark": true,
+       "text": "The last village on the Kinnaur side, among apple orchards at the end of the road from Wangtu. The trail starts beside the Bhaba river's small hydro project.",
+       "day": 1
+      },
+      {
+       "name": "Mulling",
+       "lat": 31.6913,
+       "lon": 78.0011,
+       "alt": 3230,
+       "landmark": true,
+       "text": "The first camp, reached through forest of pine and birch, where the valley opens into meadow beside the river.",
+       "day": 2
+      },
+      {
+       "name": "Kara",
+       "lat": 31.7241,
+       "lon": 77.9825,
+       "alt": 3550,
+       "landmark": true,
+       "text": "A broad green pasture cut by streams, where shepherds from Kinnaur bring their sheep and horses for the summer. The stream crossing here is cold and best done early.",
+       "day": 3
+      },
+      {
+       "name": "Phutsirang",
+       "lat": 31.7624,
+       "lon": 77.9852,
+       "alt": 4120,
+       "landmark": true,
+       "text": "The last camp before the pass, on a grassy shelf under the snow line. Two passes lead off from here: Tari Khango to the west and Bhaba straight ahead.",
+       "day": 4
+      },
+      {
+       "name": "Bhaba Pass",
+       "lat": 31.7813,
+       "lon": 77.9968,
+       "alt": 4890,
+       "landmark": true,
+       "text": "The line between Kinnaur and Spiti. Behind you is green; ahead, the bare painted slopes of the Pin valley. The first descent is steep, on snow early in the season and loose scree later.",
+       "day": 5
+      },
+      {
+       "name": "Mangrungse",
+       "lat": 31.8472,
+       "lon": 77.9874,
+       "alt": 4100,
+       "landmark": true,
+       "text": "A riverside camp in a wide, dry valley inside Pin Valley National Park, where ibex, and very rarely snow leopards, are seen.",
+       "day": 5
+      },
+      {
+       "name": "Mudh",
+       "lat": 31.959,
+       "lon": 78.0324,
+       "alt": 3810,
+       "landmark": true,
+       "text": "The first village of Spiti, whitewashed houses and fields of green peas and barley above the Pin river. The road starts here, down to Kaza.",
+       "day": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tirthan",
+   "name": "Tirthan Valley",
+   "subtitle": "Through the Great Himalayan National Park to the river's source",
+   "region": "Kullu, Himachal Pradesh",
+   "country": "India",
+   "area": "Himachal Pradesh",
+   "accent": "#8dbf9b",
+   "stats": {
+    "duration": "7 to 8 days",
+    "maxAlt": "about 4,050 m (Tirath)",
+    "distance": "about 76 km there and back from Gushaini (park figure)",
+    "difficulty": "Moderate to hard",
+    "season": "May to Jun, Sep to Oct"
+   },
+   "intro": "Most visitors to Tirthan stop at the riverside homestays. The trail goes on from Gushaini into the Great Himalayan National Park, a World Heritage Site, and follows the river through some of the best-kept forest in the western Himalaya, up through the meadow of Nada Thach to Tirath, where the Tirthan begins.",
+   "lesson": [
+    "Slowly, slowly",
+    "You start beside a river wide enough to fish in and walk for days until you can step across it. Big things begin small, and nobody at the source is in a hurry."
+   ],
+   "biome": {
+    "snow": 4500,
+    "arid": 0.05,
+    "sun": 205,
+    "tree": 3500
+   },
+   "peaks": [
+    [
+     "Shrikhand Mahadev",
+     31.6593,
+     77.647,
+     5167
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Gushaini to Tirath",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Gushaini",
+       "lat": 31.6373,
+       "lon": 77.4276,
+       "alt": 1570,
+       "landmark": true,
+       "text": "The last village on the road, where two streams meet in a stretch of river known for trout. Permits come from the park office at Sai Ropa, 5 km before it.",
+       "day": 1
+      },
+      {
+       "name": "Rolla",
+       "lat": 31.6717,
+       "lon": 77.4838,
+       "alt": 2070,
+       "landmark": true,
+       "text": "The first camp inside the park's core zone, in the trees beside the river. No one lives beyond this point, and guides are required.",
+       "day": 1
+      },
+      {
+       "name": "Chalocha",
+       "lat": 31.6873,
+       "lon": 77.5108,
+       "alt": 2440,
+       "landmark": true,
+       "text": "The path leaves the river here and starts a long climb through old forest of oak, spruce and fir.",
+       "day": 2
+      },
+      {
+       "name": "Nada Thach",
+       "lat": 31.6973,
+       "lon": 77.5233,
+       "alt": 3250,
+       "landmark": true,
+       "text": "A forest-edge meadow known for birds. Himalayan monal and, with luck, the shy western tragopan live in these woods.",
+       "day": 2
+      },
+      {
+       "name": "Majhoni",
+       "lat": 31.7145,
+       "lon": 77.5845,
+       "alt": 3800,
+       "landmark": true,
+       "text": "High pasture above the last trees, with a wide view of the ridges that wall in the park. Himalayan tahr graze the cliffs.",
+       "day": 3
+      },
+      {
+       "name": "Tirath",
+       "lat": 31.7054,
+       "lon": 77.6488,
+       "alt": 4050,
+       "landmark": true,
+       "text": "The source of the Tirthan, where a spring called Hanskund joins the glacier streams. It is a place of pilgrimage for the villages downstream.",
+       "day": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "harkidun",
    "name": "Har Ki Dun",
    "subtitle": "The valley of the gods",
@@ -3231,6 +3427,240 @@
    ]
   },
   {
+   "id": "ruinsara",
+   "name": "Ruinsara Valley",
+   "subtitle": "Past the Har Ki Dun turn-off to a lake under Swargarohini",
+   "region": "Uttarkashi, Uttarakhand",
+   "country": "India",
+   "area": "Uttarakhand",
+   "accent": "#9cc7b0",
+   "stats": {
+    "duration": "6 to 7 days",
+    "maxAlt": "about 3,600 m (Ruinsara Tal)",
+    "distance": "about 25 km each way from Taluka",
+    "difficulty": "Moderate",
+    "season": "May to Jun, Sep to Oct"
+   },
+   "intro": "The quiet twin of Har Ki Dun. Both trails share the walk up from Taluka through deodar forest and old timber villages. Above Osla most people keep north; this one crosses to the meadow of Devsu Thach and follows the Ruinsara Gad east, with Swargarohini on one side and Kalanag and Bandarpunch ahead, to a small lake that people of the valley hold sacred.",
+   "lesson": [
+    "Weather and footsteps",
+    "Where the valleys part, most of the footprints go the other way. You don't control how busy a path is or what the sky does over it. You control which way you turn, and the next step."
+   ],
+   "biome": {
+    "snow": 4600,
+    "arid": 0.05,
+    "sun": 205,
+    "tree": 3500
+   },
+   "peaks": [
+    [
+     "Swargarohini",
+     31.1004,
+     78.5122,
+     6252
+    ],
+    [
+     "Kalanag",
+     31.0274,
+     78.5732,
+     6387
+    ],
+    [
+     "Bandarpunch I",
+     31.0035,
+     78.5531,
+     6316
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Taluka to Ruinsara Tal",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Taluka",
+       "lat": 31.0778,
+       "lon": 78.2458,
+       "alt": 2110,
+       "landmark": true,
+       "text": "The road from Sankri ends here for most walkers, and the trail drops to the Supin river. The whole route lies inside the Govind wildlife sanctuary, so permits are checked on the way in at Sankri.",
+       "day": 1
+      },
+      {
+       "name": "Gangad",
+       "lat": 31.1081,
+       "lon": 78.3128,
+       "alt": 2340,
+       "landmark": true,
+       "text": "A village of carved wooden houses above the river, about halfway to Osla. The path runs beside the water through walnut, deodar and pine.",
+       "day": 1
+      },
+      {
+       "name": "Osla and Seema",
+       "lat": 31.117,
+       "lon": 78.3499,
+       "alt": 2560,
+       "landmark": true,
+       "text": "Osla stands on the slope with its old wooden temple; Seema, across the river, is where trekkers stay. It is the last village. The Har Ki Dun trail climbs on from here.",
+       "day": 2
+      },
+      {
+       "name": "Devsu Thach",
+       "lat": 31.1243,
+       "lon": 78.3834,
+       "alt": 3010,
+       "landmark": true,
+       "text": "A wide meadow edged with forest, above the meeting of the Har Ki Dun and Ruinsara streams. Shepherds graze their flocks here in summer.",
+       "day": 3
+      },
+      {
+       "name": "Ruinsara Tal",
+       "lat": 31.0812,
+       "lon": 78.4581,
+       "alt": 3600,
+       "landmark": true,
+       "text": "A small, still lake in open meadow, sacred to the villages below, so no one bathes in it. Swargarohini rises to the north-east. Beyond it the valley leads on toward Bali Pass and the Kalanag glaciers.",
+       "day": 4
+      }
+     ]
+    }
+   ],
+   "frame": [
+    [
+     31.0274,
+     78.5732
+    ]
+   ]
+  },
+  {
+   "id": "sundardhunga",
+   "name": "Sundardhunga Valley",
+   "subtitle": "The valley of beautiful stones, below Maiktoli",
+   "region": "Bageshwar, Uttarakhand",
+   "country": "India",
+   "area": "Uttarakhand",
+   "accent": "#b9c98a",
+   "stats": {
+    "duration": "7 to 9 days",
+    "maxAlt": "about 4,280 m (Devi Kund)",
+    "distance": "about 45 km there and back from Khati, with both side trips",
+    "difficulty": "Moderate to hard",
+    "season": "May to Jun, Sep to Oct"
+   },
+   "intro": "The next valley west of the Pindari glacier, and far quieter. Sundardhunga means beautiful stones. From Khati the trail leaves the Pindari path, passes Jatoli, the last village, and follows the river up a rough, narrow gorge to Kathalia. From that camp one path goes on to the foot of Maiktoli and another climbs the ridge to the lake of Devi Kund.",
+   "lesson": [
+    "Choose the cold morning",
+    "The trail past Jatoli is rough, slips often and has no lodge at its end. People who go up it have chosen the harder valley on purpose, and after a few days of that, ordinary difficulty feels smaller."
+   ],
+   "biome": {
+    "snow": 4600,
+    "arid": 0.05,
+    "sun": 205,
+    "tree": 3500
+   },
+   "peaks": [
+    [
+     "Maiktoli",
+     30.2712,
+     79.8718,
+     6803
+    ],
+    [
+     "Panwali Doar",
+     30.2902,
+     79.955,
+     6663
+    ],
+    [
+     "Tharkot",
+     30.2248,
+     79.821,
+     6099
+    ],
+    [
+     "Baljuri",
+     30.2547,
+     79.9538,
+     5922
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Khati to Maiktoli Base Camp",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Khati",
+       "lat": 30.1121,
+       "lon": 79.9401,
+       "alt": 2210,
+       "landmark": true,
+       "text": "The largest village in the upper Pindar valley, set among oak and rhododendron. The Pindari trail carries on north-east from here. This one turns up the Sundardhunga river.",
+       "day": 1
+      },
+      {
+       "name": "Jatoli",
+       "lat": 30.1437,
+       "lon": 79.9231,
+       "alt": 2440,
+       "landmark": true,
+       "text": "The last village, with terraced fields and a few homestays. Porters and guides for the upper valley usually come from here.",
+       "day": 1
+      },
+      {
+       "name": "Kathalia",
+       "lat": 30.2199,
+       "lon": 79.9186,
+       "alt": 3200,
+       "landmark": true,
+       "text": "A meadow camp where the streams from Maiktoli and Sukhram meet. The gorge below it is the hardest part of the walk: the path crosses landslips and boulders and changes from year to year.",
+       "day": 3
+      },
+      {
+       "name": "Maiktoli Base Camp",
+       "lat": 30.2508,
+       "lon": 79.9212,
+       "alt": 3800,
+       "landmark": true,
+       "text": "High pasture near the snout of the glacier, under the great south wall of Maiktoli (6,803 m). Go early, because cloud often fills the valley by late morning.",
+       "day": 4
+      }
+     ]
+    },
+    {
+     "name": "Kathalia to Devi Kund",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Kathalia",
+       "lat": 30.2199,
+       "lon": 79.9186,
+       "alt": 3200,
+       "day": 4
+      },
+      {
+       "name": "Baluni Top",
+       "lat": 30.2167,
+       "lon": 79.909,
+       "alt": 3755,
+       "landmark": true,
+       "text": "A steep climb out of the trees onto open meadow, with the peaks around the head of the valley in full view.",
+       "day": 5
+      },
+      {
+       "name": "Devi Kund",
+       "lat": 30.201,
+       "lon": 79.8883,
+       "alt": 4280,
+       "landmark": true,
+       "text": "A small high lake sacred to the villages below. The ridge path runs on from here to Nag Kund, another lake to the south.",
+       "day": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "tarsar",
    "name": "Tarsar Marsar",
    "subtitle": "Twin lakes of the Lidder valley",
@@ -3431,6 +3861,114 @@
        "landmark": true,
        "text": "The trail's end at the road, near Hemis monastery.",
        "day": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "warwan",
+   "name": "Warwan Valley",
+   "subtitle": "From Kashmir's most remote villages over the ice to Suru",
+   "region": "Kishtwar to Kargil, Kashmir and Ladakh",
+   "country": "India",
+   "area": "Kashmir and Ladakh",
+   "accent": "#86c0b4",
+   "stats": {
+    "duration": "7 to 8 days",
+    "maxAlt": "about 4,400 m (Bhot Kol)",
+    "distance": "about 80 km",
+    "difficulty": "Hard",
+    "season": "Jul to Sep"
+   },
+   "intro": "A long green valley between Kashmir and Ladakh, cut off by snow for much of the year. The trail follows the Mariv Sudir river north past timber villages and flower meadows, then turns east under glaciers to Bhot Kol, a pass over the ice. On the far side the green stops, and you walk down into the dry, wide Suru valley.",
+   "lesson": [
+    "The rope team",
+    "Warwan's villages get through winters with the road closed by leaning on each other. The glacier at the top of the valley asks the same of you: you cross it together, at the pace of the slowest."
+   ],
+   "biome": {
+    "snow": 4600,
+    "arid": 0.25,
+    "sun": 205,
+    "tree": 3400
+   },
+   "peaks": [],
+   "segments": [
+    {
+     "name": "Inshan to Panikhar",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Inshan",
+       "lat": 33.8123,
+       "lon": 75.5661,
+       "alt": 2500,
+       "landmark": true,
+       "text": "The main village at the foot of the valley, reached by the road over Margan Top. Timber houses and terraced fields sit on the flat ground above the river.",
+       "day": 1
+      },
+      {
+       "name": "Basmina",
+       "lat": 33.8979,
+       "lon": 75.5147,
+       "alt": 2600,
+       "landmark": true,
+       "text": "One of a string of villages of log and mud houses along the river, with willows and small wooden bridges between them.",
+       "day": 1
+      },
+      {
+       "name": "Sukhnai",
+       "lat": 33.9831,
+       "lon": 75.5147,
+       "alt": 2800,
+       "landmark": true,
+       "text": "The last village, set tight together above the river. After this there are only the summer huts of Gujjar and Bakarwal herders.",
+       "day": 2
+      },
+      {
+       "name": "Humpet",
+       "lat": 34.0651,
+       "lon": 75.6011,
+       "alt": 3320,
+       "landmark": true,
+       "text": "A meadow camp where the valley swings east. Herders bring their flocks up here in July and August, when the grass is full of flowers.",
+       "day": 3
+      },
+      {
+       "name": "Kaintal",
+       "lat": 33.9999,
+       "lon": 75.7278,
+       "alt": 3500,
+       "landmark": true,
+       "text": "The last green camp, on flat grass beside the braided river, with glaciers coming down on both sides.",
+       "day": 4
+      },
+      {
+       "name": "Bhot Kol",
+       "lat": 34.0173,
+       "lon": 75.8214,
+       "alt": 4400,
+       "landmark": true,
+       "text": "The pass between Kashmir and Ladakh, also written Bhotkhol or Lonvilad. The way over is on a glacier with crevasses, so cross early, roped, with a guide who knows it.",
+       "day": 5
+      },
+      {
+       "name": "Kalapari",
+       "lat": 34.0738,
+       "lon": 75.8418,
+       "alt": 3800,
+       "landmark": true,
+       "text": "The first camp on the Ladakh side, on stony ground below the glacier. The air is dry and the slopes are bare.",
+       "day": 5
+      },
+      {
+       "name": "Panikhar",
+       "lat": 34.1187,
+       "lon": 75.9468,
+       "alt": 3270,
+       "landmark": true,
+       "text": "Green fields and poplars in the Suru valley, with the twin peaks of Nun and Kun to the south. The road runs from here to Kargil.",
+       "day": 6
       }
      ]
     }
@@ -3693,6 +4231,133 @@
       }
      ]
     }
+   ]
+  },
+  {
+   "id": "zemu",
+   "name": "Zemu Valley and Green Lake",
+   "subtitle": "Along the Zemu glacier to the east face of Kangchenjunga",
+   "region": "Mangan, North Sikkim",
+   "country": "India",
+   "area": "Sikkim and the Northeast",
+   "accent": "#9ab8d8",
+   "stats": {
+    "duration": "9 to 11 days",
+    "maxAlt": "about 4,935 m (Green Lake)",
+    "distance": "about 35 km each way from Lachen",
+    "difficulty": "Hard",
+    "season": "Oct to Nov, Apr to May"
+   },
+   "intro": "The way to the wild side of Kangchenjunga. From Lachen the trail climbs through wet rhododendron forest beside the Zemu Chu, then walks the length of the Zemu glacier, the longest in Sikkim, to a high meadow facing the mountain. It closed after the 2023 floods and reopened at the end of October 2026. It takes a registered agency and permits arranged well ahead.",
+   "lesson": [
+    "Carry only what matters",
+    "There is no village, shop or phone signal after Lachen, and everything for ten days goes on someone's back. You find out quickly which things you brought for the walk and which you brought out of worry."
+   ],
+   "biome": {
+    "snow": 5100,
+    "arid": 0.05,
+    "sun": 150,
+    "tree": 3900
+   },
+   "peaks": [
+    [
+     "Kangchenjunga",
+     27.7025,
+     88.1475,
+     8586
+    ],
+    [
+     "Siniolchu",
+     27.7112,
+     88.3177,
+     6888
+    ],
+    [
+     "Simvu",
+     27.6788,
+     88.2405,
+     6812
+    ],
+    [
+     "Kirat Chuli",
+     27.7915,
+     88.1971,
+     7362
+    ],
+    [
+     "Nepal Peak",
+     27.7768,
+     88.1827,
+     7177
+    ]
+   ],
+   "segments": [
+    {
+     "name": "Lachen to Green Lake",
+     "type": "trek",
+     "points": [
+      {
+       "name": "Lachen",
+       "lat": 27.7306,
+       "lon": 88.5495,
+       "alt": 2700,
+       "landmark": true,
+       "text": "A mountain village run by its own council, the Dzumsa, which helped to reopen the trail in 2026. The path leaves the Lachen valley just north of here and turns west.",
+       "day": 1
+      },
+      {
+       "name": "Tallem",
+       "lat": 27.7799,
+       "lon": 88.493,
+       "alt": 3240,
+       "landmark": true,
+       "text": "The first camp, in dripping forest beside the Zemu Chu. The trail below it is often muddy, and landslips move it from season to season.",
+       "day": 1
+      },
+      {
+       "name": "Jakthang",
+       "lat": 27.7795,
+       "lon": 88.4756,
+       "alt": 3430,
+       "landmark": true,
+       "text": "A clearing among rhododendrons, which flower here in April and May. The valley walls draw in on both sides.",
+       "day": 2
+      },
+      {
+       "name": "Yabuk",
+       "lat": 27.7657,
+       "lon": 88.3904,
+       "alt": 4000,
+       "landmark": true,
+       "text": "A small, windy camp above the trees at the snout of the Zemu glacier. From here the trail runs along the edge of the ice.",
+       "day": 3
+      },
+      {
+       "name": "Rest Camp",
+       "lat": 27.7683,
+       "lon": 88.3451,
+       "alt": 4500,
+       "landmark": true,
+       "text": "A flat place between the moraine and the hillside. Siniolchu (6,888 m), often called one of the most beautiful mountains in the world, stands across the glacier.",
+       "day": 4
+      },
+      {
+       "name": "Green Lake",
+       "lat": 27.7612,
+       "lon": 88.2645,
+       "alt": 4935,
+       "landmark": true,
+       "text": "A high meadow where the lake itself has mostly drained away. People come for what stands in front of it: the whole eastern side of Kangchenjunga (8,586 m), the third-highest mountain on Earth.",
+       "day": 6
+      }
+     ]
+    }
+   ],
+   "frame": [
+    [
+     27.7025,
+     88.1475
+    ]
    ]
   },
   {

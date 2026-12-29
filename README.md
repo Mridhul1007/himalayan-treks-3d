@@ -2,7 +2,7 @@
 
 *Unshaken, together.* The website of Social Himalayan Stoics, a community that brings Stoic philosophy and the steadiness of Himalayan life together.
 
-**Live site: [mridhul1007.github.io/himalayan-treks-3d](https://mridhul1007.github.io/himalayan-treks-3d/)**, 66 Himalayan and world treks on an interactive 3D map. Every trail in plain text: [all trails](https://mridhul1007.github.io/himalayan-treks-3d/treks/).
+**Live site: [mridhul1007.github.io/himalayan-treks-3d](https://mridhul1007.github.io/himalayan-treks-3d/)**, 72 Himalayan and world treks on an interactive 3D map. Every trail in plain text: [all trails](https://mridhul1007.github.io/himalayan-treks-3d/treks/).
 
 The page scrolls through:
 1. **The brand**, over a 3D model of the Everest region.
@@ -42,13 +42,13 @@ It also writes `sitemap.xml`, `robots.txt`, `llms.txt` and the plain list of eve
 
 ## Treks
 
-66 trails, grouped by region.
+72 trails, grouped by region.
 
 **India**
-- Uttarakhand: Kedarkantha, Roopkund, Valley of Flowers and Hemkund Sahib, Har Ki Dun, Brahmatal, Kuari Pass, Kedarnath, Tungnath and Chandrashila, Gaumukh and Tapovan, Pindari Glacier, Darma Valley, Dayara Bugyal
-- Himachal Pradesh: Hampta Pass, Triund and Indrahar Pass, Bhrigu Lake, Beas Kund, Kheerganga, Prashar Lake, Chandratal Lake, Miyar Valley
-- Kashmir and Ladakh: Kashmir Great Lakes, Tarsar Marsar, Markha Valley
-- Sikkim and the Northeast: Goechala, Sandakphu and Phalut, Dzukou Valley
+- Uttarakhand: Kedarkantha, Roopkund, Valley of Flowers and Hemkund Sahib, Har Ki Dun, Brahmatal, Kuari Pass, Kedarnath, Tungnath and Chandrashila, Gaumukh and Tapovan, Pindari Glacier, Darma Valley, Dayara Bugyal, Ruinsara Valley, Sundardhunga Valley
+- Himachal Pradesh: Hampta Pass, Triund and Indrahar Pass, Bhrigu Lake, Beas Kund, Kheerganga, Prashar Lake, Chandratal Lake, Miyar Valley, Pin Bhaba Valley, Tirthan Valley
+- Kashmir and Ladakh: Kashmir Great Lakes, Tarsar Marsar, Markha Valley, Warwan Valley
+- Sikkim and the Northeast: Goechala, Sandakphu and Phalut, Dzukou Valley, Zemu Valley and Green Lake
 - Western Ghats: Netravati Peak, Tadiandamol, Kudremukh, Kumara Parvatha, Mullayanagiri
 - Kerala and Tamil Nadu: Chembra Peak, Meesapulimala, Agasthyarkoodam
 - Sahyadri (Maharashtra): Kalsubai, Harishchandragad
@@ -102,7 +102,7 @@ One-time setup: in the repo go to **Settings → Pages** and set **Source** to *
 
 ### Adding or changing a trek
 
-1. Add it to `data/treks.json` with its `country`, `area` (the region it is grouped under), `biome` (`snow` line, `arid` 0..1, `sun` azimuth, optional `tree` line), `peaks` and `lesson`. Mark the stops that should get their own scroll card with `"landmark": true` and a `"text"`. `python3 tools/check_waypoints.py <id>` compares the waypoints with OpenStreetMap names nearby (`--apply` moves them to confident matches).
+1. Add it to `data/treks.json` with its `country`, `area` (the region it is grouped under), `biome` (`snow` line, `arid` 0..1, `sun` azimuth, optional `tree` line), `peaks` and `lesson`. An optional `frame` (a list of `[lat, lon]` points) widens the map to take in something off the route, such as the peak a trail walks toward. Mark the stops that should get their own scroll card with `"landmark": true` and a `"text"`. `python3 tools/check_waypoints.py <id>` compares the waypoints with OpenStreetMap names nearby (`--apply` moves them to confident matches).
 2. Re-bake terrain and trails (needs Python 3 with `numpy` and `Pillow`, and internet access to download tiles):
    ```sh
    python3 tools/bake_terrain.py <id>   # downloads AWS Terrain Tiles, writes data/terrain/ (no id: all treks)
@@ -110,6 +110,7 @@ One-time setup: in the repo go to **Settings → Pages** and set **Source** to *
                                    # (needs: pip install duckdb==2.0.0 duckdb-extension-httpfs shapely)
    python3 tools/build_routes.py <id>   # snaps waypoints, traces trails, writes data/trek/<id>.json
    python3 tools/bake_textures.py <id>  # bakes data/tex/ (surface texture and normal map)
+   python3 tools/bake_light.py <id>     # bakes data/land/ (the sunlit surface the page draws)
    ```
 
 

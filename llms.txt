@@ -1,13 +1,13 @@
 # Social Himalayan Stoics: Himalayan treks in 3D
 
-> Social Himalayan Stoics is a community joining Stoic philosophy with Himalayan mountain life. Its website shows 66 treks of India, Nepal and around the world as interactive 3D maps built from real elevation data: pick a trail and the camera flies its route camp to camp, with each stop's altitude, trek day and distance, the best season, permits and a packing list.
+> Social Himalayan Stoics is a community joining Stoic philosophy with Himalayan mountain life. Its website shows 72 treks of India, Nepal and around the world as interactive 3D maps built from real elevation data: pick a trail and the camera flies its route camp to camp, with each stop's altitude, trek day and distance, the best season, permits and a packing list.
 
 The 3D page needs JavaScript and WebGL. Every trail also has a plain HTML page with the same facts, listed below; those are the pages to read and cite. Routes and camps are approximate and not for navigation.
 
 ## Main pages
 
 - [3D trek map](https://mridhul1007.github.io/himalayan-treks-3d/): the community's idea, its six values, the mountains of every region, and the 3D trail picker
-- [All 66 trails](https://mridhul1007.github.io/himalayan-treks-3d/treks/): every trail grouped by region, with duration, highest point and difficulty
+- [All 72 trails](https://mridhul1007.github.io/himalayan-treks-3d/treks/): every trail grouped by region, with duration, highest point and difficulty
 - [Open a trail in 3D](https://mridhul1007.github.io/himalayan-treks-3d/?trek=everest): add ?trek=<id> to the home page to open a trail's 3D journey directly
 
 ## Trails
@@ -24,6 +24,8 @@ The 3D page needs JavaScript and WebGL. Every trail also has a plain HTML page w
 - [Pindari Glacier](https://mridhul1007.github.io/himalayan-treks-3d/treks/pindari/): Kumaon's classic glacier walk. Uttarakhand, India; 6 to 7 days, up to 3,660 m (Zero Point), easy to moderate; season May to Jun, Sep to Oct
 - [Darma Valley](https://mridhul1007.github.io/himalayan-treks-3d/treks/darma/): Up the Dhauliganga to the foot of Panchachuli. Uttarakhand, India; 7 to 9 days, up to about 4,200 m (Panchachuli glacier), moderate; season May to Jun, Sep to Oct
 - [Dayara Bugyal](https://mridhul1007.github.io/himalayan-treks-3d/treks/dayara/): One of India's highest meadows. Uttarakhand, India; 4 to 5 days, up to 3,400 m (meadow), about 3,700 m (Bakaria Top), easy; season Year round (snow Dec to Mar)
+- [Ruinsara Valley](https://mridhul1007.github.io/himalayan-treks-3d/treks/ruinsara/): Past the Har Ki Dun turn-off to a lake under Swargarohini. Uttarakhand, India; 6 to 7 days, up to about 3,600 m (Ruinsara Tal), moderate; season May to Jun, Sep to Oct
+- [Sundardhunga Valley](https://mridhul1007.github.io/himalayan-treks-3d/treks/sundardhunga/): The valley of beautiful stones, below Maiktoli. Uttarakhand, India; 7 to 9 days, up to about 4,280 m (Devi Kund), moderate to hard; season May to Jun, Sep to Oct
 - [Hampta Pass](https://mridhul1007.github.io/himalayan-treks-3d/treks/hampta/): From green Kullu to the desert of Spiti. Himachal Pradesh, India; 5 days, up to 4,270 m, moderate; season Jun to Sep
 - [Triund and Indrahar Pass](https://mridhul1007.github.io/himalayan-treks-3d/treks/triund/): The Dhauladhar ridge above Dharamshala. Himachal Pradesh, India; 1 to 3 days, up to 4,342 m (Indrahar Pass), easy (triund) / hard (indrahar); season Mar to Jun, Sep to Dec
 - [Bhrigu Lake](https://mridhul1007.github.io/himalayan-treks-3d/treks/bhrigu/): A high alpine lake above Manali. Himachal Pradesh, India; 3 to 4 days, up to 4,300 m, easy to moderate; season May to Oct
@@ -32,12 +34,16 @@ The 3D page needs JavaScript and WebGL. Every trail also has a plain HTML page w
 - [Prashar Lake](https://mridhul1007.github.io/himalayan-treks-3d/treks/prashar/): A floating island and a pagoda temple. Himachal Pradesh, India; 1 to 2 days, up to 2,730 m, easy; season Year round (snow Dec to Mar)
 - [Chandratal Lake](https://mridhul1007.github.io/himalayan-treks-3d/treks/chandratal/): The moon lake of Spiti. Himachal Pradesh, India; 1 to 2 days (from Batal), up to 4,300 m, easy to moderate; season Jun to Oct
 - [Miyar Valley](https://mridhul1007.github.io/himalayan-treks-3d/treks/miyar/): Through Lahaul's flower meadows to the Miyar glacier. Himachal Pradesh, India; 6 to 8 days, up to about 4,000 m (Miyar glacier snout), moderate; season Jun to Sep
+- [Pin Bhaba Valley](https://mridhul1007.github.io/himalayan-treks-3d/treks/pinbhaba/): From the green Bhaba valley over the pass to the desert of Pin. Himachal Pradesh, India; 7 to 8 days, up to about 4,890 m (Bhaba Pass), moderate to hard; season Jun to Sep
+- [Tirthan Valley](https://mridhul1007.github.io/himalayan-treks-3d/treks/tirthan/): Through the Great Himalayan National Park to the river's source. Himachal Pradesh, India; 7 to 8 days, up to about 4,050 m (Tirath), moderate to hard; season May to Jun, Sep to Oct
 - [Kashmir Great Lakes](https://mridhul1007.github.io/himalayan-treks-3d/treks/kgl/): Seven alpine lakes in seven days. Kashmir and Ladakh, India; 7 to 8 days, up to 4,200 m (Gadsar Pass), moderate to hard; season Jul to Sep
 - [Tarsar Marsar](https://mridhul1007.github.io/himalayan-treks-3d/treks/tarsar/): Twin lakes of the Lidder valley. Kashmir and Ladakh, India; 6 to 7 days, up to 4,000 m (Tarsar pass), moderate; season Jul to Sep
 - [Markha Valley](https://mridhul1007.github.io/himalayan-treks-3d/treks/markha/): Through Hemis National Park in Ladakh. Kashmir and Ladakh, India; 6 to 8 days, up to 5,260 m (Kongmaru La), moderate to hard; season Jun to Sep
+- [Warwan Valley](https://mridhul1007.github.io/himalayan-treks-3d/treks/warwan/): From Kashmir's most remote villages over the ice to Suru. Kashmir and Ladakh, India; 7 to 8 days, up to about 4,400 m (Bhot Kol), hard; season Jul to Sep
 - [Goechala](https://mridhul1007.github.io/himalayan-treks-3d/treks/goechala/): Face to face with Kanchenjunga. Sikkim and the Northeast, India; 9 to 11 days, up to 4,600 m (Viewpoint 1), hard; season Apr to May, Oct to Nov
 - [Sandakphu and Phalut](https://mridhul1007.github.io/himalayan-treks-3d/treks/sandakphu/): Four of the five highest peaks in one view. Sikkim and the Northeast, India; 6 days, up to 3,636 m (Sandakphu), moderate; season Oct to May
 - [Dzukou Valley](https://mridhul1007.github.io/himalayan-treks-3d/treks/dzukou/): Rolling hills of bamboo on the Nagaland border. Sikkim and the Northeast, India; 2 days, up to about 2,450 m, easy to moderate; season Jun to Sep (lilies), Oct to Mar
+- [Zemu Valley and Green Lake](https://mridhul1007.github.io/himalayan-treks-3d/treks/zemu/): Along the Zemu glacier to the east face of Kangchenjunga. Sikkim and the Northeast, India; 9 to 11 days, up to about 4,935 m (Green Lake), hard; season Oct to Nov, Apr to May
 - [Netravati Peak](https://mridhul1007.github.io/himalayan-treks-3d/treks/netravati/): Grassy ridges above the Kudremukh forests. Western Ghats, India; 1 day, up to about 1,520 m, easy to moderate; season Sep to Feb
 - [Tadiandamol](https://mridhul1007.github.io/himalayan-treks-3d/treks/tadiandamol/): The highest peak in Kodagu. Western Ghats, India; 1 day, up to 1,748 m, easy to moderate; season Sep to Mar
 - [Kudremukh](https://mridhul1007.github.io/himalayan-treks-3d/treks/kudremukh/): The horse-face peak. Western Ghats, India; 1 to 2 days, up to 1,894 m, moderate; season Sep to Feb
