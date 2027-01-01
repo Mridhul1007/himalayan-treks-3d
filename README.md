@@ -14,7 +14,9 @@ The page scrolls through:
 
 ## Before you go
 
-Every trail has a *Plan the trip* card right after its overview (and a *Before you go* section on its trail page): how to reach the trailhead, the permits it needs, and a gear bag with a packing list. They come from `data/plan.json`. Gear is not written per trail: four shared kits stack up (day hike, then teahouse/hut, camping, high pass above about 5,000 m), each adding items and dropping the ones it replaces, with a separate expedition kit for the 8,000 m summits. Each trail names its kit and adds a few items of its own (microspikes for winter snow, leech socks in the monsoon). Permit rules change often, so re-check them now and then and update the note's date.
+Every trail has a *Plan the trip* card right after its overview (and a *Before you go* section on its trail page): the recommended acclimatisation, how to reach the trailhead, the permits it needs, and a gear bag with a packing list. They come from `data/plan.json`. Gear is not written per trail: four shared kits stack up (day hike, then teahouse/hut, camping, high pass above about 5,000 m), each adding items and dropping the ones it replaces, with a separate expedition kit for the 8,000 m summits. Each trail names its kit and adds a few items of its own (microspikes for winter snow, leech socks in the monsoon). Permit rules change often, so re-check them now and then and update the note's date.
+
+Each trail's `acclim` in `data/plan.json` holds the recommended acclimatisation: `days` (the headline, such as "2 days on the trail"), a `note`, and `stops`, advice for particular landmarks by their exact name, shown on that stop's card and on the trail page. The shared altitude rule and its source are under `acclim` at the top of the file. When a stop's `day` changes in `data/treks.json`, check that the note still matches ("already in the days shown here").
 
 ## Landmark photos
 

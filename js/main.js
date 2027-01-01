@@ -613,6 +613,7 @@ function planCard(t) {
     <p class="kicker">Before you go</p>
     <h3>Plan the trip</h3>
     <dl class="plan">
+      ${p.acclim ? `<div class="acclim"><dt>Recommended acclimatisation</dt><dd><strong>${esc(p.acclim.days)}</strong>${esc(p.acclim.note)}</dd></div>` : ""}
       <div><dt>Getting there</dt><dd>${esc(p.reach)}</dd></div>
       <div><dt>Permits</dt><dd>${esc(p.permits)}</dd></div>
       <div><dt>Gear bag</dt><dd>${esc(bag.label)} kit · ${esc(bag.pack)} · ${esc(bag.weight)}</dd></div>
@@ -620,6 +621,7 @@ function planCard(t) {
     <details class="gear"><summary>See the packing list</summary><div class="gear-grid">
       ${p.add.length ? list("For this trail", p.add, "extra") : ""}${Object.entries(bag.groups).map(([g, items]) => list(g, items)).join("")}
     </div></details>
+    ${p.acclim ? `<details class="gear altitude"><summary>Staying safe at altitude</summary><p>${esc(PLAN.acclim.rule)} <a href="${esc(PLAN.acclim.url)}" target="_blank" rel="noopener">${esc(PLAN.acclim.source)}</a></p></details>` : ""}
     <p class="plan-note">${esc(PLAN.note)}</p>`, "plan-card")}</section>`;
 }
 
@@ -641,6 +643,7 @@ function buildJourney(t) {
     ${lt ? `<div class="lesson"><span>What this trail teaches${VALUE[lt] ? ` · <b>${VALUE[lt]}</b>` : ""}</span><strong>${esc(lt)}</strong><p>${esc(lx)}</p></div>` : ""}`)}</section>`;
   html += planCard(t);
   const T = treks[t.id];
+  const rest = PLAN?.treks[t.id]?.acclim?.stops || {};   // acclimatisation advice, by stop name
   t.segments.forEach((s, si) => {
     const summit = s.type === "summit";
     if (si > 0 || s.note) {
@@ -659,7 +662,8 @@ function buildJourney(t) {
         <h3>${esc(p.name)}</h3>
         <p class="alt">${fmt(p.alt)} m <span>above sea level</span></p>
         ${p.day || T ? `<p class="when">${esc(dayKm(t, p, kmAt(T, si, wi), true))}</p>` : ""}
-        <p>${esc(p.text)}</p>`, summit ? "summit-card" : "")}</section>`;
+        <p>${esc(p.text)}</p>
+        ${rest[p.name] ? `<p class="acclim-stop"><b>Acclimatisation</b>${esc(rest[p.name])}</p>` : ""}`, summit ? "summit-card" : "")}</section>`;
     });
   });
   const stops = landmarks(t);
